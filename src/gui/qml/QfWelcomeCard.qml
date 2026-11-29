@@ -127,6 +127,7 @@ SwipeView {
         Text {
           id: messageText
           Layout.fillWidth: true
+          visible: text !== ""
           font: titleText.visible ? QfTheme.tipFont : QfTheme.defaultFont
           color: QfTheme.mainTextColor
           wrapMode: Text.WordWrap

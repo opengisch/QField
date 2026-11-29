@@ -281,7 +281,6 @@ Page {
           id: intro
           closable: true
           title: qsTr("How's %1 working for you?").arg(Qfield.name)
-          message: qsTr("One tap is all it takes.")
 
           QfButton {
             Layout.fillWidth: true
