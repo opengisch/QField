@@ -25,7 +25,7 @@ jobs:
       DEPLOYMENT_TARGET: '17.0'
       BUILD_TYPE: 'Release'
       TRIPLET: 'arm64-ios'
-      IOS_SDK: '26.2'
+      IOS_SDK: '27'
 
     steps:
       - name: 🐣 Checkout
