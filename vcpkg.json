@@ -140,7 +140,7 @@
     },
     {
       "name": "spix-qt6",
-      "platform": "!emscripten"
+      "platform": "osx | linux | windows"
     },
     {
       "name": "tiff",
