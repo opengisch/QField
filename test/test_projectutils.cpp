@@ -341,17 +341,25 @@ TEST_CASE( "QfProjectUtils::createProject" )
     REQUIRE( formElements.at( 4 )->name() == QStringLiteral( "timestamp" ) );
   }
 
-  SECTION( "Tracks layer without tracking on launch opens in digitize mode" )
+  SECTION( "Notes and tracks layers without tracking on launch open in digitize mode" )
   {
     const QVariantMap options = { { QStringLiteral( "title" ), QStringLiteral( "Tracks" ) },
                                   { QStringLiteral( "basemap" ), QStringLiteral( "blank" ) },
+                                  { QStringLiteral( "notes" ), true },
                                   { QStringLiteral( "tracks" ), true } };
     const ScopedCreatedProject created( options );
 
     QgsProject project;
     REQUIRE( project.read( created.filePath() ) );
     REQUIRE( project.readEntry( QStringLiteral( "qfieldsync" ), QStringLiteral( "initialMapMode" ) ) == QStringLiteral( "digitize" ) );
-    REQUIRE( project.mapLayers().size() == 1 );
+    REQUIRE( project.mapLayers().size() == 2 );
+
+    QgsVectorLayer *notesLayer = qobject_cast<QgsVectorLayer *>( project.mapLayersByName( QStringLiteral( "Notes" ) ).value( 0 ) );
+    REQUIRE( notesLayer );
+    REQUIRE( notesLayer->isValid() );
+    REQUIRE( notesLayer->source() == QStringLiteral( "%1/notes.gpkg|layername=notes_point" ).arg( created.directory() ) );
+    REQUIRE( notesLayer->editorWidgetSetup( notesLayer->fields().indexOf( QStringLiteral( "uuid" ) ) ).type() == QStringLiteral( "Hidden" ) );
+    REQUIRE( notesLayer->attributeDisplayName( notesLayer->fields().indexOf( QStringLiteral( "color" ) ) ) == QStringLiteral( "Marker color" ) );
 
     QgsVectorLayer *tracksLayer = qobject_cast<QgsVectorLayer *>( project.mapLayersByName( QStringLiteral( "Tracks" ) ).value( 0 ) );
     REQUIRE( tracksLayer );
