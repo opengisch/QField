@@ -90,6 +90,16 @@ jobs:
           source ./scripts/version_number.sh
           source ./scripts/ci/generate-version-details.sh
 
+
+          # Unset Apple platform deployment targets injected by newer Xcode
+          # so CMake does not mix macOS and other Apple SDK targets.
+          unset IPHONEOS_DEPLOYMENT_TARGET
+          unset MACOSX_DEPLOYMENT_TARGET
+          unset XROS_DEPLOYMENT_TARGET
+          unset TVOS_DEPLOYMENT_TARGET
+          unset WATCHOS_DEPLOYMENT_TARGET
+          unset DRIVERKIT_DEPLOYMENT_TARGET
+
           cmake -S "${{ github.workspace }}" \
                 -B "${CMAKE_BUILD_DIR}" \
                 -G Xcode \
