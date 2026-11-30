@@ -107,6 +107,7 @@ jobs:
                 -D CMAKE_CXX_VISIBILITY_PRESET=hidden \
                 -D CMAKE_OSX_DEPLOYMENT_TARGET=${{ matrix.deployment-target }} \
                 -D CMAKE_OSX_ARCHITECTURES=${{ matrix.target-arch }} \
+                -D CMAKE_OSX_SYSROOT=macosx \
                 -D VCPKG_TARGET_TRIPLET=${{ matrix.triplet }} \
                 -D WITH_CCACHE=ON \
                 -D VCPKG_INSTALL_OPTIONS="--x-abi-tools-use-exact-versions"
