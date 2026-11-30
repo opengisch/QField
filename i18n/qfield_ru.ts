@@ -509,7 +509,7 @@ Cancel to make a minimal device scan instead.</source>
     <name>DeltaListModel</name>
     <message>
         <source>Expected the json document to be an array of delta status</source>
-        <translation type="vanished">Ожидается, что документ json будет массивом дельта-статуса</translation>
+        <translation type="vanished">Ожидается, что документ JSON будет массивом дельта-статуса</translation>
     </message>
     <message>
         <source>Expected all array elements to be an object, but the element at #%1 is not</source>
@@ -909,7 +909,7 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
     <name>FinlandLocatorFilter</name>
     <message>
         <source>Finnish address search</source>
-        <translation type="vanished">Поиск финских адресов</translation>
+        <translation type="vanished">Завершить поиск адреса</translation>
     </message>
 </context>
 <context>
@@ -2826,7 +2826,7 @@ Cancel to make a minimal device scan instead.</source>
     </message>
     <message>
         <source>Timestamp (milliseconds since epoch)</source>
-        <translation type="vanished">Временная метка (миллисекунды с эпохи)</translation>
+        <translation type="vanished">Unix-время (секунд с 1 января 1970 года)</translation>
     </message>
     <message>
         <source>Ground speed</source>
@@ -3109,19 +3109,19 @@ Cancel to make a minimal device scan instead.</source>
     </message>
     <message>
         <source>Error input file does not exist: &apos;%1&apos;</source>
-        <translation type="unfinished"/>
+        <translation>Ошибка Входной файл не существует: &apos;%1&apos;</translation>
     </message>
     <message>
         <source>Error adding file &apos;%1&apos;: %2</source>
-        <translation type="unfinished"/>
+        <translation>Ошибка добавления файла &apos;%1&apos;: %2</translation>
     </message>
     <message>
         <source>Error creating data source &apos;%1&apos;: %2</source>
-        <translation type="unfinished"/>
+        <translation>Ошибка создание источника данных &apos;%1&apos;: %2</translation>
     </message>
     <message>
         <source>Error creating zip archive &apos;%1&apos;: %2</source>
-        <translation type="unfinished"/>
+        <translation>Ошибка создания ZIP-архива &apos;%1&apos;: %2</translation>
     </message>
 </context>
 <context>
@@ -3785,35 +3785,35 @@ Cancel to make a minimal device scan instead.</source>
     </message>
     <message>
         <source>Cancel connection to %1</source>
-        <translation type="unfinished"/>
+        <translation>Отменить подключение к %1</translation>
     </message>
     <message>
         <source>Disconnected from default server</source>
-        <translation type="unfinished"/>
+        <translation>Отключен от сервера по умолчанию</translation>
     </message>
     <message>
         <source>Disconnected from &apos;%1&apos;</source>
-        <translation type="unfinished"/>
+        <translation>Отключено от &apos;%1&apos;</translation>
     </message>
     <message>
         <source>Connecting to default server</source>
-        <translation type="unfinished"/>
+        <translation>Подключение к серверу по умолчанию</translation>
     </message>
     <message>
         <source>Connecting to &apos;%1&apos;</source>
-        <translation type="unfinished"/>
+        <translation>Подключение к &apos;%1&apos;</translation>
     </message>
     <message>
         <source>Connected to default server</source>
-        <translation type="unfinished"/>
+        <translation>Подключено к серверу по умолчанию</translation>
     </message>
     <message>
         <source>Connected to &apos;%1&apos;</source>
-        <translation type="unfinished"/>
+        <translation>Подключено к &apos;%1&apos;</translation>
     </message>
     <message>
         <source>Default server</source>
-        <translation type="unfinished"/>
+        <translation>Сервер по умолчанию</translation>
     </message>
 </context>
 <context>
@@ -4606,7 +4606,7 @@ While you can still view and use the project, it is strongly recommended to rese
     </message>
     <message>
         <source>The easiest way to collaborate and manage your projects across devices!</source>
-        <translation type="unfinished"/>
+        <translation>Самый простой способ работать вместе и управлять проектами с разных устройств!</translation>
     </message>
 </context>
 <context>
@@ -4718,19 +4718,19 @@ While you can still view and use the project, it is strongly recommended to rese
     </message>
     <message>
         <source>%1 to %2</source>
-        <translation type="unfinished"/>
+        <translation>от %1 до %2</translation>
     </message>
     <message>
         <source>Hide empty fields</source>
-        <translation type="unfinished"/>
+        <translation>Скрыть пустые поля</translation>
     </message>
     <message numerus="yes">
         <source>Show %n empty field(s)</source>
-        <translation type="unfinished"><numerusform></numerusform><numerusform></numerusform><numerusform></numerusform><numerusform></numerusform></translation>
+        <translation><numerusform>Показать %n пустое поле</numerusform><numerusform>Показать %n пустых поля</numerusform><numerusform>Показать %n пустых полей</numerusform><numerusform>Показать %n пустых полей</numerusform></translation>
     </message>
     <message>
         <source>Discard change</source>
-        <translation type="unfinished"/>
+        <translation>Отменить изменение</translation>
     </message>
 </context>
 <context>
@@ -4973,19 +4973,19 @@ While you can still view and use the project, it is strongly recommended to rese
     </message>
     <message>
         <source>Discard local change</source>
-        <translation type="unfinished"/>
+        <translation>Отменить локальные изменения</translation>
     </message>
     <message>
         <source>Should this local change be discarded?</source>
-        <translation type="unfinished"/>
+        <translation>Следует ли отменить это локальное изменение?</translation>
     </message>
     <message>
         <source>Can&apos;t discard change as project is busy</source>
-        <translation type="unfinished"/>
+        <translation>Не удается отменить изменения, так как проект занят</translation>
     </message>
     <message>
         <source>Failed to discard change</source>
-        <translation type="unfinished"/>
+        <translation>Не удалось отменить изменение</translation>
     </message>
 </context>
 <context>
@@ -5165,7 +5165,7 @@ While you can still view and use the project, it is strongly recommended to rese
     </message>
     <message>
         <source>Enlarge</source>
-        <translation type="unfinished"/>
+        <translation>Увеличить</translation>
     </message>
 </context>
 <context>
@@ -5227,7 +5227,7 @@ While you can still view and use the project, it is strongly recommended to rese
     </message>
     <message>
         <source>Cloud project details not found.</source>
-        <translation type="unfinished"/>
+        <translation>Сведения о облачном проекте не найдены.</translation>
     </message>
 </context>
 <context>
@@ -5706,7 +5706,7 @@ While you can still view and use the project, it is strongly recommended to rese
     </message>
     <message>
         <source>Tap a code to select it</source>
-        <translation type="unfinished"/>
+        <translation>Нажмите на код, чтобы выбрать его</translation>
     </message>
 </context>
 <context>
@@ -6477,23 +6477,23 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
     <name>QfGeofencer</name>
     <message>
         <source>Position has trespassed into &quot;%1&quot;</source>
-        <translation type="unfinished"/>
+        <translation>Местоположение вышло за границы &quot;%1&quot;</translation>
     </message>
     <message>
         <source>Position entered into &quot;%1&quot;</source>
-        <translation type="unfinished"/>
+        <translation>Местоположение попало в &quot;%1&quot;</translation>
     </message>
     <message>
         <source>Position left from &quot;%1&quot;</source>
-        <translation type="unfinished"/>
+        <translation>Местоположение вышло из &quot;%1&quot;</translation>
     </message>
     <message>
         <source>Position outside areas after leaving &quot;%1&quot;</source>
-        <translation type="unfinished"/>
+        <translation>Местоположение вне области после выхода из &quot;%1&quot;</translation>
     </message>
     <message>
         <source>Position outside areas</source>
-        <translation type="unfinished"/>
+        <translation>Местоположение вне области</translation>
     </message>
 </context>
 <context>
@@ -6655,7 +6655,7 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
     </message>
     <message>
         <source>Default server</source>
-        <translation type="unfinished"/>
+        <translation>Сервер по умолчанию</translation>
     </message>
 </context>
 <context>
@@ -7003,7 +7003,7 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
     </message>
     <message>
         <source>Upload to QFieldCloud</source>
-        <translation type="unfinished"/>
+        <translation>Загрузить в QFieldCloud</translation>
     </message>
     <message>
         <source>Send compressed folder to...</source>
@@ -7095,7 +7095,7 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
     </message>
     <message>
         <source>Upload file(s) to QFieldCloud</source>
-        <translation type="unfinished"/>
+        <translation>Загрузи файл(ы) в QFieldCloud</translation>
     </message>
     <message>
         <source>Send compressed file(s) to...</source>
@@ -7111,7 +7111,7 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
     </message>
     <message>
         <source>Items queued for upload to QFieldCloud</source>
-        <translation type="unfinished"/>
+        <translation>Элементы в очереди на загрузку в QFieldCloud</translation>
     </message>
     <message>
         <source>‘%1’ is being uploaded to QFieldCloud</source>
@@ -7119,7 +7119,7 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
     </message>
     <message>
         <source>‘%1’ queued for upload to QFieldCloud</source>
-        <translation type="unfinished"/>
+        <translation>‘%1’ добавлен в очередь на загрузку в QFieldCloud</translation>
     </message>
     <message>
         <source>Remove File(s)</source>
@@ -7342,11 +7342,11 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
     </message>
     <message>
         <source>Remove markup collection</source>
-        <translation type="unfinished"/>
+        <translation>Удалить набор разметки</translation>
     </message>
     <message>
         <source>You are about to permanently remove a markup collection and delete its content, proceed?</source>
-        <translation type="unfinished"/>
+        <translation>Коллекция разметки и её содержимое будут удалены безвозвратно. Продолжить?</translation>
     </message>
 </context>
 <context>
@@ -7711,15 +7711,15 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
     </message>
     <message>
         <source>Select Image or Video File</source>
-        <translation type="unfinished"/>
+        <translation>Выбери изображение или видеофайл</translation>
     </message>
     <message>
         <source>All images and video (*.jpg *.jpeg *.png *.bmp *.mp4 *.mkv *.mov);;All images (*.jpg *.jpeg *.png *.bmp);;All video (*.mp4 *.mkv *.mov)</source>
-        <translation type="unfinished"/>
+        <translation>Все изображения и видео (*.jpg *.jpeg *.png *.bmp *.mp4 *.mkv *.mov);;Все изображения (*.jpg *.jpeg *.png *.bmp);;Все видео (*.mp4 *.mkv *.mov)</translation>
     </message>
     <message>
         <source>Supported Files</source>
-        <translation type="unfinished"/>
+        <translation>Поддерживаемые файлы</translation>
     </message>
 </context>
 <context>
@@ -7757,19 +7757,19 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
     </message>
     <message>
         <source>The selected file is not a zipped plugin</source>
-        <translation type="unfinished"/>
+        <translation>Выбранный файл не является сжатым плагином</translation>
     </message>
     <message>
         <source>This plugin is present in the available plugins list, please install via its download button</source>
-        <translation type="unfinished"/>
+        <translation>Этот плагин есть в списке доступных плагинов, установите его, нажав на кнопку скачивания</translation>
     </message>
     <message>
         <source>The plugin zip file could not be decompressed</source>
-        <translation type="unfinished"/>
+        <translation>Не удалось распаковать ZIP-файл с плагином</translation>
     </message>
     <message>
         <source>The plugin zip file does not contain the required main.qml plugin file</source>
-        <translation type="unfinished"/>
+        <translation>ZIP-файл плагина не содержит нужного файла main.qml</translation>
     </message>
 </context>
 <context>
@@ -7836,7 +7836,7 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
     </message>
     <message>
         <source>Install plugin from ZIP</source>
-        <translation type="unfinished"/>
+        <translation>Установить плагин из ZIP-файла</translation>
     </message>
 </context>
 <context>
@@ -8015,23 +8015,23 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
     </message>
     <message>
         <source>Preset</source>
-        <translation type="unfinished"/>
+        <translation>Пресет</translation>
     </message>
     <message>
         <source>Rename Preset</source>
-        <translation type="unfinished"/>
+        <translation>Переименовать пресет</translation>
     </message>
     <message>
         <source>Add Preset</source>
-        <translation type="unfinished"/>
+        <translation>Добавить пресет</translation>
     </message>
     <message>
         <source>Enter the preset name</source>
-        <translation type="unfinished"/>
+        <translation>Введите название пресета</translation>
     </message>
     <message>
         <source>Remove Preset</source>
-        <translation type="unfinished"/>
+        <translation>Удалить пресет</translation>
     </message>
     <message>
         <source>Are you sure you want to remove `%1`?</source>
@@ -8039,7 +8039,7 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
     </message>
     <message>
         <source>Default server</source>
-        <translation type="unfinished"/>
+        <translation>Сервер по умолчанию</translation>
     </message>
 </context>
 <context>
@@ -8085,7 +8085,7 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
     </message>
     <message>
         <source>Default server</source>
-        <translation type="unfinished"/>
+        <translation>Сервер по умолчанию</translation>
     </message>
 </context>
 <context>
@@ -9947,27 +9947,27 @@ to show actions</source>
     </message>
     <message>
         <source>Cancel movement</source>
-        <translation type="unfinished"/>
+        <translation>Отменить перемещение</translation>
     </message>
     <message>
         <source>Cancel rotation</source>
-        <translation type="unfinished"/>
+        <translation>Отменить поворот</translation>
     </message>
     <message>
         <source>Segment (3D)</source>
-        <translation type="unfinished"/>
+        <translation>Сегмент (3D)</translation>
     </message>
     <message>
         <source>Length (3D)</source>
-        <translation type="unfinished"/>
+        <translation>Длина (3D)</translation>
     </message>
     <message>
         <source>Perimeter (3D)</source>
-        <translation type="unfinished"/>
+        <translation>Периметр (3D)</translation>
     </message>
     <message>
         <source>Surface</source>
-        <translation type="unfinished"/>
+        <translation>Поверхность</translation>
     </message>
 </context>
 <context>
@@ -10272,7 +10272,7 @@ to show actions</source>
     </message>
     <message>
         <source>The connection was refused by the remote hose</source>
-        <translation type="vanished">Удаленный шлюз (?) отказал в подключении</translation>
+        <translation type="vanished">Удалённый хост отклонил соединение</translation>
     </message>
     <message>
         <source>UDP receiver error (%1)</source>
@@ -10439,7 +10439,7 @@ to show actions</source>
     </message>
     <message>
         <source>Timestamp (milliseconds since epoch)</source>
-        <translation type="vanished">Временная метка (миллисекунды с эпохи)</translation>
+        <translation type="vanished">Unix-время (секунд с 1 января 1970 года)</translation>
     </message>
     <message>
         <source>Ground speed</source>
