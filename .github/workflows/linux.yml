@@ -64,6 +64,10 @@ jobs:
           sudo apt update
           sudo apt install mono-devel
 
+          date -u
+          curl -sS -o /dev/null -w 'HTTP %{http_code}\n' https://nuget.pkg.github.com/opengisch/index.json
+          cert-sync --user /etc/ssl/certs/ca-certificates.crt
+
       - name: 🐩 Install CMake and Ninja
         uses: lukka/get-cmake@latest
         with:
