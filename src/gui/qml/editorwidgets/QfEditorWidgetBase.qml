@@ -49,4 +49,30 @@ Item {
    * The corresponding handler is \c onRequestJumpToPoint.
    */
   signal requestJumpToPoint(var center, real scale, bool handleMargins)
+
+  function parseValueToNumber(value) {
+    if (typeof value === "number") {
+      return value;
+    }
+
+    let parsedValue = 0;
+    try {
+      parsedValue = Number.fromLocaleString(Qt.locale(), value);
+    } catch (error) {
+      parsedValue = parseFloat(value);
+    }
+
+    return parsedValue;
+  }
+
+  function parseNumberToLocaleString(number, forcePrecision) {
+    const parsedNumber = parseFloat(number);
+    if (isNaN(parsedNumber)) {
+      return '';
+    }
+
+    const numberParts = parsedNumber.toString().split(".");
+    const precision = numberParts.length > 1 ? numberParts[1].length : 0;
+    return Number(parsedNumber).toLocaleString(Qt.locale(), 'f', forcePrecision ? rangeItem.precision : precision);
+  }
 }
