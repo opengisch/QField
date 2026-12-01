@@ -23,6 +23,7 @@
 
 #include <QJSValue>
 #include <QMutex>
+#include <qgis.h>
 #include <qgscurvepolygon.h>
 #include <qgsexpressioncontextutils.h>
 #include <qgsgeometrycollection.h>
