@@ -9191,10 +9191,6 @@ projekt</translation>
         <translation>Jak ci się sprawdza %1?</translation>
     </message>
     <message>
-        <source>One tap is all it takes.</source>
-        <translation>Wystarczy jedno dotknięcie.</translation>
-    </message>
-    <message>
         <source>Could be better</source>
         <translation>Mogłoby być lepiej</translation>
     </message>

@@ -9190,10 +9190,6 @@ project</source>
         <translation>Как вам %1?</translation>
     </message>
     <message>
-        <source>One tap is all it takes.</source>
-        <translation>Достаточно одного нажатия</translation>
-    </message>
-    <message>
         <source>Could be better</source>
         <translation>Могло бы быть лучше</translation>
     </message>

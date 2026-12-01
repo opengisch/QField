@@ -9186,10 +9186,6 @@ projecte</translation>
         <translation>Com us funciona %1?</translation>
     </message>
     <message>
-        <source>One tap is all it takes.</source>
-        <translation>Només cal un toc.</translation>
-    </message>
-    <message>
         <source>Could be better</source>
         <translation>Podria ser millor</translation>
     </message>

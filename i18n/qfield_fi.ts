@@ -9181,10 +9181,6 @@ project</source>
         <translation>Miten %1 toimii kohdallasi?</translation>
     </message>
     <message>
-        <source>One tap is all it takes.</source>
-        <translation>Yksi napautus riittää.</translation>
-    </message>
-    <message>
         <source>Could be better</source>
         <translation>Voisi olla parempi</translation>
     </message>

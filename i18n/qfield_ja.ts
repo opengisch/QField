@@ -9174,10 +9174,6 @@ project</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <source>One tap is all it takes.</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
         <source>Could be better</source>
         <translation type="unfinished"/>
     </message>

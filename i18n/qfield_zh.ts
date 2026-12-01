@@ -9179,10 +9179,6 @@ project</source>
         <translation>对您来说%1操作如何？</translation>
     </message>
     <message>
-        <source>One tap is all it takes.</source>
-        <translation>只需一次点击即可。</translation>
-    </message>
-    <message>
         <source>Could be better</source>
         <translation>一般般</translation>
     </message>
