@@ -224,7 +224,7 @@ function(create_executable)
   endif()
 
   if(EMSCRIPTEN)
-    target_link_options(${exe_TARGET} PRIVATE -O2
+    target_link_options(${exe_TARGET} PRIVATE
                         "SHELL:--preload-file ${SHARE_DIR}@/share")
 
     add_dependencies(${exe_TARGET} deploy)

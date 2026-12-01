@@ -24,9 +24,14 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        font: 16px system-ui, sans-serif;
+        padding: 0 24px;
+        font: 16px/1.5 system-ui, sans-serif;
+        text-align: center;
         color: #80cc28;
         background: #ffffff;
+      }
+      #overlay.error {
+        color: #c0392b;
       }
       #overlay.hidden {
         display: none;
@@ -73,6 +78,9 @@
           });
         } catch (e) {
           console.error("[qfield] qtLoad failed:", e, e.stack);
+          overlay.classList.remove("hidden");
+          overlay.classList.add("error");
+          overlay.textContent = `QField failed to load: ${e}`;
         }
       })();
     </script>
