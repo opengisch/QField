@@ -249,7 +249,7 @@ TestCase {
   function test_01_range() {
     const widgetStyleLoader = range.children[0];
     const textField = widgetStyleLoader.item.children[0];
-    compare(textField.text, range.default_value + "");
+    compare(textField.text, range.parseNumberToLocaleString(range.default_value, range.precision) + "");
     range.config = {
       "Style": undefined,
       "Precision": undefined,
@@ -272,7 +272,7 @@ TestCase {
     compare(range.min, -Infinity);
     compare(range.max, Infinity);
 
-    compare(textField.text, "3");
+    compare(textField.text, range.parseNumberToLocaleString(3, range.precision));
     range.config = {
       "Style": "Slider",
       "Precision": 4,
@@ -290,7 +290,7 @@ TestCase {
     compare(range.suffix, "DEFAULT_SUFFIX");
     const valueLabel = widgetStyleLoader.item.children[0];
     const slider = widgetStyleLoader.item.children[1];
-    compare(valueLabel.text, range.min + ".0000DEFAULT_SUFFIX"); // NOTE: using `range.min` because of `rangeItem.parent.value`
+    compare(valueLabel.text, range.min + ".0000 DEFAULT_SUFFIX"); // NOTE: using `range.min` because of `rangeItem.parent.value`
     compare(slider.value, range.min); // NOTE: using `range.min` because of `rangeItem.parent.value`
   }
 
