@@ -65,14 +65,14 @@ Item {
     return parsedValue;
   }
 
-  function parseNumberToLocaleString(number, forcePrecision) {
+  function parseNumberToLocaleString(number, precision) {
     const parsedNumber = parseFloat(number);
     if (isNaN(parsedNumber)) {
       return '';
     }
 
     const numberParts = parsedNumber.toString().split(".");
-    const precision = numberParts.length > 1 ? numberParts[1].length : 0;
-    return Number(parsedNumber).toLocaleString(Qt.locale(), 'f', forcePrecision ? rangeItem.precision : precision);
+    const numberPrecision = numberParts.length > 1 ? numberParts[1].length : 0;
+    return Number(parsedNumber).toLocaleString(Qt.locale(), 'f', precision > -1 ? precision : numberPrecision);
   }
 }
