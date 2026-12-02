@@ -40,6 +40,10 @@ if("shared-mime-info" IN_LIST FEATURES)
     list(APPEND ${PORT}_PATCHES use-shared-mime-info.patch)
 endif()
 
+if(VCPKG_TARGET_IS_EMSCRIPTEN)
+    list(APPEND ${PORT}_PATCHES wasm-queued-network-callbacks.patch)
+endif()
+
 list(APPEND ${PORT}_PATCHES
         dont_force_cmakecache_latest.patch
     )
@@ -123,6 +127,10 @@ endif()
 
 if(VCPKG_QT_NAMESPACE)
     list(APPEND FEATURE_OPTIONS "-DQT_NAMESPACE:STRING=${VCPKG_QT_NAMESPACE}")
+endif()
+
+if(VCPKG_TARGET_IS_EMSCRIPTEN)
+  list(APPEND FEATURE_OPTIONS -DFEATURE_wasm_exceptions:BOOL=ON -DFEATURE_wasm_jspi:BOOL=ON)
 endif()
 
 # Corelib features:
