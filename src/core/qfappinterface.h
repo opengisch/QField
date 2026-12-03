@@ -170,7 +170,16 @@ class QfAppInterface : public QObject
      */
     Q_INVOKABLE void clearProject() const;
 
+    /**
+     * Compiles the given qml string into a component and then returns a new object created
+     * from that component. The new object will have the specified parent. Returns null
+     * if there was an error in creating the component or the object.
+     *
+     * \note Use carefully as these objects will not be automatically deleted when a plugin
+     * is unloaded. For most scenarios, using Qt.createQmlObject is favorable.
+     */
     Q_INVOKABLE QObject *createQmlObject( const QByteArray &qml, QObject *parent, const QUrl &url );
+
     /**
      * Returns the item matching the provided object \a name
      */
