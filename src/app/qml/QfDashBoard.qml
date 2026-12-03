@@ -525,6 +525,7 @@ Drawer {
         anchors.fill: parent
         anchors.leftMargin: mainWindow.sceneLeftMargin + 5
         anchors.rightMargin: 5
+        isInteractive: true
         allowActiveCollectionChange: dashBoard.allowActiveLayerChange
 
         onActiveCollectionChanged: {
@@ -599,6 +600,7 @@ Drawer {
         anchors.rightMargin: 5
         bottomMargin: bottomRow.height + 4
         informationPopup: informationPopup
+        isInteractive: true
         allowActiveLayerChange: dashBoard.allowActiveLayerChange
 
         onActiveLayerChanged: {

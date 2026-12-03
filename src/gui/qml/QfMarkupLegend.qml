@@ -14,6 +14,7 @@ ListView {
   id: markupLegend
 
   property bool isVisible: false
+  property bool isInteractive: true
   property bool allowActiveCollectionChange: true
   property QfMarkupCollection activeCollection
 
@@ -40,7 +41,7 @@ ListView {
     MouseArea {
       id: mouseArea
       anchors.fill: parent
-      enabled: true
+      enabled: markupLegend.isInteractive
       acceptedButtons: Qt.LeftButton | Qt.RightButton
       onClicked: mouse => {
         if (allowActiveCollectionChange) {
@@ -92,7 +93,7 @@ ListView {
             iconSource: isVisibleCollection ? QfTheme.getThemeVectorIcon('ic_show_green_48dp') : QfTheme.getThemeVectorIcon('ic_hide_green_48dp')
             iconColor: isSelectedCollection ? QfTheme.mainOverlayColor : QfTheme.mainTextColor
             bgcolor: "transparent"
-            enabled: true
+            enabled: markupLegend.isInteractive
             onClicked: {
               let hiddenCollectionUuids = markupManager.hiddenCollectionUuids;
               const idx = hiddenCollectionUuids.indexOf(collectionUuid);
