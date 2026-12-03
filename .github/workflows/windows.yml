@@ -5,6 +5,7 @@ on:
     branches:
       - master
       - release-**
+      - devguard
   pull_request:
   release:
     types: ['published']
