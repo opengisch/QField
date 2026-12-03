@@ -170,6 +170,7 @@ class QfAppInterface : public QObject
      */
     Q_INVOKABLE void clearProject() const;
 
+    Q_INVOKABLE QObject *createQmlObject( const QByteArray &qml, QObject *parent, const QUrl &url );
     /**
      * Returns the item matching the provided object \a name
      */

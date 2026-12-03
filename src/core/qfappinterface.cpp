@@ -94,6 +94,37 @@ QObject *QfAppInterface::createHttpRequest() const
   return request;
 }
 
+QObject *QfAppInterface::createQmlObject( const QByteArray &qml, QObject *parent, const QUrl &url )
+{
+  if ( !mEngine )
+  {
+    return nullptr;
+  }
+
+  QQmlComponent component( mEngine );
+  component.setData( qml, url );
+  if ( component.isError() )
+  {
+    QgsMessageLog::logMessage( component.errorString(), QStringLiteral( "QField Plugin" ) );
+    return nullptr;
+  }
+
+  QObject *object = component.create( qmlContext( parent ) );
+  QQuickItem *item = qobject_cast<QQuickItem *>( object );
+  QQuickItem *parentItem = qobject_cast<QQuickItem *>( parent );
+  if ( item && parent )
+  {
+    item->setParentItem( parentItem );
+    item->setParent( parentItem );
+  }
+  else if ( object && parent )
+  {
+    object->setParent( parent );
+  }
+
+  return object;
+}
+
 QObject *QfAppInterface::findItemByObjectName( const QString &name ) const
 {
   QObject *root = rootObject();

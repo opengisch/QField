@@ -2570,6 +2570,7 @@ ApplicationWindow {
       spacing: 4
 
       QfToolButtonDrawer {
+        id: digitizingDrawer
         objectName: "digitizingDrawer"
         name: "digitizingDrawer"
         round: true
