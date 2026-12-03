@@ -2474,7 +2474,11 @@ ApplicationWindow {
       spacing: 4
 
       QfToolButton {
-        id: menuButton
+        id: dashboardButton
+        objectName: "dashboardButton"
+
+        property bool showCloudBadge: true
+
         round: true
         iconSource: QfTheme.getThemeVectorIcon("ic_menu_white_24dp")
         iconColor: QfTheme.toolButtonColor
@@ -2483,20 +2487,20 @@ ApplicationWindow {
         onClicked: dashBoard.opened ? dashBoard.close() : dashBoard.open()
 
         onPressAndHold: {
-          mainMenu.popup(menuButton.x, menuButton.y);
+          mainMenu.popup(dashboardButton.x, dashboardButton.y);
         }
 
         QfBadge {
           alignment: QfBadge.Alignment.TopRight
-          width: menuButton.width / 4
-          topMargin: menuButton.width / 24
-          rightMargin: menuButton.width / 24
-          visible: showSync || showPush
+          width: dashboardButton.width / 4
+          topMargin: dashboardButton.width / 24
+          rightMargin: dashboardButton.width / 24
+          visible: dashboardButton.showCloudBadge && (showSync || showPush)
           color: showSync ? QfTheme.mainColor : QfTheme.cloudColor
           enableGradient: showSync && showPush
 
-          readonly property bool showSync: cloudProjectsModel.currentProject ? cloudProjectsModel.currentProject.isOutdated : false
-          readonly property bool showPush: cloudProjectsModel.layerObserver.deltaFileWrapper && cloudProjectsModel.layerObserver.deltaFileWrapper.count > 0
+          readonly property bool showSync: cloudProjectsModel.currentProject && cloudProjectsModel.currentProject.isOutdated
+          readonly property bool showPush: cloudProjectsModel.currentProject && cloudProjectsModel.layerObserver.deltaFileWrapper && cloudProjectsModel.layerObserver.deltaFileWrapper.count > 0
         }
       }
 
@@ -3063,7 +3067,7 @@ ApplicationWindow {
       anchors.left: mainMenuBar.left
       anchors.leftMargin: mainWindow.sceneLeftMargin
       anchors.top: mainToolbar.bottom
-      width: menuButton.width + 10
+      width: dashboardButton.width + 10
       height: width
       running: mapCanvasMap.isRendering || identifyTool.isIdentifying || (stateMachine.is3DView && mapCanvas3DLoader.item && mapCanvas3DLoader.item.isLoading && !mapCanvas3DLoader.item.isFirstLoad)
     }
@@ -6042,7 +6046,7 @@ ApplicationWindow {
         "type": "information",
         "title": qsTr("Dashboard"),
         "description": qsTr("This button opens the dashboard. With the dashboard you can interact with the legend and map theme, or start digitizing by activating the editing mode. Long-pressing the button gives you immediate access to the main menu."),
-        "target": () => [menuButton]
+        "target": () => [dashboardButton]
       },
       {
         "type": "information",
@@ -6141,7 +6145,7 @@ ApplicationWindow {
         "type": "information",
         "title": qsTr("Local changes"),
         "description": qsTr("This cloud project has pending changes which have not been uploaded yet. Open the dashboard using this button, then tap the blue cloud icon to send them to QFieldCloud."),
-        "target": () => [menuButton]
+        "target": () => [dashboardButton]
       }
     ]
   }
