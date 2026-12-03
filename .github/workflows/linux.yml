@@ -29,17 +29,6 @@ jobs:
         with:
           submodules: recursive
 
-      - name: ♻️ Check disk space
-        run: df . -h
-
-      - name: 🧹 Reclaim disk space
-        run: |
-          sudo rm -rf /usr/local/lib/android/
-          sudo rm -rf /opt/ghc
-
-      - name: ♻️ Check disk space
-        run: df . -h
-
       - name: 🌾 Prepare variables
         id: vars
         run: |
@@ -62,19 +51,7 @@ jobs:
           sudo chmod +r /usr/share/keyrings/mono-official-archive-keyring.gpg
           echo "deb [signed-by=/usr/share/keyrings/mono-official-archive-keyring.gpg] https://download.mono-project.com/repo/ubuntu stable-focal main" | sudo tee /etc/apt/sources.list.d/mono-official-stable.list
           sudo apt update
-          sudo apt install mono-devel
-          apt-cache policy ca-certificates-mono
-          sudo apt-get -s install ca-certificates-mono
-          sudo apt-get install -y ca-certificates-mono
-          command -v cert-sync
-          cert-sync --user /etc/ssl/certs/ca-certificates.crt
-
-          date -u
-          curl -sS -o /dev/null -w 'HTTP %{http_code}\n' https://nuget.pkg.github.com/opengisch/index.json
-          mono --version
-          apt-cache search --names-only 'certificates-mono|mono.*cert'
-          dpkg -L mono-devel mono-libraries mono-runtime | grep -Ei 'cert-sync|certmgr' || true
-          cert-sync --user /etc/ssl/certs/ca-certificates.crt
+          sudo apt install mono-devel install ca-certificates-mono
 
       - name: 🐩 Install CMake and Ninja
         uses: lukka/get-cmake@latest
