@@ -2307,7 +2307,8 @@ ApplicationWindow {
     }
 
     QfToolButton {
-      id: compassArrow
+      id: compassButton
+      objectName: "compassButton"
 
       visible: mapCanvas.mapSettings.rotation !== 0 && !stateMachine.is3DView
       anchors.left: parent.left

@@ -41,11 +41,11 @@ Drawer {
     }
   }
 
-  width: Math.min(Math.max(330, closeButton.width + buttonsRow.width + menuButton.width + mainWindow.sceneLeftMargin + 1), mainWindow.width)
+  width: Math.min(Math.max(330, dashboardCloseButton.width + dashboardActionsToolbar.width + dashboardMenuButton.width + mainWindow.sceneLeftMargin + 1), mainWindow.width)
   height: parent.height
   edge: Qt.LeftEdge
   dragMargin: 10
-  interactive: allowInteractive && buttonsRowContainer.width >= buttonsRow.width
+  interactive: allowInteractive && dashboardButtonsRowContainer.width >= dashboardActionsToolbar.width
 
   topPadding: 0
   leftPadding: 0
@@ -93,17 +93,18 @@ Drawer {
     anchors.fill: parent
 
     Rectangle {
-      height: mainWindow.sceneTopMargin + Math.max(buttonsRow.height + 8, buttonsRow.childrenRect.height)
+      height: mainWindow.sceneTopMargin + Math.max(dashboardActionsToolbar.height + 8, dashboardActionsToolbar.childrenRect.height)
       Layout.fillWidth: true
       Layout.preferredHeight: height
 
       color: "transparent"
 
       QfToolButton {
-        id: closeButton
+        id: dashboardCloseButton
+        objectName: "dashboardCloseButton"
         anchors.left: parent.left
         anchors.leftMargin: mainWindow.sceneLeftMargin
-        anchors.verticalCenter: buttonsRowContainer.verticalCenter
+        anchors.verticalCenter: dashboardButtonsRowContainer.verticalCenter
         iconSource: QfTheme.getThemeVectorIcon('ic_arrow_left_white_24dp')
         iconColor: QfTheme.mainTextColor
         bgcolor: "transparent"
@@ -111,15 +112,16 @@ Drawer {
       }
 
       Flickable {
-        id: buttonsRowContainer
-        anchors.left: closeButton.right
-        anchors.right: menuButton.left
+        id: dashboardButtonsRowContainer
+        objectName: "dashboardButtonsRowContainer"
+        anchors.left: dashboardCloseButton.right
+        anchors.right: dashboardMenuButton.left
         anchors.top: parent.top
         anchors.topMargin: mainWindow.sceneTopMargin + 4
         anchors.bottomMargin: 4
-        height: buttonsRow.height
-        contentWidth: buttonsRow.width
-        contentHeight: buttonsRow.height
+        height: dashboardActionsToolbar.height
+        contentWidth: dashboardActionsToolbar.width
+        contentHeight: dashboardActionsToolbar.height
         flickableDirection: Flickable.HorizontalFlick
         clip: true
 
@@ -132,7 +134,7 @@ Drawer {
         }
 
         Row {
-          id: buttonsRow
+          id: dashboardActionsToolbar
           objectName: "dashboardActionsToolbar"
           height: QfTheme.toolButtonSize
           spacing: 1
@@ -282,9 +284,10 @@ Drawer {
       }
 
       QfToolButton {
-        id: menuButton
+        id: dashboardMenuButton
+        objectName: "dashboardMenuButton"
         anchors.right: parent.right
-        anchors.verticalCenter: buttonsRowContainer.verticalCenter
+        anchors.verticalCenter: dashboardButtonsRowContainer.verticalCenter
         iconSource: QfTheme.getThemeVectorIcon('ic_dot_menu_black_24dp')
         iconColor: QfTheme.mainTextColor
         bgcolor: "transparent"
@@ -297,6 +300,7 @@ Drawer {
 
     RowLayout {
       id: projectInformationLayout
+      objectName: "projectInformationLayout"
       Layout.fillWidth: true
       Layout.leftMargin: mainWindow.sceneLeftMargin + 10
       Layout.rightMargin: 6
@@ -324,7 +328,8 @@ Drawer {
       }
 
       QfToolButton {
-        id: temporalButton
+        id: projectTemporalSettingsButton
+        objectName: "projectTemporalSettingsButton"
         Layout.alignment: Qt.AlignVCenter
         width: 36
         height: 36
@@ -338,6 +343,7 @@ Drawer {
 
       QfToolButton {
         id: projectInformationButton
+        objectName: "projectInformationButton"
 
         property string projectDescription: {
           if (qgisProject) {
