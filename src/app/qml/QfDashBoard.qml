@@ -496,6 +496,7 @@ Drawer {
 
         QfButton {
           id: createMarkupCollectionButton
+          objectName: "createMarkupCollectionButton"
 
           anchors {
             verticalCenter: parent.verticalCenter
@@ -564,7 +565,8 @@ Drawer {
         clip: true
 
         QfButton {
-          id: toggleAllButton
+          id: toggleCollapsedLegendButton
+          objectName: "toggleCollapsedLegendButton"
 
           anchors {
             verticalCenter: parent.verticalCenter
