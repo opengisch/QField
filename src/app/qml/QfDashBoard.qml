@@ -75,15 +75,12 @@ Drawer {
 
   onProjectLoadingChanged: {
     if (projectLoading) {
-      mapThemeContainer.isLoading = true;
+      mapThemeComboBox.isLoading = true;
     } else {
       const themes = qgisProject.mapThemeCollection.mapThemes;
       mapThemeComboBox.model = themes;
-      mapThemeComboBox.enabled = themes.length > 1;
-      mapThemeComboBox.opacity = themes.length > 1 ? 1 : 0.25;
-      mapThemeContainer.visible = themes.length > 1;
       mapThemeComboBox.currentIndex = flatLayerTree.mapTheme !== '' ? mapThemeComboBox.find(flatLayerTree.mapTheme) : -1;
-      mapThemeContainer.isLoading = false;
+      mapThemeComboBox.isLoading = false;
     }
   }
 
@@ -397,8 +394,7 @@ Drawer {
       rightPadding: 10
       topPadding: label.height + 5
       bottomPadding: 5
-
-      property bool isLoading: false
+      visible: mapThemeComboBox.count > 1
 
       label: Label {
         x: parent.leftPadding
@@ -421,9 +417,13 @@ Drawer {
 
         QfComboBox {
           id: mapThemeComboBox
+
+          property bool isLoading: false
+
           Layout.fillWidth: true
           Layout.leftMargin: mainWindow.sceneLeftMargin
           font: QfTheme.defaultFont
+          enabled: count > 1
 
           popup.font: QfTheme.defaultFont
           popup.topMargin: mainWindow.sceneTopMargin
@@ -433,10 +433,10 @@ Drawer {
             target: flatLayerTree
 
             function onMapThemeChanged() {
-              if (!mapThemeContainer.isLoading && mapThemeComboBox.currentText !== flatLayerTree.mapTheme) {
-                mapThemeContainer.isLoading = true;
+              if (!mapThemeComboBox.isLoading && mapThemeComboBox.currentText !== flatLayerTree.mapTheme) {
+                mapThemeComboBox.isLoading = true;
                 mapThemeComboBox.currentIndex = flatLayerTree.mapTheme !== '' ? mapThemeComboBox.find(flatLayerTree.mapTheme) : -1;
-                mapThemeContainer.isLoading = false;
+                mapThemeComboBox.isLoading = false;
               }
 
               if (!flatLayerTree.isFrozen && flatLayerTree.mapTheme !== '') {
@@ -449,7 +449,7 @@ Drawer {
           }
 
           onCurrentTextChanged: {
-            if (!mapThemeContainer.isLoading && qgisProject.mapThemeCollection.mapThemes.length > 1 && flatLayerTree.mapTheme != mapThemeComboBox.currentText) {
+            if (!mapThemeComboBox.isLoading && qgisProject.mapThemeCollection.mapThemes.length > 1 && flatLayerTree.mapTheme != mapThemeComboBox.currentText) {
               flatLayerTree.mapTheme = mapThemeComboBox.currentText;
             }
           }
