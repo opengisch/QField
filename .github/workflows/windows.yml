@@ -221,6 +221,13 @@ jobs:
           name: ${{ env.ARTIFACT_NAME }}
           path: ${{ env.ARTIFACT_PATHNAME }}
 
+      - name: Save vcpkg SBOMs
+        uses: actions/upload-artifact@v4
+        with:
+          name: vcpkg-sboms-${{ matrix.platform_arch }}-windows
+          path: ${CMAKE_BUILD_DIR}/vcpkg_installed/${{ matrix.triplet }}/share/**/vcpkg.spdx.json
+          if-no-files-found: error
+
       - name: 📊 Upload test report
         if: always()
         uses: actions/upload-artifact@v7
@@ -285,6 +292,21 @@ jobs:
 
             *(Built from commit ${{ github.event.pull_request.head.sha }})*
           pr: ${{ github.event.number }}
+
+  devguard:
+    needs: build
+    if: ${{ !cancelled() }}
+    strategy:
+      fail-fast: false
+      matrix:
+        triplet: [arm64-windows, x64-windows]
+    uses: ./.github/workflows/devguard-vcpkg.yml
+    with:
+      build-artifact: vcpkg-sboms-${{ matrix.triplet }}
+      devguard-asset-name: "@opencode/projects/geoinformationssystem-gis/assets/qfield"
+      devguard-artifact-name: pkg:generic/myapp-${{ matrix.triplet }}
+    secrets:
+      devguard-token: ${{ secrets.DEVGUARD_TOKEN }}
 
   deploy:
     name: deploy (ms store)
