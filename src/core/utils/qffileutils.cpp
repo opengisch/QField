@@ -632,7 +632,7 @@ bool QfFileUtils::copyFile( const QString &filePath, const QString &destinationF
     return false;
   }
 
-  if ( QFileInfo::exists( filePath ) )
+  if ( !QFileInfo::exists( filePath ) )
   {
     return false;
   }
