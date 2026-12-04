@@ -5060,6 +5060,7 @@ ApplicationWindow {
     }
 
     function onLoadProjectTriggered(path, name) {
+      projectInfo.filePath = '';
       qfieldAuthRequestHandler.isProjectLoading = true;
       messageLogModel.suppress({
         "WFS": [""],
@@ -5091,13 +5092,13 @@ ApplicationWindow {
       }
       dashBoard.projectLoading = true;
       dashBoard.layerTree.freeze();
+      dashBoard.layerTree.mapTheme = '';
       mapCanvasMap.stopRendering();
       mapCanvasMap.freeze('projectload');
       busyOverlay.reset();
       busyOverlay.text = qsTr("Loading %1").arg(name !== '' ? name : path);
       busyOverlay.state = "visible";
       navigation.clearDestinationFeature();
-      projectInfo.filePath = '';
       markupManager.reset('');
       readProjectTimer.start();
     }
