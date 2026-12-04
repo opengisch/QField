@@ -55,7 +55,7 @@ jobs:
           ARTIFACT_NAME: ${{ inputs.devguard-artifact-name }}
         run: |
           set -euo pipefail
-          python3 .github/scripts/vcpkg_to_cyclonedx.py \
+          python3 scripts/vcpkg_to_cyclonedx.py \
             --input-dir sbom-inputs \
             --output sbom.cdx.json \
             --name "$ARTIFACT_NAME"
