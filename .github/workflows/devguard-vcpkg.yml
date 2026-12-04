@@ -4,15 +4,14 @@ on:
   workflow_call:
     inputs:
       build-artifact:
-        description: GitHub Actions artifact containing vcpkg.spdx.json files
+        description: Artifact containing vcpkg.spdx.json files
         required: true
         type: string
       devguard-asset-name:
-        description: DevGuard asset path
         required: true
         type: string
       devguard-artifact-name:
-        description: Stable, platform-specific artifact PURL
+        description: Stable platform-specific artifact PURL
         required: true
         type: string
       devguard-api-url:
@@ -37,18 +36,31 @@ on:
 
 jobs:
   upload:
-    name: Convert and upload vcpkg SBOM
     runs-on: ubuntu-latest
 
     steps:
-      - name: Download build SBOMs
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+      - name: Checkout converter
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Download vcpkg SPDX files
+        uses: actions/download-artifact@v8
         with:
           name: ${{ inputs.build-artifact }}
           path: sbom-inputs
 
-      - name: Install CycloneDX CLI
-        shell: bash
+      - name: Convert
+        env:
+          ARTIFACT_NAME: ${{ inputs.devguard-artifact-name }}
+        run: |
+          set -euo pipefail
+          python3 .github/scripts/vcpkg_to_cyclonedx.py \
+            --input-dir sbom-inputs \
+            --output sbom.cdx.json \
+            --name "$ARTIFACT_NAME"
+
+      - name: Install CycloneDX CLI for validation
         run: |
           set -euo pipefail
           curl -fsSL \
@@ -57,94 +69,19 @@ jobs:
           echo "bfc8b2538da86fe239bc53658bbb63c1c8c510a293c1e6891aa5bea5d3c58746  cyclonedx" | sha256sum -c
           chmod +x cyclonedx
 
-      - name: Convert and merge
-        shell: bash
-        env:
-          ARTIFACT_NAME: ${{ inputs.devguard-artifact-name }}
+      - name: Validate CycloneDX
         run: |
-          set -euo pipefail
-
-          mapfile -d '' -t files < <(
-            find sbom-inputs -type f -name vcpkg.spdx.json -print0 | sort -z
-          )
-          if ((${#files[@]} == 0)); then
-            echo "No vcpkg.spdx.json files found" >&2
-            exit 1
-          fi
-
-          mkdir -p sbom-parts
-          parts=()
-          : > expected-purls.txt
-
-          for i in "${!files[@]}"; do
-            file="${files[$i]}"
-            part="sbom-parts/$i.json"
-
-            # Require the port's vcpkg PURL so missing identities cannot
-            # silently produce an incomplete DevGuard inventory.
-            jq -er '
-              [.packages[] |
-                select(.SPDXID == "SPDXRef-port") |
-                .externalRefs[]? |
-                select(.referenceType == "purl") |
-                .referenceLocator |
-                select(startswith("pkg:vcpkg/"))] |
-              if length == 1 then .[0]
-              else error("Expected one vcpkg port PURL")
-              end
-            ' "$file" >> expected-purls.txt
-
-            ./cyclonedx convert \
-              --input-file "$file" \
-              --input-format spdxjson \
-              --output-format json \
-              --output-version v1_5 \
-              --output-file "$part"
-            parts+=("$part")
-          done
-
-          ./cyclonedx merge \
-            --input-files "${parts[@]}" \
-            --output-format json \
-            --output-version v1_5 \
-            --name "$ARTIFACT_NAME" \
-            --output-file merged.json
-
-          # DevGuard requires a unique bom-ref for each component.
-          jq '(.components // []) |=
-            (to_entries | map(.key as $i | .value |
-              if ((.["bom-ref"] // "") == "")
-              then .["bom-ref"] = "converted-component-\($i)"
-              else . end))' merged.json > sbom.cdx.json
-
-          jq -e '
-            [.components[] | ."bom-ref"] as $refs |
-            ($refs | length) == ($refs | unique | length)
-          ' sbom.cdx.json > /dev/null
-
-          sort -u expected-purls.txt -o expected-purls.txt
-          jq -r '.components[] | .purl // empty |
-            select(startswith("pkg:vcpkg/"))' sbom.cdx.json |
-            sort -u > actual-purls.txt
-          diff -u expected-purls.txt actual-purls.txt
-
           ./cyclonedx validate --input-file sbom.cdx.json \
             --input-format json --input-version v1_5 --fail-on-errors
 
-      - name: Check DevGuard configuration
-        shell: bash
-        env:
-          DEVGUARD_TOKEN: ${{ secrets.devguard-token }}
-          ASSET_NAME: ${{ inputs.devguard-asset-name }}
-          ARTIFACT_NAME: ${{ inputs.devguard-artifact-name }}
-        run: |
-          set -euo pipefail
-          test -n "$DEVGUARD_TOKEN"
-          test -n "$ASSET_NAME"
-          test -n "$ARTIFACT_NAME"
+      - name: Save converted SBOM
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ inputs.build-artifact }}-cyclonedx
+          path: sbom.cdx.json
+          if-no-files-found: error
 
-      - name: Prepare DevGuard upload script
-        shell: bash
+      - name: Prepare upload
         run: |
           cat > devguard-upload.sh <<'EOF'
           set -eu
@@ -152,7 +89,7 @@ jobs:
           test -n "$DEVGUARD_TOKEN"
           test -n "$ASSET_NAME"
           test -n "$ARTIFACT_NAME"
-      
+
           exec devguard-scanner sbom sbom.cdx.json \
             --assetName="$ASSET_NAME" \
             --token="$DEVGUARD_TOKEN" \
@@ -166,7 +103,7 @@ jobs:
             --failOnRisk="$FAIL_ON_RISK" \
             --failOnCVSS="$FAIL_ON_CVSS"
           EOF
-      
+
       - name: Upload to DevGuard
         uses: docker://ghcr.io/l3montree-dev/devguard/scanner:v1.20.0
         env:
