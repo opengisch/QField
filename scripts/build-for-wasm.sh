@@ -3,7 +3,7 @@ set -e
 
 ROOT=$(git rev-parse --show-toplevel)
 BUILD_DIR="${ROOT}/build-wasm32-emscripten"
-source "${EMSDK:?point EMSDK at an emsdk with 4.0.7 activated}/emsdk_env.sh"
+source "${EMSDK:?point EMSDK at an emsdk with 7.0.1 activated}/emsdk_env.sh"
 
 DEPS_DIR="${BUILD_DIR}/_deps"
 if [ -d "${ROOT}/build-x64-linux/_deps/vcpkg-src" ]; then

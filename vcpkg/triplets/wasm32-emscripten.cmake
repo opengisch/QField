@@ -13,7 +13,7 @@ if(DEFINED ENV{EMSDK})
   set(ENV{PKG_CONFIG_LIBDIR} "${EMSCRIPTEN_ROOT}/cache/sysroot/local/lib/pkgconfig:${EMSCRIPTEN_ROOT}/cache/sysroot/lib/pkgconfig")
 endif()
 
-set(VCPKG_C_FLAGS "-pthread -fwasm-exceptions -sSUPPORT_LONGJMP=wasm")
+set(VCPKG_C_FLAGS "-pthread -fwasm-exceptions -sSUPPORT_LONGJMP=wasm -D_LIBCPP_KEEP_TRANSITIVE_INCLUDES_LLVM23")
 set(VCPKG_CXX_FLAGS "${VCPKG_C_FLAGS}")
 set(VCPKG_CHAINLOAD_TOOLCHAIN_FILE "${VCPKG_ROOT_DIR}/scripts/toolchains/emscripten.cmake")
 

@@ -168,13 +168,13 @@ cmake --build build
 
 ## WebAssembly
 
-Install the [emsdk](https://emscripten.org/docs/getting_started/downloads.html) with the emscripten version Qt asks for (4.0.7):
+Install the [emsdk](https://emscripten.org/docs/getting_started/downloads.html) with emscripten 7.0.1:
 
 ```sh
 git clone https://github.com/emscripten-core/emsdk.git
 cd emsdk
-./emsdk install 4.0.7
-./emsdk activate 4.0.7
+./emsdk install 7.0.1
+./emsdk activate 7.0.1
 ```
 
 Then build and serve it on http://localhost:8080/qfield.html:
