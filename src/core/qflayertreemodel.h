@@ -59,16 +59,18 @@ class QfFlatLayerTreeModelBase : public QAbstractProxyModel
     QString mapTheme() const;
     void setMapTheme( const QString &mapTheme );
 
+    QModelIndex indexFromLayer( QgsMapLayer *layer );
+
     //! Update map theme as currently used by the model
     //! This should be triggered after a project has been loaded
-    Q_INVOKABLE void updateCurrentMapTheme();
+    void updateCurrentMapTheme();
 
     //! Returns TRUE if the model is frozen
     bool isFrozen() const;
     //! Freezes the model as is, with any source model signals ignored
-    Q_INVOKABLE void freeze();
+    void freeze();
     //! Unfreezes the model and resume listening to source model signals
-    Q_INVOKABLE void unfreeze( bool resetModel = false );
+    void unfreeze( bool resetModel = false );
 
     //! Sets the information if the \a nodeLayer is currently in \a tracking state
     void setLayerInTracking( QgsLayerTreeLayer *nodeLayer, bool tracking );
@@ -196,6 +198,8 @@ class QfFlatLayerTreeModel : public QSortFilterProxyModel
 
     Q_INVOKABLE QVariant data( const QModelIndex &index, int role ) const override;
     Q_INVOKABLE bool setData( const QModelIndex &index, const QVariant &value, int role ) override;
+
+    Q_INVOKABLE QModelIndex indexFromLayer( QgsMapLayer *layer );
 
     QString mapTheme() const;
     void setMapTheme( const QString &mapTheme );

@@ -54,6 +54,12 @@ bool QfFlatLayerTreeModel::setData( const QModelIndex &index, const QVariant &va
   return QSortFilterProxyModel::setData( index, value, role );
 }
 
+QModelIndex QfFlatLayerTreeModel::indexFromLayer( QgsMapLayer *layer )
+{
+  QModelIndex sourceIndex = mSourceModel->indexFromLayer( layer );
+  return mapFromSource( sourceIndex );
+}
+
 QString QfFlatLayerTreeModel::mapTheme() const
 {
   return mSourceModel->mapTheme();
@@ -511,14 +517,20 @@ void QfFlatLayerTreeModelBase::setSourceModel( QAbstractItemModel *sourceModel )
 QModelIndex QfFlatLayerTreeModelBase::mapToSource( const QModelIndex &proxyIndex ) const
 {
   if ( !proxyIndex.isValid() || !mIndexMap.contains( proxyIndex.row() ) )
+  {
     return QModelIndex();
+  }
+
   return mIndexMap[proxyIndex.row()];
 }
 
 QModelIndex QfFlatLayerTreeModelBase::mapFromSource( const QModelIndex &sourceIndex ) const
 {
   if ( !mRowMap.contains( sourceIndex ) )
+  {
     return QModelIndex();
+  }
+
   return createIndex( mRowMap[sourceIndex], sourceIndex.column() );
 }
 
@@ -1339,6 +1351,23 @@ bool QfFlatLayerTreeModelBase::setData( const QModelIndex &index, const QVariant
       return false;
   }
   BUILTIN_UNREACHABLE
+}
+
+QModelIndex QfFlatLayerTreeModelBase::indexFromLayer( QgsMapLayer *layer )
+{
+  if ( !layer )
+  {
+    return QModelIndex();
+  }
+
+  QgsLayerTreeLayer *layerNode = mLayerTreeModel->rootGroup()->findLayer( layer );
+  if ( !layerNode )
+  {
+    return QModelIndex();
+  }
+
+  QModelIndex sourceIndex = mLayerTreeModel->node2index( layerNode );
+  return mapFromSource( sourceIndex );
 }
 
 void QfFlatLayerTreeModelBase::featureCountChanged()
