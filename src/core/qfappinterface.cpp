@@ -34,6 +34,7 @@
 #include <QImageReader>
 #include <QLocale>
 #include <QQmlApplicationEngine>
+#include <QQmlExpression>
 #include <QQuickItem>
 #include <QQuickWindow>
 #include <QSettings>
@@ -188,6 +189,30 @@ QObject *QfAppInterface::positioning() const
   }
 
   return root->findChild<QObject *>( QStringLiteral( "positionSource" ) );
+}
+
+QVariant QfAppInterface::evaluate( const QString &expression, QObject *scope ) const
+{
+  if ( !scope )
+  {
+    scope = rootObject();
+  }
+  if ( !scope )
+  {
+    return QVariant();
+  }
+
+  QQmlContext *context = qmlContext( scope );
+  QQmlExpression exp( context, scope, expression );
+  const QVariant result = exp.evaluate();
+
+  if ( exp.hasError() )
+  {
+    QgsMessageLog::logMessage( QStringLiteral( "iface.evaluate error: %1" ).arg( exp.error().toString() ) );
+    return QVariant();
+  }
+
+  return result;
 }
 
 bool QfAppInterface::hasProjectOnLaunch() const

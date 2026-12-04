@@ -219,6 +219,11 @@ class QfAppInterface : public QObject
      */
     Q_INVOKABLE QObject *positioning() const;
 
+    /**
+     * Evaluates the given \a expression within the provided QML \a scope (item and QtObject). Returns
+     * an optional value if the scripts include a return statement.
+     */
+    Q_INVOKABLE QVariant evaluate( const QString &expression, QObject *scope = nullptr ) const;
 
     /**
      * Applies network proxy settings stored in QSettings to the network access manager.
