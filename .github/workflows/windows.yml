@@ -306,6 +306,8 @@ jobs:
       build-artifact: vcpkg-sboms-${{ matrix.triplet }}
       devguard-asset-name: "@opencode/projects/geoinformationssystem-gis/assets/qfield"
       devguard-artifact-name: pkg:generic/myapp-${{ matrix.triplet }}
+      devguard_api_url: "https://api.devguard.opencode.de"
+      devguard_web_ui: "https://devguard.opencode.de"
     secrets:
       devguard-token: ${{ secrets.DEVGUARD_TOKEN }}
 
