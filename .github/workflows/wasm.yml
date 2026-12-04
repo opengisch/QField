@@ -1,0 +1,108 @@
+---
+name: 🌐 WebAssembly
+on:
+  push:
+    branches:
+      - master
+      - release-**
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: build (wasm)
+    runs-on: ubuntu-24.04
+    env:
+      EMSDK_VERSION: 7.0.1
+
+    steps:
+      - name: 🐣 Checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          submodules: recursive
+
+      - name: 🌾 Prepare variables
+        run: |
+          ./scripts/ci/env_gh.sh
+          echo "BUILD_TYPE=Release" >> $GITHUB_ENV
+
+      - name: 🐵 Install Mono
+        run: |
+          sudo apt install ca-certificates gnupg
+          sudo gpg --homedir /tmp --no-default-keyring --keyring gnupg-ring:/usr/share/keyrings/mono-official-archive-keyring.gpg --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys 3FA7E0328081BFF6A14DA29AA6A19B38D3D831EF
+          sudo chmod +r /usr/share/keyrings/mono-official-archive-keyring.gpg
+          echo "deb [signed-by=/usr/share/keyrings/mono-official-archive-keyring.gpg] https://download.mono-project.com/repo/ubuntu stable-focal main" | sudo tee /etc/apt/sources.list.d/mono-official-stable.list
+          sudo apt update
+          sudo apt install mono-devel
+
+      - name: 🐩 Install CMake and Ninja
+        uses: lukka/get-cmake@latest
+        with:
+          cmakeVersion: 3.29.0
+
+      - name: 🔨 Prepare build env
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gperf autopoint '^libxcb.*-dev' libxrandr-dev libx11-xcb-dev libsm-dev libegl1-mesa-dev libglu1-mesa-dev libxrender-dev libxi-dev libxkbcommon-dev libxkbcommon-x11-dev autoconf-archive libgstreamer-gl1.0-0 libgstreamer-plugins-base1.0-0 libfuse2 libcups2-dev nasm libltdl-dev libbluetooth-dev
+          wget https://github.com/Kitware/CMake/releases/download/v3.31.6/cmake-3.31.6-linux-x86_64.sh -O /tmp/cmakeinstall.sh
+          chmod +x /tmp/cmakeinstall.sh
+          sudo /tmp/cmakeinstall.sh --prefix=/usr/local --exclude-subdir
+          rm /tmp/cmakeinstall.sh
+
+      - name: Install emsdk
+        run: |
+          git clone --depth 1 --branch ${EMSDK_VERSION} https://github.com/emscripten-core/emsdk.git "${RUNNER_TEMP}/emsdk"
+          "${RUNNER_TEMP}/emsdk/emsdk" install ${EMSDK_VERSION}
+          "${RUNNER_TEMP}/emsdk/emsdk" activate ${EMSDK_VERSION}
+          echo "EMSDK=${RUNNER_TEMP}/emsdk" >> $GITHUB_ENV
+
+      - name: 🌱 Install dependencies and generate project files
+        run: |
+          source "${EMSDK}/emsdk_env.sh"
+          source ./scripts/version_number.sh
+          source ./scripts/ci/generate-version-details.sh
+
+          cmake -S "${{ github.workspace }}" \
+                -B "build" \
+                -G Ninja \
+                -D CMAKE_BUILD_TYPE=${{ env.BUILD_TYPE }} \
+                -D WITH_VCPKG=ON \
+                -D VCPKG_TARGET_TRIPLET=wasm32-emscripten \
+                -D VCPKG_HOST_TRIPLET=x64-linux \
+                -D WITH_BLUETOOTH=OFF \
+                -D WITH_SERIALPORT=OFF \
+                -D WITH_NFC=OFF \
+                -D WITH_TEXTTOSPEECH=OFF \
+                -D APP_VERSION="${APP_VERSION}" \
+                -D APP_VERSION_STR="${APP_VERSION_STR}" \
+                -D APP_PACKAGE_NAME="${APP_PACKAGE_NAME}" \
+                -D NUGET_USERNAME=opengisch \
+                -D NUGET_TOKEN=${{ secrets.GITHUB_TOKEN }} \
+                -D VCPKG_INSTALL_OPTIONS="--x-abi-tools-use-exact-versions"
+
+      - name: 📑 Upload dep build logs
+        uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: build-logs-wasm32-emscripten
+          path: |
+            build/**/*.log
+
+      - name: 🌋 Build
+        run: |
+          source "${EMSDK}/emsdk_env.sh"
+          cmake --build build --config ${{ env.BUILD_TYPE }}
+
+      - name: 📦 Upload artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: qfield-${{ env.CI_PACKAGE_FILE_SUFFIX }}-wasm
+          path: build/output/bin

@@ -183,6 +183,13 @@ Then build and serve it on http://localhost:8080/qfield.html:
 EMSDK=[path to your emsdk] ./scripts/build-for-wasm.sh --serve
 ```
 
+To try a build made by the CI, unzip the wasm artifact of the workflow run and serve it the same way:
+
+```sh
+source [path to your emsdk]/emsdk_env.sh
+emrun --no-browser --hostname localhost --port 8080 qfield.html
+```
+
 ## iOS Simulators for x64 processors
 
 To compile for iOS simulator, make sure you have installed recent versions of flex and bison (e.g. via homebrew) and added to the path.
