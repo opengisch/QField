@@ -1,0 +1,74 @@
+diff --git a/src/network/access/qnetworkreplywasmimpl.cpp b/src/network/access/qnetworkreplywasmimpl.cpp
+index 55b3a03..d15d9ae 100644
+--- a/src/network/access/qnetworkreplywasmimpl.cpp
++++ b/src/network/access/qnetworkreplywasmimpl.cpp
+@@ -528,11 +528,14 @@ void QNetworkReplyWasmImplPrivate::downloadSucceeded(emscripten_fetch_t *fetch)
+     } else if (fetchContext->state == FetchContext::State::SENT) {
+         const auto reply = fetchContext->reply;
+         if (reply->state != QNetworkReplyPrivate::Aborted) {
++            int status = fetch->status;
+             QByteArray statusText(fetch->statusText);
+-            reply->setStatusCode(fetch->status, statusText);
+             QByteArray buffer(fetch->data, fetch->numBytes);
+-            reply->dataReceived(buffer);
+-            reply->setReplyFinished();
++            QMetaObject::invokeMethod(reply->q_func(), [reply, status, statusText, buffer]() {
++                reply->setStatusCode(status, statusText);
++                reply->dataReceived(buffer);
++                reply->setReplyFinished();
++            }, Qt::QueuedConnection);
+         }
+         reply->m_fetch = nullptr;
+         fetchContext->state = FetchContext::State::FINISHED;
+@@ -564,7 +567,9 @@ void QNetworkReplyWasmImplPrivate::stateChange(emscripten_fetch_t *fetch)
+             size_t headerLength = emscripten_fetch_get_response_headers_length(fetch);
+             QByteArray str(headerLength, Qt::Uninitialized);
+             emscripten_fetch_get_response_headers(fetch, str.data(), str.size());
+-            reply->headersReceived(str);
++            QMetaObject::invokeMethod(reply->q_func(), [reply, str]() {
++                reply->headersReceived(str);
++            }, Qt::QueuedConnection);
+         }
+     }
+ }
+@@ -579,7 +584,9 @@ void QNetworkReplyWasmImplPrivate::downloadProgress(emscripten_fetch_t *fetch)
+             uint64_t tBytes = fetch->totalBytes; // totalBytes can be 0 if server not reporting content length
+             if (tBytes == 0)
+                 tBytes = bytes;
+-            reply->emitDataReadProgress(bytes, tBytes);
++            QMetaObject::invokeMethod(reply->q_func(), [reply, bytes, tBytes]() {
++                reply->emitDataReadProgress(bytes, tBytes);
++            }, Qt::QueuedConnection);
+         }
+     }
+ }
+@@ -599,18 +606,23 @@ void QNetworkReplyWasmImplPrivate::downloadFailed(emscripten_fetch_t *fetch)
+     } else if (fetchContext->state == FetchContext::State::SENT) {
+         const auto reply = fetchContext->reply;
+         if (reply->state != QNetworkReplyPrivate::Aborted) {
++            int status = fetch->status;
+             QString reasonStr;
+-            if (fetch->status > 600)
++            if (status > 600)
+                 reasonStr = QStringLiteral("Operation canceled");
+             else
+                 reasonStr = QString::fromUtf8(fetch->statusText);
+             QByteArray statusText(fetch->statusText);
+-            reply->setStatusCode(fetch->status, statusText);
+             QByteArray buffer(fetch->data, fetch->numBytes);
+-            reply->dataReceived(buffer);
+-            reply->emitReplyError(reply->statusCodeFromHttp(fetch->status, reply->request.url()),
+-                                  reasonStr);
+-            reply->setReplyFinished();
++            QNetworkReply::NetworkError error =
++                reply->statusCodeFromHttp(status, reply->request.url());
++            QMetaObject::invokeMethod(reply->q_func(),
++                                      [reply, status, statusText, buffer, error, reasonStr]() {
++                reply->setStatusCode(status, statusText);
++                reply->dataReceived(buffer);
++                reply->emitReplyError(error, reasonStr);
++                reply->setReplyFinished();
++            }, Qt::QueuedConnection);
+         }
+         reply->m_fetch = nullptr;
+         fetchContext->state = FetchContext::State::FINISHED;

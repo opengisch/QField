@@ -56,6 +56,12 @@ if(_BUILD_FOR_ANDROID)
   set(VCPKG_CHAINLOAD_TOOLCHAIN_FILE "$ENV{ANDROID_NDK_HOME}/build/cmake/android.toolchain.cmake")
 endif()
 
+if(${VCPKG_TARGET_TRIPLET} MATCHES "emscripten")
+  set(VCPKG_CHAINLOAD_TOOLCHAIN_FILE "${CMAKE_CURRENT_LIST_DIR}/EmscriptenToolchain.cmake")
+  set(VCPKG_C_FLAGS "-pthread -fwasm-exceptions -sSUPPORT_LONGJMP=wasm")
+  set(VCPKG_CXX_FLAGS "${VCPKG_C_FLAGS}")
+endif()
+
 # Binarycache can only be used on Windows or if mono is available.
 find_program(_VCPKG_MONO mono)
 if(NOT "${NUGET_TOKEN}" STREQUAL "" AND (_HOST_IS_WINDOWS OR EXISTS "${_VCPKG_MONO}"))

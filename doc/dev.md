@@ -166,6 +166,23 @@ cmake -S QField \
 cmake --build build
 ```
 
+## WebAssembly
+
+Install the [emsdk](https://emscripten.org/docs/getting_started/downloads.html) with the emscripten version Qt asks for (4.0.7):
+
+```sh
+git clone https://github.com/emscripten-core/emsdk.git
+cd emsdk
+./emsdk install 4.0.7
+./emsdk activate 4.0.7
+```
+
+Then build and serve it on http://localhost:8080/qfield.html:
+
+```sh
+EMSDK=[path to your emsdk] ./scripts/build-for-wasm.sh --serve
+```
+
 ## iOS Simulators for x64 processors
 
 To compile for iOS simulator, make sure you have installed recent versions of flex and bison (e.g. via homebrew) and added to the path.
