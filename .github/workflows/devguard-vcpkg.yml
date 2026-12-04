@@ -143,6 +143,30 @@ jobs:
           test -n "$ASSET_NAME"
           test -n "$ARTIFACT_NAME"
 
+      - name: Prepare DevGuard upload script
+        shell: bash
+        run: |
+          cat > devguard-upload.sh <<'EOF'
+          set -eu
+          test -s sbom.cdx.json
+          test -n "$DEVGUARD_TOKEN"
+          test -n "$ASSET_NAME"
+          test -n "$ARTIFACT_NAME"
+      
+          exec devguard-scanner sbom sbom.cdx.json \
+            --assetName="$ASSET_NAME" \
+            --token="$DEVGUARD_TOKEN" \
+            --artifactName="$ARTIFACT_NAME" \
+            --origin=vcpkg \
+            --defaultRef="$DEFAULT_REF" \
+            --ref="$COMMIT_REF" \
+            --isTag="$IS_TAG" \
+            --apiUrl="$API_URL" \
+            --webUI="$WEB_UI" \
+            --failOnRisk="$FAIL_ON_RISK" \
+            --failOnCVSS="$FAIL_ON_CVSS"
+          EOF
+      
       - name: Upload to DevGuard
         uses: docker://ghcr.io/l3montree-dev/devguard/scanner:v1.20.0
         env:
@@ -157,16 +181,4 @@ jobs:
           COMMIT_REF: ${{ github.ref_name }}
           IS_TAG: ${{ github.ref_type == 'tag' }}
         with:
-          args: >-
-            sh -c 'exec devguard-scanner sbom sbom.cdx.json
-            --assetName="$ASSET_NAME"
-            --token="$DEVGUARD_TOKEN"
-            --artifactName="$ARTIFACT_NAME"
-            --origin=vcpkg
-            --defaultRef="$DEFAULT_REF"
-            --ref="$COMMIT_REF"
-            --isTag="$IS_TAG"
-            --apiUrl="$API_URL"
-            --webUI="$WEB_UI"
-            --failOnRisk="$FAIL_ON_RISK"
-            --failOnCVSS="$FAIL_ON_CVSS"'
+          args: sh /github/workspace/devguard-upload.sh
