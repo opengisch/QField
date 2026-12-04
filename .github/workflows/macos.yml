@@ -21,18 +21,18 @@ jobs:
     strategy:
       matrix:
         include:
-          - os: macos-15
+          -
             triplet: x64-osx
             deployment-target: "13.3"
             target-arch: x86_64
             run-tests: false
-          - os: macos-15
+          -
             triplet: arm64-osx
             deployment-target: "13.3"
             target-arch: arm64
             run-tests: true
     name: build (macos)
-    runs-on: ${{ matrix.os }}
+    runs-on: blacksmith-6vcpu-macos-27
 
     steps:
       - name: 🐣 Checkout
@@ -72,13 +72,46 @@ jobs:
       - name: 🍭 Setup XCode
         uses: maxim-lobanov/setup-xcode@v1.7.0
         with:
-          xcode-version: 16.2
+          xcode-version: 27
 
       - name: 🍮 ccache
         uses: hendrikmuhs/ccache-action@v1.2.26
         with:
           key: ccache-${{ matrix.triplet }}-qt6
           max-size: 200M
+
+      - name: Configure ccache for CI
+        # %compiler% -v hashes the real compiler the shim execs, so an Xcode
+        # upgrade auto-invalidates. (Shim-script edits still need a key bump.)
+        run: ccache --set-config=compiler_check='%compiler% -v'
+
+      - name: Replace Xcode clang/clang++ with env-scrubbing shims
+        run: |
+          # From https://github.com/janhcla/DecenzaPocket/blob/0363c0e010a7deb0d1fc7496e5df55d003fd1ff9/.github/workflows/ios-release.yml#L76-L106
+          # Xcode 27's clang hard-errors when the environment carries multiple
+          # conflicting *_DEPLOYMENT_TARGET vars (the runner pre-exports them):
+          #   error: conflicting deployment targets, both '26.2' and '17.0'...
+          # It trips every bare clang call during `xcodebuild archive`: the
+          # CMake compiler-ABI check AND the AUTOMOC moc_predefs script phase
+          # (which calls clang directly, bypassing CMAKE_XCODE_ATTRIBUTE_CC, so
+          # a ccache-wrapper-only approach can't catch it). Replace clang and
+          # clang++ on the active Xcode with shims that unset ALL deployment-
+          # target vars, then exec the real compiler. Target/SDK still arrive
+          # via -target / -isysroot on the command line, so iOS is identified
+          # correctly. (Root-cause fix borrowed from the Decenza iOS CI.)
+          set -e
+          XCODE_BIN="$(xcode-select -p)/Toolchains/XcodeDefault.xctoolchain/usr/bin"
+          for tool in clang clang++; do
+            if [ -f "$XCODE_BIN/$tool" ] && [ ! -f "$XCODE_BIN/$tool.real" ]; then
+              sudo mv "$XCODE_BIN/$tool" "$XCODE_BIN/$tool.real"
+              sudo tee "$XCODE_BIN/$tool" >/dev/null <<EOF
+          #!/bin/sh
+          unset MACOSX_DEPLOYMENT_TARGET IPHONEOS_DEPLOYMENT_TARGET IPHONESIMULATOR_DEPLOYMENT_TARGET MACCATALYST_DEPLOYMENT_TARGET TVOS_DEPLOYMENT_TARGET WATCHOS_DEPLOYMENT_TARGET XROS_DEPLOYMENT_TARGET DRIVERKIT_DEPLOYMENT_TARGET
+          exec "$XCODE_BIN/$tool.real" "\$@"
+          EOF
+              sudo chmod +x "$XCODE_BIN/$tool"
+            fi
+          done
 
       - name: 🐍 Setup Python
         uses: actions/setup-python@v7.1.0
@@ -89,6 +122,15 @@ jobs:
         run: |
           source ./scripts/version_number.sh
           source ./scripts/ci/generate-version-details.sh
+
+          # Unset Apple platform deployment targets injected by newer Xcode
+          # so CMake does not mix macOS and other Apple SDK targets.
+          unset IPHONEOS_DEPLOYMENT_TARGET
+          unset MACOSX_DEPLOYMENT_TARGET
+          unset XROS_DEPLOYMENT_TARGET
+          unset TVOS_DEPLOYMENT_TARGET
+          unset WATCHOS_DEPLOYMENT_TARGET
+          unset DRIVERKIT_DEPLOYMENT_TARGET
 
           cmake -S "${{ github.workspace }}" \
                 -B "${CMAKE_BUILD_DIR}" \
@@ -107,12 +149,23 @@ jobs:
                 -D CMAKE_CXX_VISIBILITY_PRESET=hidden \
                 -D CMAKE_OSX_DEPLOYMENT_TARGET=${{ matrix.deployment-target }} \
                 -D CMAKE_OSX_ARCHITECTURES=${{ matrix.target-arch }} \
+                -D CMAKE_OSX_SYSROOT=macosx \
                 -D VCPKG_TARGET_TRIPLET=${{ matrix.triplet }} \
                 -D WITH_CCACHE=ON \
                 -D VCPKG_INSTALL_OPTIONS="--x-abi-tools-use-exact-versions"
 
       - name: 🌋 Build
         run: |
+
+          # Keep platform deployment variables out of the build phase as well;
+          # each step has a separate shell, so the configure-only unset is not enough.
+          unset IPHONEOS_DEPLOYMENT_TARGET
+          unset MACOSX_DEPLOYMENT_TARGET
+          unset XROS_DEPLOYMENT_TARGET
+          unset TVOS_DEPLOYMENT_TARGET
+          unset WATCHOS_DEPLOYMENT_TARGET
+          unset DRIVERKIT_DEPLOYMENT_TARGET
+
           # https://www.reddit.com/r/MacOS/comments/f37ybt/osascript_cant_open_default_scripting_component/?utm_medium=android_app&utm_source=share
           sudo rm -rf /Library/Audio/Plug-Ins/Components
           set -o pipefail

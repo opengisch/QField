@@ -22,7 +22,7 @@ jobs:
     strategy:
       matrix:
         include:
-          - os: windows-2022
+          - os: blacksmith-4vcpu-windows-2025
             triplet: x64-windows-static
             arch: amd64
             platform_arch: x64
@@ -44,18 +44,6 @@ jobs:
         uses: actions/checkout@v7.0.1
         with:
           submodules: recursive
-
-      - name: 🧹 Cleanup space
-        shell: bash
-        run: |
-          echo "Free space before cleanup:"
-          df -h /c
-
-          # Remove Android SDKs/NDKs
-          rm -rf /c/Android
-
-          echo "Free space after cleanup:"
-          df -h /c
 
       - name: 🌾 Prepare vars
         id: vars
