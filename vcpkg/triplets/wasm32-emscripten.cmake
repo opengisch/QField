@@ -17,4 +17,5 @@ set(VCPKG_C_FLAGS "-pthread -fwasm-exceptions -sSUPPORT_LONGJMP=wasm")
 set(VCPKG_CXX_FLAGS "${VCPKG_C_FLAGS}")
 set(VCPKG_CHAINLOAD_TOOLCHAIN_FILE "${VCPKG_ROOT_DIR}/scripts/toolchains/emscripten.cmake")
 
+# TODO: fix system library leaking into the build process
 set(VCPKG_CMAKE_CONFIGURE_OPTIONS -DCMAKE_DISABLE_FIND_PACKAGE_HDF5=ON -DCMAKE_DISABLE_FIND_PACKAGE_NetCDF=ON)
