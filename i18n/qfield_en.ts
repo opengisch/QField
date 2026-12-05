@@ -5926,6 +5926,29 @@ While you can still view and use the project, it is strongly recommended to rese
     </message>
 </context>
 <context>
+    <name>QfExternalAccessoryDeviceChooser</name>
+    <message>
+        <source>Select the accessory from the list below:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>No accessories detected, refresh the list once a receiver is connected.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Refresh list</source>
+        <translation type="unfinished">Refresh list</translation>
+    </message>
+    <message>
+        <source>Accessory name:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Accessory serial number:</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>QfFeatureForm</name>
     <message>
         <source>Previous page</source>
@@ -7455,6 +7478,10 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
     <message>
         <source>UDP (NMEA)</source>
         <translation type="unfinished">UDP (NMEA)</translation>
+    </message>
+    <message>
+        <source>External accessory (NMEA)</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>

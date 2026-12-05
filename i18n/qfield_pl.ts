@@ -6113,6 +6113,29 @@ Chociaż nadal możesz wyświetlać i używać projektu, zdecydowanie zaleca si�
     </message>
 </context>
 <context>
+    <name>QfExternalAccessoryDeviceChooser</name>
+    <message>
+        <source>Select the accessory from the list below:</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>No accessories detected, refresh the list once a receiver is connected.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Refresh list</source>
+        <translation>Odśwież listę</translation>
+    </message>
+    <message>
+        <source>Accessory name:</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Accessory serial number:</source>
+        <translation type="unfinished"/>
+    </message>
+</context>
+<context>
     <name>QfFeatureForm</name>
     <message>
         <source>Previous page</source>
@@ -7892,6 +7915,10 @@ Geometrie elementów zostaną połączone w element &quot;%1&quot;, który zacho
     <message>
         <source>UDP (NMEA)</source>
         <translation>UDP (NMEA)</translation>
+    </message>
+    <message>
+        <source>External accessory (NMEA)</source>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>

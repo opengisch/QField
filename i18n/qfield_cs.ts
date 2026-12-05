@@ -6110,6 +6110,29 @@ Projekt sice můžete stále prohlížet a používat, ale důrazně doporučuje
     </message>
 </context>
 <context>
+    <name>QfExternalAccessoryDeviceChooser</name>
+    <message>
+        <source>Select the accessory from the list below:</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>No accessories detected, refresh the list once a receiver is connected.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Refresh list</source>
+        <translation>Obnovit seznam</translation>
+    </message>
+    <message>
+        <source>Accessory name:</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Accessory serial number:</source>
+        <translation type="unfinished"/>
+    </message>
+</context>
+<context>
     <name>QfFeatureForm</name>
     <message>
         <source>Previous page</source>
@@ -7888,6 +7911,10 @@ Geometrie objektů budou zkombinovány do objektu &apos;%1&apos;, který si zach
     <message>
         <source>UDP (NMEA)</source>
         <translation>UDP (NMEA)</translation>
+    </message>
+    <message>
+        <source>External accessory (NMEA)</source>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
