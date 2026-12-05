@@ -50,6 +50,53 @@ def graph(packages, roots):
 
 
 class ConvertTests(unittest.TestCase):
+    def test_spdx_license_encoding(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "vcpkg.spdx.json"
+            spdx = {
+                "spdxVersion": "SPDX-2.3", "documentNamespace": "https://example.com/doc",
+                "name": "a", "packages": [{
+                    "SPDXID": "SPDXRef-port", "name": "a", "versionInfo": "1.0",
+                    "externalRefs": [{"referenceType": "purl", "referenceLocator": "pkg:vcpkg/a@1.0"}],
+                }],
+            }
+            for value, expected in (
+                ("MIT", [{"license": {"id": "MIT"}}]),
+                ("MIT OR Apache-2.0", [{"expression": "MIT OR Apache-2.0"}]),
+                ("LicenseRef-vcpkg-null", [{"expression": "LicenseRef-vcpkg-null"}]),
+                ("NOASSERTION", None),
+            ):
+                spdx["packages"][0]["licenseConcluded"] = value
+                path.write_text(json.dumps(spdx), encoding="utf-8")
+                with contextlib.redirect_stderr(io.StringIO()):
+                    component, _ = converter.convert(path)
+                self.assertEqual(component.get("licenses"), expected)
+
+    def test_source_licenses_only_when_mapping_is_unambiguous(self):
+        ports = [
+            port("a", ["one"]), port("b", ["shared"]), port("c", ["shared"]),
+            port("d", ["conflict"]), port("e", ["conflict"]),
+            port("f", ["one-of-many", "other"]),
+            port("g", ["unknown"]), port("h", ["unknown"]),
+            port("i", ["partial"]),
+        ]
+        for component, _ in ports:
+            component["licenses"] = [{"license": {"id": "MIT"}}]
+        ports[4][0]["licenses"] = [{"license": {"id": "Apache-2.0"}}]
+        del ports[7][0]["licenses"]
+        ports[8][0]["properties"].append({
+            "name": "vcpkg:spdx:source-resources", "value": json.dumps([{}, {}]),
+        })
+        with contextlib.redirect_stderr(io.StringIO()):
+            bom = converter.build_bom(
+                ports, graph([package(item[0]["name"]) for item in ports],
+                             [item[0]["name"] for item in ports]), "qfield")
+        components = {component["name"]: component for component in bom["components"]}
+        self.assertEqual(components["one"]["licenses"], [{"license": {"id": "MIT"}}])
+        self.assertEqual(components["shared"]["licenses"], [{"license": {"id": "MIT"}}])
+        for name in ("conflict", "one-of-many", "other", "unknown", "partial"):
+            self.assertNotIn("licenses", components[name])
+
     def test_graph_preserves_direct_and_transitive_edges_without_source_depth(self):
         packages = [package("a", [("b", False)]), package("b"), package("tool", host_only=True)]
         ports = [port("a", ["a"]), port("b", ["b"]), port("tool", [])]

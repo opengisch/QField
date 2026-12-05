@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import re
 import sys
 import uuid
 from pathlib import Path
@@ -95,7 +96,10 @@ def convert(path):
         component["externalReferences"] = [{"type": "website", "url": port["homepage"]}]
     license_value = port.get("licenseConcluded", "NOASSERTION")
     if license_value not in ("NOASSERTION", "NONE", ""):
-        component["licenses"] = [{"expression": license_value}]
+        if re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9.-]*", license_value) and not license_value.startswith("LicenseRef-"):
+            component["licenses"] = [{"license": {"id": license_value}}]
+        else:
+            component["licenses"] = [{"expression": license_value}]
         properties.append({"name": "vcpkg:spdx:license-concluded", "value": license_value})
     else:
         print(f"warning: {path}: no concluded license", file=sys.stderr)
@@ -168,6 +172,27 @@ def build_bom(ports, graph, name):
     for ref, specs in owners.items():
         if len(specs) > 1:
             print(f"warning: {', '.join(sorted(specs))}: share a source; projected edges are merged", file=sys.stderr)
+        if components[ref]["purl"].startswith("pkg:vcpkg/"):
+            continue
+        # A port license is a package-level conclusion, not necessarily a
+        # license for each bundled source or a source shared by different ports.
+        port_licenses = [
+            json.dumps(by_spec[spec][0].get("licenses"), sort_keys=True)
+            for spec in specs
+        ]
+
+        def has_single_source(spec):
+            port, sources = by_spec[spec]
+            resources = next((json.loads(prop["value"]) for prop in port["properties"]
+                              if prop["name"] == "vcpkg:spdx:source-resources"), sources)
+            return len(sources) == 1 and len(resources) == 1
+
+        if all(has_single_source(spec) and by_spec[spec][0].get("licenses")
+               for spec in specs) and len(set(port_licenses)) == 1:
+            components[ref]["licenses"] = by_spec[specs[0]][0]["licenses"]
+        elif any(by_spec[spec][0].get("licenses") for spec in specs):
+            print(f"warning: {', '.join(sorted(specs))}: cannot unambiguously assign port license to source",
+                  file=sys.stderr)
 
     edges = {ref: set() for ref in components}
     for spec, package in packages.items():
