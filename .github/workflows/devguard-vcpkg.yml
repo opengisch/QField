@@ -50,6 +50,9 @@ jobs:
           name: ${{ inputs.build-artifact }}
           path: sbom-inputs
 
+      - name: Test converter
+        run: python3 -m unittest discover -s test -p 'test_vcpkg_sbom.py'
+
       - name: Convert
         env:
           ARTIFACT_NAME: ${{ inputs.devguard-artifact-name }}
@@ -57,6 +60,7 @@ jobs:
           set -euo pipefail
           python3 scripts/vcpkg_to_cyclonedx.py \
             --input-dir sbom-inputs \
+            --graph sbom-inputs/depend-info.json \
             --output sbom.cdx.json \
             --name "$ARTIFACT_NAME"
 

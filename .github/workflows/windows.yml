@@ -132,11 +132,26 @@ jobs:
                 -D PACKAGE_ZIP=ON \
                 ${EXTRA_CMAKE_ARGS}
 
+      - name: Capture vcpkg dependency graph
+        shell: bash
+        run: |
+          set -euo pipefail
+          VCPKG_ROOT=$(sed -n 's/^VCPKG_ROOT:\(STRING\|PATH\)=//p' "${CMAKE_BUILD_DIR}/CMakeCache.txt" | tr -d '\r')
+          test -n "$VCPKG_ROOT"
+          python scripts/vcpkg_dependency_graph.py \
+            --vcpkg "$VCPKG_ROOT/vcpkg.exe" \
+            --manifest-dir "${{ github.workspace }}" \
+            --triplet "${{ matrix.triplet }}" \
+            --host-triplet "${{ matrix.triplet }}" \
+            --output "${CMAKE_BUILD_DIR}/vcpkg_installed/${{ matrix.triplet }}/share/depend-info.json"
+
       - name: Save vcpkg SBOMs
         uses: actions/upload-artifact@v7
         with:
           name: vcpkg-sboms-${{ matrix.platform_arch }}-windows
-          path: ${{ env.CMAKE_BUILD_DIR }}/vcpkg_installed/${{ matrix.triplet }}/share/**/vcpkg.spdx.json
+          path: |
+            ${{ env.CMAKE_BUILD_DIR }}/vcpkg_installed/${{ matrix.triplet }}/share/**/vcpkg.spdx.json
+            ${{ env.CMAKE_BUILD_DIR }}/vcpkg_installed/${{ matrix.triplet }}/share/depend-info.json
           if-no-files-found: error
 
       - name: 📑 Upload dep build logs
