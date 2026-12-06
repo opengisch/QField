@@ -1,0 +1,41 @@
+import org.gradle.api.artifacts.component.ModuleComponentIdentifier
+import org.gradle.api.attributes.Usage
+
+apply from: '../sentry-dependency.gradle'
+
+repositories {
+    mavenCentral()
+    google()
+}
+
+configurations {
+    sentryArtifacts {
+        canBeConsumed = false
+        canBeResolved = true
+        attributes {
+            attribute(Usage.USAGE_ATTRIBUTE, objects.named(Usage, Usage.JAVA_RUNTIME))
+        }
+    }
+}
+
+dependencies {
+    sentryArtifacts sentryAndroidDependency
+}
+
+def sentryNdk = configurations.sentryArtifacts.incoming.artifactView {
+    componentFilter { id ->
+        id instanceof ModuleComponentIdentifier &&
+            id.group == 'io.sentry' && id.module == 'sentry-android-ndk'
+    }
+}.files
+
+tasks.register('extractSentryNdk', Sync) {
+    from { zipTree(sentryNdk.singleFile) }
+    include 'jni/**'
+    into '/tmp/sentry-android-ndk'
+    doLast {
+        if (!file('/tmp/sentry-android-ndk/jni/include').isDirectory()) {
+            throw new GradleException('Sentry NDK headers not found in AAR')
+        }
+    }
+}
