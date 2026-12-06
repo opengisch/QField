@@ -6110,11 +6110,11 @@ While you can still view and use the project, it is strongly recommended to rese
     <name>QfExternalAccessoryDeviceChooser</name>
     <message>
         <source>Select the accessory from the list below:</source>
-        <translation type="unfinished"/>
+        <translation>请从以下列表中选择附件：</translation>
     </message>
     <message>
         <source>No accessories detected, refresh the list once a receiver is connected.</source>
-        <translation type="unfinished"/>
+        <translation>未检测到附件，请在连接接收器后刷新列表。</translation>
     </message>
     <message>
         <source>Refresh list</source>
@@ -6122,11 +6122,11 @@ While you can still view and use the project, it is strongly recommended to rese
     </message>
     <message>
         <source>Accessory name:</source>
-        <translation type="unfinished"/>
+        <translation>附件名称：</translation>
     </message>
     <message>
         <source>Accessory serial number:</source>
-        <translation type="unfinished"/>
+        <translation>附件序列号：</translation>
     </message>
 </context>
 <context>
@@ -7906,7 +7906,7 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
     </message>
     <message>
         <source>External accessory (NMEA)</source>
-        <translation type="unfinished"/>
+        <translation>外部附件 (NMEA)</translation>
     </message>
 </context>
 <context>
