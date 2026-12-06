@@ -6107,6 +6107,29 @@ While you can still view and use the project, it is strongly recommended to rese
     </message>
 </context>
 <context>
+    <name>QfExternalAccessoryDeviceChooser</name>
+    <message>
+        <source>Select the accessory from the list below:</source>
+        <translation>请从以下列表中选择附件：</translation>
+    </message>
+    <message>
+        <source>No accessories detected, refresh the list once a receiver is connected.</source>
+        <translation>未检测到附件，请在连接接收器后刷新列表。</translation>
+    </message>
+    <message>
+        <source>Refresh list</source>
+        <translation>刷新列表</translation>
+    </message>
+    <message>
+        <source>Accessory name:</source>
+        <translation>附件名称：</translation>
+    </message>
+    <message>
+        <source>Accessory serial number:</source>
+        <translation>附件序列号：</translation>
+    </message>
+</context>
+<context>
     <name>QfFeatureForm</name>
     <message>
         <source>Previous page</source>
@@ -7881,6 +7904,10 @@ The features geometries will be combined into feature &apos;%1&apos;, which will
         <source>UDP (NMEA)</source>
         <translation>UDP (NMEA)</translation>
     </message>
+    <message>
+        <source>External accessory (NMEA)</source>
+        <translation>外部附件 (NMEA)</translation>
+    </message>
 </context>
 <context>
     <name>QfPositioningInformationModel</name>
@@ -9177,10 +9204,6 @@ project</source>
     <message>
         <source>How&apos;s %1 working for you?</source>
         <translation>对您来说%1操作如何？</translation>
-    </message>
-    <message>
-        <source>One tap is all it takes.</source>
-        <translation>只需一次点击即可。</translation>
     </message>
     <message>
         <source>Could be better</source>

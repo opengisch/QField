@@ -19,10 +19,12 @@
 #include "qfcloudutils.h"
 #include "qfdeltafilewrapper.h"
 #include "qffileutils.h"
+#include "qgsgpkgflusher.h"
 
 #include <QDirIterator>
 #include <QFileInfo>
 #include <QQmlEngine>
+#include <QTimer>
 #include <qgsmessagelog.h>
 
 #define MAX_REDIRECTS_ALLOWED 10
@@ -314,13 +316,13 @@ void QfCloudProject::setDeltaFilePushStatus( DeltaFileStatus deltaFilePushStatus
   emit deltaFilePushStatusChanged();
 }
 
-void QfCloudProject::setDeltaFilePushStatusString( const QString &deltaFilePushStatusString )
+void QfCloudProject::setDeltaFilePushError( const QfCloudError &deltaFilePushError )
 {
-  if ( mDeltaFilePushStatusString == deltaFilePushStatusString )
+  if ( mDeltaFilePushError == deltaFilePushError )
     return;
 
-  mDeltaFilePushStatusString = deltaFilePushStatusString;
-  emit deltaFilePushStatusStringChanged();
+  mDeltaFilePushError = deltaFilePushError;
+  emit deltaFilePushErrorChanged();
 }
 
 void QfCloudProject::setDeltaLayersToDownload( const QStringList &deltaLayersToDownload )
@@ -359,13 +361,13 @@ void QfCloudProject::setPackagingStatus( PackagingStatus packagingStatus )
   emit packagingStatusChanged();
 }
 
-void QfCloudProject::setPackagingStatusString( const QString &packagingStatusString )
+void QfCloudProject::setPackagingError( const QfCloudError &packagingError )
 {
-  if ( mPackagingStatusString == packagingStatusString )
+  if ( mPackagingError == packagingError )
     return;
 
-  mPackagingStatusString = packagingStatusString;
-  emit packagingStatusStringChanged();
+  mPackagingError = packagingError;
+  emit packagingErrorChanged();
 }
 
 void QfCloudProject::setPackagedLayerErrors( const QStringList &packagedLayerErrors )
@@ -543,7 +545,7 @@ void QfCloudProject::downloadAttachment( const QString &fileName )
     file->setAutoRemove( false );
     if ( !file->open() )
     {
-      emit downloadAttachmentFinished( fileName, tr( "Failed to open temporary file for `%1`, reason:\n%2" ).arg( fileName ).arg( file->errorString() ) );
+      emit downloadAttachmentFinished( fileName, QfCloudError( tr( "Failed to open temporary file for `%1`, reason:\n%2" ).arg( fileName ).arg( file->errorString() ) ) );
       mAttachmentsFileTransfers.remove( fileName );
       return;
     }
@@ -600,7 +602,7 @@ void QfCloudProject::downloadAttachmentConnections( const QString &fileKey )
     if ( hasError )
     {
       rawReply->abort();
-      emit downloadAttachmentFinished( fileKey, errorMessage );
+      emit downloadAttachmentFinished( fileKey, QfCloudError( errorMessage ) );
       mAttachmentsFileTransfers.remove( fileKey );
       return;
     }
@@ -617,7 +619,7 @@ void QfCloudProject::downloadAttachmentConnections( const QString &fileKey )
     {
       errorMessage = tr( "Network error. Failed to download attachment `%1`." ).arg( mAttachmentsFileTransfers[fileKey].fileName );
       rawReply->abort();
-      emit downloadAttachmentFinished( fileKey, errorMessage );
+      emit downloadAttachmentFinished( fileKey, QfCloudError( errorMessage ) );
       mAttachmentsFileTransfers.remove( fileKey );
       return;
     }
@@ -629,7 +631,7 @@ void QfCloudProject::downloadAttachmentConnections( const QString &fileKey )
     {
       errorMessage = QStringLiteral( "Failed to create attachment directory at `%1`" ).arg( dir.path() );
       rawReply->abort();
-      emit downloadAttachmentFinished( mAttachmentsFileTransfers[fileKey].fileName, errorMessage );
+      emit downloadAttachmentFinished( mAttachmentsFileTransfers[fileKey].fileName, QfCloudError( errorMessage ) );
       mAttachmentsFileTransfers.remove( fileKey );
       return;
     }
@@ -643,7 +645,7 @@ void QfCloudProject::downloadAttachmentConnections( const QString &fileKey )
     {
       errorMessage = QStringLiteral( "Failed to remove pre-existing attachment before overwriting stored at `%1`, reason:\n%2" ).arg( destinationFileName ).arg( file.errorString() );
       rawReply->abort();
-      emit downloadAttachmentFinished( mAttachmentsFileTransfers[fileKey].fileName, errorMessage );
+      emit downloadAttachmentFinished( mAttachmentsFileTransfers[fileKey].fileName, QfCloudError( errorMessage ) );
       mAttachmentsFileTransfers.remove( fileKey );
       return;
     }
@@ -652,7 +654,7 @@ void QfCloudProject::downloadAttachmentConnections( const QString &fileKey )
     {
       errorMessage = QStringLiteral( "Failed to write downloaded attachment stored at `%1`, reason:\n%2" ).arg( destinationFileName ).arg( file.errorString() );
       rawReply->abort();
-      emit downloadAttachmentFinished( mAttachmentsFileTransfers[fileKey].fileName, errorMessage );
+      emit downloadAttachmentFinished( mAttachmentsFileTransfers[fileKey].fileName, QfCloudError( errorMessage ) );
       mAttachmentsFileTransfers.remove( fileKey );
       return;
     }
@@ -692,7 +694,7 @@ void QfCloudProject::packageAndDownload()
   emit downloadProgressChanged();
 
   setPackagingStatus( PackagingUnstartedStatus );
-  setPackagingStatusString( QString() );
+  setPackagingError( QfCloudError() );
   setPackagedLayerErrors( QStringList() );
   setStatus( ProjectStatus::Downloading );
   setErrorStatus( NoErrorStatus );
@@ -707,7 +709,7 @@ void QfCloudProject::packageAndDownload()
       startJob( JobType::Package );
 
       QObject *tempProjectJobFinishedParent = new QObject( this ); // we need this to unsubscribe
-      connect( this, &QfCloudProject::jobFinished, tempProjectJobFinishedParent, [this, tempProjectJobFinishedParent]( const JobType type, const QString &errorString ) {
+      connect( this, &QfCloudProject::jobFinished, tempProjectJobFinishedParent, [this, tempProjectJobFinishedParent]( const JobType type, const QfCloudError &error ) {
         if ( type != JobType::Package )
         {
           QMetaEnum me = QMetaEnum::fromType<JobType>();
@@ -727,19 +729,19 @@ void QfCloudProject::packageAndDownload()
 
         if ( mJobs[type].status != JobFinishedStatus )
         {
-          QgsLogger::warning( QStringLiteral( "Project %1: packaging has an error: %2" ).arg( mId, errorString ) );
+          QgsLogger::warning( QStringLiteral( "Project %1: packaging has an error: %2" ).arg( mId, error.message() ) );
 
           mJobs.take( type );
 
           setPackagingStatus( PackagingErrorStatus );
-          setPackagingStatusString( errorString );
+          setPackagingError( error );
 
-          emit downloadFinished( tr( "Packaging job finished unsuccessfully for `%1`. %2" ).arg( mName ).arg( errorString ) );
+          emit downloadFinished( error );
           return;
         }
 
         setPackagingStatus( PackagingFinishedStatus );
-        setPackagingStatusString( QString() );
+        setPackagingError( QfCloudError() );
 
         download();
       } );
@@ -758,7 +760,7 @@ void QfCloudProject::packageAndDownload()
     refreshData( ProjectRefreshReason::Package );
 
     QObject *tempProjectRefreshParent = new QObject( this ); // we need this to unsubscribe
-    connect( this, &QfCloudProject::dataRefreshed, tempProjectRefreshParent, [this, tempProjectRefreshParent, repackageIfNeededAndThenDownload]( const ProjectRefreshReason reason, const QString &error ) {
+    connect( this, &QfCloudProject::dataRefreshed, tempProjectRefreshParent, [this, tempProjectRefreshParent, repackageIfNeededAndThenDownload]( const ProjectRefreshReason reason, const QfCloudError &error ) {
       if ( reason != ProjectRefreshReason::Package )
       {
         QgsLogger::critical( QStringLiteral( "Project %1: unexpected job type, expected %2 but %3 received." ).arg( mId ).arg( static_cast<int>( ProjectRefreshReason::Package ) ).arg( static_cast<int>( reason ) ) );
@@ -775,10 +777,10 @@ void QfCloudProject::packageAndDownload()
         return;
       }
 
-      if ( !error.isNull() )
+      if ( error.hasError() )
       {
-        QgsLogger::debug( QStringLiteral( "Project %1: refreshing data finished with an error: %2." ).arg( mId, error ) );
-        emit downloadFinished( tr( "Failed to refresh the latest info for `%1`: %2" ).arg( mName, error ) );
+        QgsLogger::debug( QStringLiteral( "Project %1: refreshing data finished with an error: %2." ).arg( mId, error.message() ) );
+        emit downloadFinished( error );
         return;
       }
 
@@ -787,7 +789,7 @@ void QfCloudProject::packageAndDownload()
   }
 
   QObject *tempProjectDownloadFinishedParent = new QObject( this ); // we need this to unsubscribe
-  connect( this, &QfCloudProject::downloadFinished, tempProjectDownloadFinishedParent, [this, tempProjectDownloadFinishedParent]( const QString &error ) {
+  connect( this, &QfCloudProject::downloadFinished, tempProjectDownloadFinishedParent, [this, tempProjectDownloadFinishedParent]( const QfCloudError &error ) {
     tempProjectDownloadFinishedParent->deleteLater();
 
     if ( mPackagingStatus == PackagingAbortStatus )
@@ -812,11 +814,10 @@ void QfCloudProject::packageAndDownload()
 
     mActiveFilesToDownload.clear();
 
-    const bool hasError = !error.isNull();
-    if ( hasError )
+    if ( error.hasError() )
     {
       setErrorStatus( DownloadErrorStatus );
-      QgsMessageLog::logMessage( QStringLiteral( "Downloading project `%1` finished with an error: %2" ).arg( mId ).arg( error ) );
+      QgsMessageLog::logMessage( QStringLiteral( "Downloading project `%1` finished with an error: %2" ).arg( mId ).arg( error.message() ) );
     }
     else
     {
@@ -850,7 +851,7 @@ void QfCloudProject::download()
     if ( rawReply->error() != QNetworkReply::NoError )
     {
       QgsLogger::debug( QStringLiteral( "Project %1: failed to get latest package data. %2" ).arg( mId, QfCloudConnection::errorString( rawReply ) ) );
-      emit downloadFinished( tr( "Failed to get latest package data." ) );
+      emit downloadFinished( QfCloudConnection::error( rawReply ) );
       return;
     }
 
@@ -861,7 +862,7 @@ void QfCloudProject::download()
     if ( packageId.isNull() || packagedAt.isNull() || !payload.value( QStringLiteral( "files" ) ).isArray() )
     {
       QgsLogger::debug( QStringLiteral( "Project %1: JSON for package does not contain the expected fields: package_id(string), packaged_at(string), files(array), layers(object)" ).arg( mId ) );
-      emit downloadFinished( tr( "Latest package data response error." ) );
+      emit downloadFinished( QfCloudError( tr( "Latest package data response error." ) ) );
       return;
     }
 
@@ -901,7 +902,7 @@ void QfCloudProject::download()
       if ( !fileObject.value( QStringLiteral( "size" ) ).isDouble() || fileName.isEmpty() || cloudEtag.isEmpty() )
       {
         QgsLogger::debug( QStringLiteral( "Project %1: package in \"files\" list does not contain the expected fields: size(int), name(string), md5sum(string)" ).arg( mId ) );
-        emit downloadFinished( tr( "Latest package data structure error." ) );
+        emit downloadFinished( QfCloudError( tr( "Latest package data structure error." ) ) );
         return;
       }
 
@@ -999,7 +1000,7 @@ void QfCloudProject::download()
                 || cloudEtag.isEmpty() )
               {
                 QgsLogger::debug( QStringLiteral( "Project %1: package in \"files\" list does not contain the expected fields: size(int), name(string), md5sum(string)" ).arg( mSharedDatasetsProjectId ) );
-                emit downloadFinished( tr( "Latest package data structure error." ) );
+                emit downloadFinished( QfCloudError( tr( "Latest package data structure error." ) ) );
                 return;
               }
 
@@ -1022,7 +1023,7 @@ void QfCloudProject::download()
         else
         {
           QgsLogger::debug( QStringLiteral( "Project %1: failed to get latest shared datasets data. %2" ).arg( mId, QfCloudConnection::errorString( localizedDatasetsRawReply ) ) );
-          emit downloadFinished( tr( "Failed to get latest package data." ) );
+          emit downloadFinished( QfCloudError( tr( "Failed to get latest package data." ) ) );
           return;
         }
 
@@ -1337,6 +1338,23 @@ void QfCloudProject::downloadFileConnections( const QString &fileKey )
 
     if ( !hasError )
     {
+      const QByteArray remainingData = rawReply->readAll();
+      if ( !remainingData.isEmpty() )
+      {
+        const QString partialFileName = mDownloadFileTransfers[fileKey].partialFilePath;
+        QFile file( partialFileName );
+        const bool isWritten = file.open( QIODevice::WriteOnly | QIODevice::Append ) && file.write( remainingData ) == remainingData.size();
+        if ( !isWritten )
+        {
+          hasError = true;
+          errorMessageDetail = file.errorString();
+          errorMessage = tr( "File system error. Failed to write to partial file `%1`." ).arg( partialFileName );
+        }
+      }
+    }
+
+    if ( !hasError )
+    {
       mDownloadBytesReceived -= mDownloadFileTransfers[fileKey].bytesTransferred;
       mDownloadBytesReceived += mDownloadFileTransfers[fileKey].bytesTotal;
       mDownloadProgress = std::clamp( ( static_cast<double>( mDownloadBytesReceived ) / std::max( mDownloadBytesTotal, static_cast<qint64>( 1 ) ) ), 0., 1. );
@@ -1405,7 +1423,7 @@ void QfCloudProject::downloadFilesCompleted( bool emptyDownload )
     // move the files from their temporary location to their permanent one
     if ( !moveDownloadedFilesToPermanentStorage() )
     {
-      emit downloadFinished( tr( "Failed to copy some of the downloaded files on your device. Check your device storage." ) );
+      emit downloadFinished( QfCloudError( tr( "Failed to copy some of the downloaded files on your device. Check your device storage." ) ) );
       return;
     }
 
@@ -1583,7 +1601,7 @@ void QfCloudProject::logFailedDownload( const QString &fileKey, const QString &e
 
   QgsMessageLog::logMessage( QStringLiteral( "%1\n%2" ).arg( baseMessage, errorMessageDetail ) );
 
-  emit downloadFinished( trimmedMessage );
+  emit downloadFinished( QfCloudError( trimmedMessage ) );
 }
 
 void QfCloudProject::push( bool shouldDownloadUpdates )
@@ -1621,7 +1639,7 @@ void QfCloudProject::push( bool shouldDownloadUpdates )
   setStatus( ProjectStatus::Pushing );
   setDeltaFileId( mDeltaFileWrapper->id() );
   setDeltaFilePushStatus( DeltaLocalStatus );
-  setDeltaFilePushStatusString( QString() );
+  setDeltaFilePushError( QfCloudError() );
   mPushDeltaProgress = 0.0;
 
   emit pushDeltaProgressChanged();
@@ -1690,10 +1708,10 @@ void QfCloudProject::push( bool shouldDownloadUpdates )
     // if there is an error, cannot continue sync
     if ( deltasReply->error() != QNetworkReply::NoError )
     {
-      setDeltaFilePushStatusString( QfCloudConnection::errorString( deltasReply ) );
+      setDeltaFilePushError( QfCloudConnection::error( deltasReply ) );
       // TODO check why exactly we failed
       // maybe the project does not exist, then create it?
-      QgsMessageLog::logMessage( QStringLiteral( "Failed to upload delta file, reason:\n%1\n%2" ).arg( deltasReply->errorString(), mDeltaFilePushStatusString ) );
+      QgsMessageLog::logMessage( QStringLiteral( "Failed to upload delta file, reason:\n%1\n%2" ).arg( deltasReply->errorString(), mDeltaFilePushError.message() ) );
 
       mDeltaFileWrapper->setIsPushing( false );
 
@@ -1810,13 +1828,13 @@ void QfCloudProject::push( bool shouldDownloadUpdates )
         // download the updated files, so the files are for sure the same on the client and on the server
         if ( shouldDownloadUpdates )
         {
-          emit pushFinished( true, QString() );
+          emit pushFinished( true, QfCloudError() );
           packageAndDownload();
         }
         else
         {
           emit statusChanged();
-          emit pushFinished( false, QString() );
+          emit pushFinished( false, QfCloudError() );
 
           refreshData( ProjectRefreshReason::DeltaPushed );
         }
@@ -1829,7 +1847,7 @@ void QfCloudProject::cancelPush()
   setStatus( ProjectStatus::Idle );
   setErrorStatus( PushErrorStatus );
 
-  emit pushFinished( false, mDeltaFilePushStatusString );
+  emit pushFinished( false, mDeltaFilePushError );
 
   return;
 }
@@ -1862,9 +1880,8 @@ void QfCloudProject::startJob( JobType type )
 
     if ( rawReply->error() != QNetworkReply::NoError )
     {
-      QString errorString = QfCloudConnection::errorString( rawReply );
-      QgsLogger::debug( QStringLiteral( "Project %1: job creation failed with an error: %2" ).arg( mId, errorString ) );
-      emit jobFinished( type, errorString );
+      QgsLogger::debug( QStringLiteral( "Project %1: job creation failed with an error: %2" ).arg( mId, QfCloudConnection::errorString( rawReply ) ) );
+      emit jobFinished( type, QfCloudConnection::error( rawReply ) );
       return;
     }
 
@@ -1874,7 +1891,7 @@ void QfCloudProject::startJob( JobType type )
     if ( jobId.isEmpty() )
     {
       QgsLogger::debug( QStringLiteral( "Project %1: job creation finished, but missing id key from the response payload" ).arg( mId ) );
-      emit jobFinished( type, tr( "Job creation finished, but the server response is missing required fields: id(string)" ).arg( jobId ) );
+      emit jobFinished( type, QfCloudError( tr( "Job creation finished, but the server response is missing required fields: id(string)" ).arg( jobId ) ) );
       return;
     }
 
@@ -1888,7 +1905,7 @@ void QfCloudProject::startJob( JobType type )
 
 void QfCloudProject::getDeltaStatus()
 {
-  setDeltaFilePushStatusString( QString() );
+  setDeltaFilePushError( QfCloudError() );
 
   QfNetworkReply *deltaStatusReply = mCloudConnection->get( QStringLiteral( "/api/v1/deltas/%1/%2/" ).arg( mId, mDeltaFileId ) );
   connect( deltaStatusReply, &QfNetworkReply::finished, this, [this, deltaStatusReply]() {
@@ -1902,7 +1919,7 @@ void QfCloudProject::getDeltaStatus()
     {
       setDeltaFilePushStatus( DeltaErrorStatus );
       // TODO this is oversimplification. e.g. 404 error is when the requested delta file id is not existant
-      setDeltaFilePushStatusString( QfCloudConnection::errorString( rawReply ) );
+      setDeltaFilePushError( QfCloudConnection::error( rawReply ) );
 
       emit networkDeltaStatusChecked();
       return;
@@ -1915,13 +1932,13 @@ void QfCloudProject::getDeltaStatus()
     if ( !isValid )
     {
       setDeltaFilePushStatus( DeltaErrorStatus );
-      setDeltaFilePushStatusString( errorString );
+      setDeltaFilePushError( QfCloudError( errorString ) );
 
       emit networkDeltaStatusChecked();
       return;
     }
 
-    setDeltaFilePushStatusString( QString() );
+    setDeltaFilePushError( QfCloudError() );
 
     const bool pendingDeltas = std::any_of( deltas.begin(), deltas.end(), []( const QfCloudDelta &delta ) {
       switch ( delta.status )
@@ -2183,7 +2200,7 @@ void QfCloudProject::refreshData( ProjectRefreshReason reason )
 
     if ( rawReply->error() != QNetworkReply::NoError )
     {
-      emit dataRefreshed( reason, QfCloudConnection::errorString( rawReply ) );
+      emit dataRefreshed( reason, QfCloudConnection::error( rawReply ) );
       return;
     }
 
@@ -2203,7 +2220,7 @@ void QfCloudProject::refreshData( ProjectRefreshReason reason )
       || !projectData.value( "can_repackage" ).isBool()
       || !projectData.value( "needs_repackaging" ).isBool() )
     {
-      emit dataRefreshed( reason, tr( "project(%1) trigger response refresh not contain all the expected keys: name(string), owner(string), description(string), user_role(string), is_public(bool), can_repackage(bool), needs_repackaging(bool)" ).arg( projectId ) );
+      emit dataRefreshed( reason, QfCloudError( tr( "project(%1) trigger response refresh not contain all the expected keys: name(string), owner(string), description(string), user_role(string), is_public(bool), can_repackage(bool), needs_repackaging(bool)" ).arg( projectId ) ) );
       return;
     }
 
@@ -2253,7 +2270,7 @@ void QfCloudProject::cancelDownload()
   QgsMessageLog::logMessage( QStringLiteral( "Download of project id `%1` aborted" ).arg( mId ) );
 
   setPackagingStatus( PackagingAbortStatus );
-  setPackagingStatusString( tr( "aborted" ) );
+  setPackagingError( QfCloudError( tr( "aborted" ) ) );
   setErrorStatus( NoErrorStatus );
   setIsPackagingActive( false );
   setIsPackagingFailed( true );
@@ -2469,7 +2486,7 @@ void QfCloudProject::uploadLocalPath( QString localPath, bool deleteAfterSuccess
   const QString localPathError = QfCloudUtils::checkCloudifyFeasibility( localPath );
   if ( !localPathError.isEmpty() )
   {
-    emit uploadFinished( localPathError );
+    emit uploadFinished( QfCloudError( localPathError ) );
     return;
   }
 
@@ -2609,7 +2626,7 @@ void QfCloudProject::uploadFiles()
         }
       }
 
-      emit uploadFinished( mUploadFilesFailed > 0 ? tr( "One or more files could not be uploaded" ) : QString() );
+      emit uploadFinished( QfCloudError( mUploadFilesFailed > 0 ? tr( "One or more files could not be uploaded" ) : QString() ) );
     }
     else
     {

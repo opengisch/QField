@@ -23,6 +23,8 @@
 #include <QDir>
 #include <QDirIterator>
 #include <QFile>
+#include <QJsonArray>
+#include <QJsonDocument>
 #include <QLockFile>
 #include <QStandardPaths>
 #include <QString>
@@ -100,32 +102,6 @@ const QString QfCloudUtils::getProjectId( const QString &fileName )
   if ( match.hasMatch() )
   {
     return match.captured( 1 );
-  }
-
-  return QString();
-}
-
-QString QfCloudUtils::userFriendlyErrorString( const QString &errorString )
-{
-  QString resultErrorString = errorString.startsWith( "[QF/" ) ? tr( "A server error has occured, please try again." ) : tr( "A network error has occured, please try again." );
-
-  if ( errorString.contains( errorCodeOverQuota() ) )
-  {
-    resultErrorString = tr( "The project owner's available storage is full." );
-  }
-  else if ( errorString.contains( errorCodePlanInsufficient() ) )
-  {
-    resultErrorString = tr( "The project owner's subscription plan is insufficient." );
-  }
-
-  return resultErrorString;
-}
-
-QString QfCloudUtils::documentationFromErrorString( const QString &errorString )
-{
-  if ( errorString.contains( errorCodeOverQuota() ) )
-  {
-    return QStringLiteral( "https://docs.qfield.org/get-started/storage-qfc/#adding-qfieldcloud-storage" );
   }
 
   return QString();
@@ -530,7 +506,11 @@ QString QfCloudUtils::subscriptionManagementUrl( const QString &serverUrl, const
 
 QString QfCloudUtils::deviceTimeZoneId()
 {
+#if QT_CONFIG( timezone )
   return QString::fromUtf8( QTimeZone::systemTimeZoneId() );
+#else
+  return QString();
+#endif
 }
 
 QList<QfCloudDelta> QfCloudUtils::parseDeltaJsonDocument( const QJsonDocument &jsonDocument, QString &errorString, bool &isValid )

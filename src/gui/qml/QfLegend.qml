@@ -15,7 +15,8 @@ ListView {
 
   property QfInformationPopup informationPopup
   property bool isVisible: false
-  property bool allowActiveLayerChange
+  property bool isInteractive: true
+  property bool allowActiveLayerChange: true
   property VectorLayer activeLayer
 
   model: flatLayerTree
@@ -36,7 +37,7 @@ ListView {
     MouseArea {
       id: mouseArea
       anchors.fill: parent
-      enabled: (allowActiveLayerChange || (projectInfo.activeLayer != VectorLayerPointer))
+      enabled: legend.isInteractive
       acceptedButtons: Qt.LeftButton | Qt.RightButton
       onClicked: mouse => {
         if (!allowActiveLayerChange) {
@@ -45,10 +46,14 @@ ListView {
         if (!projectInfo.insertRights) {
           return;
         }
-        if (VectorLayerPointer && VectorLayerPointer.isValid) {
-          activeLayer = VectorLayerPointer;
-          projectInfo.activeLayer = VectorLayerPointer;
+        if (!VectorLayerPointer || !VectorLayerPointer.isValid) {
+          return;
         }
+        if (projectInfo.activeLayer === VectorLayerPointer) {
+          return;
+        }
+        activeLayer = VectorLayerPointer;
+        projectInfo.activeLayer = VectorLayerPointer;
       }
 
       onDoubleClicked: {
@@ -102,7 +107,7 @@ ListView {
             iconColor: isSelectedLayer ? QfTheme.mainOverlayColor : QfTheme.mainTextColor
             bgcolor: "transparent"
             visible: HasChildren
-            enabled: HasChildren
+            enabled: legend.isInteractive && HasChildren
             rotation: !IsCollapsed ? 90 : 0
 
             Behavior on rotation {
@@ -178,8 +183,11 @@ ListView {
             iconSource: !Visible ? QfTheme.getThemeVectorIcon('ic_hide_green_48dp') : QfTheme.getThemeVectorIcon('ic_show_green_48dp')
             iconColor: isSelectedLayer ? QfTheme.mainOverlayColor : QfTheme.mainTextColor
             bgcolor: "transparent"
-            enabled: (allowActiveLayerChange || (projectInfo.activeLayer !== VectorLayerPointer))
+            enabled: legend.isInteractive && allowActiveLayerChange
             onClicked: {
+              if (projectInfo.activeLayer === VectorLayerPointer) {
+                return;
+              }
               layerTree.setData(legend.model.index(index, 0), !Visible, QfFlatLayerTreeModel.Visible);
               if (flatLayerTree.mapTheme === '') {
                 projectInfo.saveLayerTreeState();

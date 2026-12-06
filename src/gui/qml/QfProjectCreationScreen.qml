@@ -263,18 +263,7 @@ Page {
 
                     onTextEdited: {
                       if (text !== "") {
-                        if (text.indexOf(".json") >= 0) {
-                          // Vector tile layer style URL
-                          const params = {
-                            "type": "xyz",
-                            "styleUrl": text,
-                            "zmin": 0,
-                            "zmax": 14
-                          };
-                          customSource = QfUrlUtils.createEncodedUrl(params);
-                          customProvider = "vectortile";
-                          return;
-                        } else if (text.indexOf("{z}") >= 0 || text.indexOf("{q}") >= 0) {
+                        if (text.indexOf("{z}") >= 0 || text.indexOf("{q}") >= 0) {
                           // XYZ raster layer URL
                           const params = {
                             "type": "xyz",
@@ -284,6 +273,17 @@ Page {
                           };
                           customSource = QfUrlUtils.createEncodedUrl(params);
                           customProvider = "wms";
+                          return;
+                        } else if (text.indexOf(".json") >= 0 || text.indexOf("/style") >= 0) {
+                          // Vector tile layer style URL
+                          const params = {
+                            "type": "xyz",
+                            "styleUrl": text,
+                            "zmin": 0,
+                            "zmax": 14
+                          };
+                          customSource = QfUrlUtils.createEncodedUrl(params);
+                          customProvider = "vectortile";
                           return;
                         }
                       }

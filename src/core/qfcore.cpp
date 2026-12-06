@@ -135,6 +135,9 @@
 #include "positioning/qfserialportmodel.h"
 #include "positioning/qfserialportreceiver.h"
 #endif
+#if defined( Q_OS_IOS )
+#include "positioning/qfexternalaccessorymodel.h"
+#endif
 
 #define REGISTER_SINGLETON( uri, _class, name ) qmlRegisterSingletonType<_class>( uri, 1, 0, name, []( QQmlEngine *engine, QJSEngine *scriptEngine ) -> QObject * { Q_UNUSED( engine ); Q_UNUSED( scriptEngine ); return new _class(); } )
 
@@ -246,6 +249,7 @@ namespace QfCore
     qmlRegisterUncreatableType<QfAbstractGnssReceiver>( "org.qfield.core", 1, 0, "QfAbstractGnssReceiver", "" );
     qmlRegisterUncreatableType<QfAppInterface>( "org.qfield.core", 1, 0, "QfAppInterface", "AppInterface is only provided by the environment and cannot be created ad-hoc" );
     qmlRegisterUncreatableType<QfBookmarkModel>( "org.qfield.core", 1, 0, "QfBookmarkModel", "The QfBookmarkModel is available as context property `bookmarkModel`" );
+    qmlRegisterUncreatableType<QfCloudError>( "org.qfield.core", 1, 0, "QfCloudError", "Used to report QFieldCloud errors" );
     qmlRegisterUncreatableType<QfCogoParameter>( "org.qfield.core", 1, 0, "cogoParameter", "Used for property values" );
     qmlRegisterUncreatableType<QfCogoVisualGuide>( "org.qfield.core", 1, 0, "cogoVisualGuide", "Used for property values" );
     qmlRegisterUncreatableType<QfDeltaFileWrapper>( "org.qfield.core", 1, 0, "QfDeltaFileWrapper", "" );
@@ -271,12 +275,16 @@ namespace QfCore
     qmlRegisterType<QfSerialPortModel>( "org.qfield.core", 1, 0, "QfSerialPortModel" );
     qmlRegisterType<QfSerialPortReceiver>( "org.qfield.core", 1, 0, "QfSerialPortReceiver" );
 #endif
+#if defined( Q_OS_IOS )
+    qmlRegisterType<QfExternalAccessoryModel>( "org.qfield.core", 1, 0, "QfExternalAccessoryModel" );
+#endif
 
     qmlRegisterType<QfFeatureIterator>( "org.qfield.core", 1, 0, "featureIterator" );
     qmlRegisterType<QfLocatorActionsModel>( "org.qfield.core", 1, 0, "QfLocatorActionsModel" );
     qmlRegisterType<QfLocatorFiltersModel>( "org.qfield.core", 1, 0, "QfLocatorFiltersModel" );
     qmlRegisterType<QfCloudProjectsFilterModel>( "org.qfield.core", 1, 0, "QfCloudProjectsFilterModel" );
     qmlRegisterUncreatableMetaObject( QfCogoVisualGuide::staticMetaObject, "org.qfield.core", 1, 0, "QfCogoVisualGuide", "Used to access enum values" );
+    qmlRegisterUncreatableMetaObject( QfCloudError::staticMetaObject, "org.qfield.core", 1, 0, "QfCloudError", "Used to access to enum values" );
     qmlRegisterUncreatableMetaObject( QfGnssPositionInformation::staticMetaObject, "org.qfield.core", 1, 0, "QfGnssPositionInformation", "Used to access to enum values" );
     qmlRegisterUncreatableMetaObject( QfGridAnnotation::staticMetaObject, "org.qfield.core", 1, 0, "QfGridAnnotation", "Used to access enum values" );
     qmlRegisterUncreatableMetaObject( QfNtripSettings::staticMetaObject, "org.qfield.core", 1, 0, "QfNtripSettings", "Used to access to enum values" );

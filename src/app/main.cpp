@@ -80,7 +80,7 @@ void initGraphics()
 
 void initAuthManager( QgsAuthManager *authManager )
 {
-#ifndef Q_OS_LINUX
+#if !defined( Q_OS_LINUX ) && !defined( Q_OS_WASM )
   if ( authManager->verifyMasterPassword( QStringLiteral( "qfield" ) ) )
   {
     // migrating authentication database

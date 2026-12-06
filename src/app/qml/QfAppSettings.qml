@@ -93,7 +93,7 @@ Page {
 
   Component.onCompleted: {
     if (settings.valueBool('nativeCameraLaunched', false)) {
-      // a crash occured while the native camera was launched, disable it
+      // a crash occurred while the native camera was launched, disable it
       nativeCamera2 = false;
     }
     proxyEnabled = settings.valueBool('proxy/proxy-enabled', false);
@@ -1253,6 +1253,7 @@ Page {
                       case QfPositioningDeviceModel.FileDevice:
                         return QfTheme.getThemeVectorIcon("ic_file_black_24dp");
                       case QfPositioningDeviceModel.BluetoothDevice:
+                      case QfPositioningDeviceModel.ExternalAccessoryDevice:
                         return QfTheme.getThemeVectorIcon('ic_bluetooth_receiver_black_24dp');
                       case QfPositioningDeviceModel.TcpDevice:
                         return QfTheme.getThemeVectorIcon('ic_tcp_receiver_black_24dp');
@@ -1283,6 +1284,7 @@ Page {
                       case QfPositioningDeviceModel.FileDevice:
                         return QfTheme.getThemeVectorIcon("ic_file_black_24dp");
                       case QfPositioningDeviceModel.BluetoothDevice:
+                      case QfPositioningDeviceModel.ExternalAccessoryDevice:
                         return QfTheme.getThemeVectorIcon('ic_bluetooth_receiver_black_24dp');
                       case QfPositioningDeviceModel.TcpDevice:
                         return QfTheme.getThemeVectorIcon('ic_tcp_receiver_black_24dp');

@@ -6109,6 +6109,29 @@ Enquanto pode ver e usar o projeto, recomendamos fortemente a limpá-lo para evi
     </message>
 </context>
 <context>
+    <name>QfExternalAccessoryDeviceChooser</name>
+    <message>
+        <source>Select the accessory from the list below:</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>No accessories detected, refresh the list once a receiver is connected.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Refresh list</source>
+        <translation>Atualizar lista</translation>
+    </message>
+    <message>
+        <source>Accessory name:</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Accessory serial number:</source>
+        <translation type="unfinished"/>
+    </message>
+</context>
+<context>
     <name>QfFeatureForm</name>
     <message>
         <source>Previous page</source>
@@ -7886,6 +7909,10 @@ As geometrias dos recursos serão combinadas no recurso &apos;% &apos;, que mant
         <source>UDP (NMEA)</source>
         <translation>UDP (NMEA)</translation>
     </message>
+    <message>
+        <source>External accessory (NMEA)</source>
+        <translation type="unfinished"/>
+    </message>
 </context>
 <context>
     <name>QfPositioningInformationModel</name>
@@ -9178,10 +9205,6 @@ project</source>
     </message>
     <message>
         <source>How&apos;s %1 working for you?</source>
-        <translation type="unfinished"/>
-    </message>
-    <message>
-        <source>One tap is all it takes.</source>
         <translation type="unfinished"/>
     </message>
     <message>

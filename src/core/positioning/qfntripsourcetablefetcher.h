@@ -101,7 +101,7 @@ class QfNtripSourceTableFetcher : public QObject
     //! Emitted when the list of collected mount points has changed
     void mountPointsChanged();
 
-    //! Emitted when an error has occured during a fetching operation
+    //! Emitted when an error has occurred during a fetching operation
     void fetchError( const QString &message );
 
   private slots:
