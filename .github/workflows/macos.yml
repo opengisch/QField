@@ -81,11 +81,6 @@ jobs:
           key: ccache-${{ matrix.triplet }}-qt6
           max-size: 200M
 
-      - name: Configure ccache for CI
-        # %compiler% -v hashes the real compiler the shim execs, so an Xcode
-        # upgrade auto-invalidates. (Shim-script edits still need a key bump.)
-        run: ccache --set-config=compiler_check='%compiler% -v'
-
       - name: 🐍 Setup Python
         uses: actions/setup-python@v7.1.0
         with:
