@@ -60,27 +60,21 @@ QfEditorWidgetBase {
     wrapMode: TextInput.Wrap
     background.visible: enabled || (!isEditable && isEditing)
 
-    text: isNull ? '' : value
+    text: displayValue(value)
 
     validator: {
       if (field && field.isNumeric)
-        if (QfLayerUtils.fieldType(field) === 'double') {
-          doubleValidator;
-        } else {
-          intValidator;
-        }
+        doubleValidator;
       else {
         null;
       }
     }
 
-    IntValidator {
-      id: intValidator
-    }
-
     DoubleValidator {
       id: doubleValidator
-      locale: 'C'
+
+      locale: Qt.locale().name
+      decimals: QfLayerUtils.fieldType(field) === 'double' ? -1 : 0
     }
 
     inputMethodHints: field && field.isNumeric ? Qt.ImhFormattedNumbersOnly : Qt.ImhNone
@@ -88,6 +82,19 @@ QfEditorWidgetBase {
     onTextChanged: {
       if (enabled) {
         commitValue(text);
+      }
+    }
+
+    function displayValue(value) {
+      if (isNull) {
+        return '';
+      }
+
+      if (validator !== null) {
+        const parsedValue = parseValueToNumber(value);
+        return parseNumberToLocaleString(parsedValue, -1);
+      } else {
+        return value;
       }
     }
   }
@@ -185,11 +192,11 @@ QfEditorWidgetBase {
   function commitValue(text) {
     if (text !== '') {
       if (field.isNumeric) {
-        let value = parseFloat(text);
+        const parsedValue = parseValueToNumber(text);
         // Only trigger value change for valid numerical values to insure we do not
         // interfere with 'Autogenerate' value
-        if (!isNaN(value)) {
-          valueChangeRequested(value, false);
+        if (!isNaN(parsedValue)) {
+          valueChangeRequested(parsedValue, false);
         }
       } else {
         valueChangeRequested(text, false);
