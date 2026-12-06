@@ -770,10 +770,10 @@ QfEditorWidgetBase {
 
     property string downloadAttachmentFileName: ""
 
-    function onDownloadAttachmentFinished(fileName, errorString) {
+    function onDownloadAttachmentFinished(fileName, error) {
       if (downloadAttachmentFileName === fileName) {
-        if (errorString !== "") {
-          displayToast(qsTr("QFieldCloud on-demand attachment error: ") + errorString, 'error');
+        if (error.hasError) {
+          displayToast(qsTr("QFieldCloud on-demand attachment error: ") + error.message, 'error');
         } else {
           prepareValue(prefixToRelativePath + fileName);
         }

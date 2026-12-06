@@ -496,10 +496,10 @@ Page {
                         case QfCloudProject.NoErrorStatus:
                           break;
                         case QfCloudProject.DownloadErrorStatus:
-                          status = qsTr('Downloading error. ') + QfCloudUtils.userFriendlyErrorString(ErrorString);
+                          status = qsTr('Downloading error. ') + Error.message;
                           break;
                         case QfCloudProject.PushErrorStatus:
-                          status = qsTr('Uploading error. ') + QfCloudUtils.userFriendlyErrorString(ErrorString);
+                          status = qsTr('Uploading error. ') + Error.message;
                           break;
                         }
 
@@ -1138,7 +1138,7 @@ Page {
   Connections {
     target: cloudProjectsModel
 
-    function onProjectAppended(projectId, hasError, errorString) {
+    function onProjectAppended(projectId, hasError, error) {
       if (requestedProjectDetails != "") {
         requestedProjectDetails = "";
         if (hasError) {
@@ -1150,14 +1150,14 @@ Page {
       }
     }
 
-    function onProjectCreated(projectId, fromProjectId, hasError, errorString) {
+    function onProjectCreated(projectId, fromProjectId, hasError, error) {
       if (!requestedProjectCreation) {
         return;
       }
       const isClone = fromProjectId !== "";
       if (hasError) {
         busyOverlay.state = "hidden";
-        if (errorString.indexOf(`"code":"${QfCloudUtils.errorCodeOverQuota}"`) >= 0) {
+        if (error.qfcCode === QfCloudError.ErrorCode.OverQuota) {
           const message = isClone ? qsTr("Project cannot be cloned as your available storage is full.") : qsTr("Project cannot be created as your available storage is full.");
           if (cloudConnection.url == cloudConnection.defaultUrl && Qt.platform.os !== "ios") {
             displayToast(message, 'info', qsTr('Upgrade storage'), function () {
@@ -1168,7 +1168,7 @@ Page {
           }
           return;
         }
-        displayToast(isClone ? qsTr("Project cloning failed: %1").arg(errorString) : qsTr("Project creation failed: %1").arg(errorString));
+        displayToast(isClone ? qsTr("Project cloning failed: %1").arg(error.message) : qsTr("Project creation failed: %1").arg(error.message));
         return;
       }
       requestedProjectCreation = false;
@@ -1177,7 +1177,7 @@ Page {
       busyOverlay.text = qsTr("Preparing project…");
     }
 
-    function onProjectDownloaded(projectId, projectName, projectOwner, hasError, errorString) {
+    function onProjectDownloaded(projectId, projectName, projectOwner, hasError, error) {
       // Only react to the download started as part of a create-from-source flow
       if (projectId !== pendingCreatedProjectId) {
         return;
@@ -1187,8 +1187,8 @@ Page {
       busyOverlay.state = "hidden";
 
       if (hasError) {
-        if (errorString.indexOf(`"code":"${QfCloudUtils.errorCodeOverQuota}"`) < 0) {
-          displayToast(qsTr("Project created but downloading failed: %1").arg(QfCloudUtils.userFriendlyErrorString(errorString)));
+        if (error.qfcCode === QfCloudError.ErrorCode.OverQuota) {
+          displayToast(qsTr("Project created but downloading failed: %1").arg(error.message));
         }
         return;
       }

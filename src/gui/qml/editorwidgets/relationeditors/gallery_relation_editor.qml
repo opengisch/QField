@@ -133,12 +133,12 @@ QfRelationEditorBase {
     ignoreUnknownSignals: true
     target: dummyTarget
 
-    function onDownloadAttachmentFinished(fileName, errorString) {
+    function onDownloadAttachmentFinished(fileName, error) {
       const pendingDownloadsIdx = relationEditor.pendingDownloads.indexOf(fileName);
       if (pendingDownloadsIdx >= 0) {
-        if (errorString !== "") {
+        if (error.hasError) {
           relationEditor.failedDownloads.push(fileName);
-          displayToast(qsTr("QFieldCloud on-demand attachment error: ") + errorString, 'error');
+          displayToast(qsTr("QFieldCloud on-demand attachment error: ") + error.message, 'error');
         }
         let pds = Array.from(relationEditor.pendingDownloads);
         pds.splice(pendingDownloadsIdx, 1);

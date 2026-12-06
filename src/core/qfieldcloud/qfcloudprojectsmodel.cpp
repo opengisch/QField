@@ -14,6 +14,7 @@
  ***************************************************************************/
 
 #include "qfcloudconnection.h"
+#include "qfcloudproject.h"
 #include "qfcloudprojectsmodel.h"
 #include "qfcloudutils.h"
 #include "qfdeltafilewrapper.h"
@@ -446,16 +447,26 @@ void QfCloudProjectsModel::projectPackageAndDownload( const QString &projectId )
   }
 
   QfCloudProject *project = mProjects[projectIndex.row()];
-
-  if ( project->status() != QfCloudProject::ProjectStatus::Idle )
+  switch ( project->status() )
   {
-    QgsLogger::debug( QStringLiteral( "Project %1: package and download cancelled, the project is currently busy." ).arg( projectId ) );
-    emit warning( tr( "Project busy." ) );
-    return;
+    case QfCloudProject::ProjectStatus::Creating:
+    case QfCloudProject::ProjectStatus::Downloading:
+    case QfCloudProject::ProjectStatus::Uploading:
+    case QfCloudProject::ProjectStatus::Pushing:
+      QgsLogger::debug( QStringLiteral( "Project %1: package and download cancelled, the project is currently busy." ).arg( projectId ) );
+      emit warning( tr( "Project is currently busy." ) );
+      return;
+
+    case QfCloudProject::ProjectStatus::Failing:
+      QgsLogger::debug( QStringLiteral( "Project %1: package and download cancelled, the project is currently failing." ).arg( projectId ) );
+      emit warning( tr( "Project is invalid, currently failing." ) );
+      return;
+
+    case ::QfCloudProject::ProjectStatus::Idle:
+      break;
   }
 
   project->packageAndDownload();
-
   emit dataChanged( projectIndex, projectIndex );
 }
 
@@ -545,7 +556,7 @@ void QfCloudProjectsModel::projectReceived()
   const QString projectId = rawReply->request().attribute( static_cast<QNetworkRequest::Attribute>( ProjectsRequestAttribute::ProjectId ) ).toString();
   if ( rawReply->error() != QNetworkReply::NoError )
   {
-    emit projectAppended( projectId, true, QfCloudConnection::errorString( rawReply ) );
+    emit projectAppended( projectId, true, QfCloudConnection::error( rawReply ) );
     return;
   }
 
@@ -581,7 +592,7 @@ void QfCloudProjectsModel::projectReceived()
   }
   else
   {
-    emit projectAppended( projectId, true, tr( "Cloud project details not found." ) );
+    emit projectAppended( projectId, true, QfCloudError( tr( "Cloud project details not found." ) ) );
   }
 }
 
@@ -600,7 +611,7 @@ void QfCloudProjectsModel::projectListReceived()
   {
     if ( isAppending )
     {
-      emit projectsAppended( projectOwnerName, projectSearchTerm, true, QfCloudConnection::errorString( rawReply ) );
+      emit projectsAppended( projectOwnerName, projectSearchTerm, true, QfCloudConnection::error( rawReply ) );
     }
     else
     {
@@ -686,14 +697,13 @@ QHash<int, QByteArray> QfCloudProjectsModel::roleNames() const
   roles[ProjectOutdatedRole] = "ProjectOutdated";
   roles[ProjectFileOutdatedRole] = "ProjectFileOutdated";
   roles[ErrorStatusRole] = "ErrorStatus";
-  roles[ErrorStringRole] = "ErrorString";
+  roles[ErrorRole] = "Error";
   roles[DownloadSizeRole] = "DownloadSize";
   roles[DownloadProgressRole] = "DownloadProgress";
   roles[PackagingStatusRole] = "PackagingStatus";
   roles[PackagedLayerErrorsRole] = "PackagedLayerErrors";
   roles[PushDeltaProgressRole] = "PushDeltaProgress";
   roles[PushDeltaStatusRole] = "PushDeltaStatus";
-  roles[PushDeltaStatusStringRole] = "PushDeltaStatusString";
   roles[LocalDeltasCountRole] = "LocalDeltasCount";
   roles[LocalPathRole] = "LocalPath";
   roles[LastLocalExportedAtRole] = "LastLocalExportedAt";
@@ -769,20 +779,20 @@ void QfCloudProjectsModel::setupProjectConnections( QfCloudProject *project )
     emit dataChanged( idx, idx, QVector<int>() << ProjectFileOutdatedRole );
   } );
 
-  connect( project, &QfCloudProject::downloaded, this, [this]( const QString &error ) {
+  connect( project, &QfCloudProject::downloaded, this, [this]( const QfCloudError &error ) {
     const QfCloudProject *p = static_cast<QfCloudProject *>( sender() );
     const QModelIndex idx = findProjectIndex( p->id() );
-    emit projectDownloaded( p->id(), p->name(), p->owner(), !error.isEmpty(), error );
-    emit dataChanged( idx, idx, QVector<int>() << StatusRole << PackagingStatusRole << ErrorStatusRole << ErrorStringRole );
+    emit projectDownloaded( p->id(), p->name(), p->owner(), error.hasError(), error );
+    emit dataChanged( idx, idx, QVector<int>() << StatusRole << PackagingStatusRole << ErrorStatusRole << ErrorRole );
   } );
 
-  connect( project, &QfCloudProject::pushFinished, this, [this]( bool isDownloading, const QString &error ) {
+  connect( project, &QfCloudProject::pushFinished, this, [this]( bool isDownloading, const QfCloudError &error ) {
     const QfCloudProject *p = static_cast<QfCloudProject *>( sender() );
     const QModelIndex idx = findProjectIndex( p->id() );
-    emit pushFinished( p->id(), isDownloading, !error.isEmpty(), error );
+    emit pushFinished( p->id(), isDownloading, error.hasError(), error );
   } );
 
-  connect( project, &QfCloudProject::dataRefreshed, this, [this]( QfCloudProject::ProjectRefreshReason reason, const QString &error ) {
+  connect( project, &QfCloudProject::dataRefreshed, this, [this]( QfCloudProject::ProjectRefreshReason reason, const QfCloudError &error ) {
     const QfCloudProject *p = static_cast<QfCloudProject *>( sender() );
     const QModelIndex idx = findProjectIndex( p->id() );
     emit dataChanged( idx, idx );
@@ -799,7 +809,7 @@ void QfCloudProjectsModel::setupProjectConnections( QfCloudProject *project )
     }
   } );
 
-  connect( project, &QfCloudProject::jobFinished, this, [this]( QfCloudProject::JobType type, const QString &error ) {
+  connect( project, &QfCloudProject::jobFinished, this, [this]( QfCloudProject::JobType type, const QfCloudError &error ) {
     const QfCloudProject *p = static_cast<QfCloudProject *>( sender() );
     const QModelIndex idx = findProjectIndex( p->id() );
     emit dataChanged( idx, idx );
@@ -875,12 +885,6 @@ void QfCloudProjectsModel::setupProjectConnections( QfCloudProject *project )
     const QfCloudProject *p = static_cast<QfCloudProject *>( sender() );
     const QModelIndex idx = findProjectIndex( p->id() );
     emit dataChanged( idx, idx, QVector<int>() << PushDeltaStatusRole );
-  } );
-
-  connect( project, &QfCloudProject::deltaFilePushStatusStringChanged, this, [this] {
-    const QfCloudProject *p = static_cast<QfCloudProject *>( sender() );
-    const QModelIndex idx = findProjectIndex( p->id() );
-    emit dataChanged( idx, idx, QVector<int>() << PushDeltaStatusStringRole );
   } );
 
   connect( project, &QfCloudProject::pushDeltaProgressChanged, this, [this] {
@@ -1045,14 +1049,14 @@ QVariant QfCloudProjectsModel::data( const QModelIndex &index, int role ) const
     case ErrorStatusRole:
       return static_cast<int>( project->errorStatus() );
 
-    case ErrorStringRole:
+    case ErrorRole:
       if ( project->errorStatus() == QfCloudProject::DownloadErrorStatus )
       {
-        return project->packagingStatusString();
+        return QVariant::fromValue( project->packagingError() );
       }
       else if ( project->errorStatus() == QfCloudProject::PushErrorStatus )
       {
-        return project->deltaFilePushStatusString();
+        return QVariant::fromValue( project->deltaFilePushError() );
       }
       return QString();
 
@@ -1073,9 +1077,6 @@ QVariant QfCloudProjectsModel::data( const QModelIndex &index, int role ) const
 
     case PushDeltaStatusRole:
       return project->deltaFilePushStatus();
-
-    case PushDeltaStatusStringRole:
-      return project->deltaFilePushStatusString();
 
     case LocalDeltasCountRole:
       return project->deltasCount();
@@ -1186,7 +1187,7 @@ void QfCloudProjectsModel::createProject( const QString &name, const QString &de
 {
   if ( name.isEmpty() )
   {
-    emit projectCreated( QString(), fromProjectId, true, tr( "Project creation requires a name" ) );
+    emit projectCreated( QString(), fromProjectId, true, QfCloudError( tr( "Project creation requires a name" ) ) );
     return;
   }
 
@@ -1211,7 +1212,7 @@ void QfCloudProjectsModel::createProject( const QString &name, const QString &de
 
     if ( rawReply->error() != QNetworkReply::NoError )
     {
-      emit projectCreated( QString(), fromProjectId, true, mCloudConnection->errorString( rawReply ) );
+      emit projectCreated( QString(), fromProjectId, true, mCloudConnection->error( rawReply ) );
       return;
     }
 
@@ -1262,7 +1263,7 @@ void QfCloudProjectsModel::projectCreationReceived()
 
   if ( rawReply->error() != QNetworkReply::NoError )
   {
-    emit projectCreated( QString(), fromProjectId, true, mCloudConnection->errorString( rawReply ) );
+    emit projectCreated( QString(), fromProjectId, true, mCloudConnection->error( rawReply ) );
 
     mIsCreating = false;
     emit isCreatingChanged();
@@ -1276,7 +1277,7 @@ void QfCloudProjectsModel::projectCreationReceived()
   if ( cloudProject )
   {
     insertProjects( QList<QfCloudProject *>() << cloudProject );
-    emit projectCreated( cloudProject->id(), fromProjectId, false, QString() );
+    emit projectCreated( cloudProject->id(), fromProjectId, false, QfCloudError() );
 
     if ( QfCloudProject *project = findProject( cloudProject->id() ) )
     {
@@ -1286,7 +1287,7 @@ void QfCloudProjectsModel::projectCreationReceived()
   }
   else
   {
-    emit projectCreated( QString(), fromProjectId, true, tr( "Cloud project could not be created." ) );
+    emit projectCreated( QString(), fromProjectId, true, QfCloudError( tr( "Cloud project could not be created." ) ) );
   }
 
   mIsCreating = false;
@@ -1467,7 +1468,7 @@ bool QfCloudProjectsFilterModel::filterAcceptsRow( int source_row, const QModelI
   return true;
 }
 
-void QfCloudProjectsFilterModel::projectsAppended( const QString &owner, const QString &search, const bool hasError, const QString &errorString )
+void QfCloudProjectsFilterModel::projectsAppended( const QString &owner, const QString &search, const bool hasError, const QfCloudError &error )
 {
   if ( mOwnerFilter.isEmpty() && mKeywordFilter.isEmpty() )
   {

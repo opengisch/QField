@@ -16,13 +16,12 @@
 #ifndef QFCLOUDUTILS_H
 #define QFCLOUDUTILS_H
 
-#include <qfcloudprojectsmodel.h>
 #include <qgsmaplayer.h>
 #include <qgsproject.h>
 
 
 class QString;
-class QfCloudProjectsModel;
+class QfCloudConnection;
 class DeltaFileWrapperTest;
 class TestLayerObserver;
 
@@ -288,9 +287,6 @@ class QfCloudUtils : public QObject
 {
     Q_OBJECT
 
-    Q_PROPERTY( QString errorCodeOverQuota READ errorCodeOverQuota CONSTANT )
-    Q_PROPERTY( QString errorCodePlanInsufficient READ errorCodePlanInsufficient CONSTANT )
-
   public:
     /**
      * Sets the local cloud directory.
@@ -329,22 +325,6 @@ class QfCloudUtils : public QObject
      * @return QString Project ID if found; otherwise, an empty string
      */
     Q_INVOKABLE static const QString getProjectId( const QString &fileName );
-
-    /**
-     * Returns a user-friendly error message.
-     *
-     * @param errorString the error string to be processed.
-     * @return A user-friendly error message that will be displayed to the user, translated based on received error code.
-     */
-    Q_INVOKABLE static QString userFriendlyErrorString( const QString &errorString );
-
-    /**
-     * Returns a documentation page hyperlink related to the provided error string.
-     *
-     * @param errorString the error string to be processed
-     * @return The hyperlink to the documentation page related to the provided error code, or an empty string if no match is found.
-     */
-    Q_INVOKABLE static QString documentationFromErrorString( const QString &errorString );
 
     /**
      * Checks whether the project found in \a localPath can be stored on QFieldCloud, and returns the
@@ -403,9 +383,6 @@ class QfCloudUtils : public QObject
     static void writeToAttachmentsFile( const QString &username, const QString &projectId, const QStringList &fileNames, const QHash<QString, QString> *fileChecksumMap, const bool &checkSumCheck, QfCloudConnection *cloudConnection = nullptr );
     static void writeFilesFromDirectory( const QString &dirPath, const QString &projectId, const QHash<QString, QString> *fileChecksumMap, const bool &checkSumCheck, QTextStream &attachmentsStream );
     static void writeFileDetails( const QString &fileName, const QString &projectId, const QHash<QString, QString> *fileChecksumMap, const bool &checkSumCheck, QTextStream &attachmentsStream );
-
-    static inline const QString errorCodeOverQuota() { return QStringLiteral( "over_quota" ); };
-    static inline const QString errorCodePlanInsufficient() { return QStringLiteral( "permission_denied_plan_insufficient" ); };
 };
 
 #endif // QFCLOUDUTILS_H

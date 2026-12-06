@@ -16,6 +16,7 @@
 #ifndef QFCLOUDPROJECT_H
 #define QFCLOUDPROJECT_H
 
+#include "qfcloudconnection.h"
 #include "qfdeltafilewrapper.h"
 #include "qfnetworkmanager.h"
 #include "qfnetworkreply.h"
@@ -312,8 +313,8 @@ class QfCloudProject : public QObject
     DeltaFileStatus deltaFilePushStatus() const { return mDeltaFilePushStatus; }
     void setDeltaFilePushStatus( DeltaFileStatus deltaFilePushStatus );
 
-    QString deltaFilePushStatusString() const { return mDeltaFilePushStatusString; }
-    void setDeltaFilePushStatusString( const QString &deltaFilePushStatusString );
+    QfCloudError deltaFilePushError() const { return mDeltaFilePushError; }
+    void setDeltaFilePushError( const QfCloudError &deltaFilePushError );
 
     double pushDeltaProgress() const { return mPushDeltaProgress; }
 
@@ -329,8 +330,8 @@ class QfCloudProject : public QObject
     PackagingStatus packagingStatus() const { return mPackagingStatus; }
     void setPackagingStatus( PackagingStatus packagingStatus );
 
-    QString packagingStatusString() const { return mPackagingStatusString; }
-    void setPackagingStatusString( const QString &packagingStatusString );
+    QfCloudError packagingError() const { return mPackagingError; }
+    void setPackagingError( const QfCloudError &packagingError );
 
     QStringList packagedLayerErrors() const { return mPackagedLayerErrors; }
     void setPackagedLayerErrors( const QStringList &packagedLayerErrors );
@@ -393,7 +394,6 @@ class QfCloudProject : public QObject
     Q_INVOKABLE void push( bool shouldDownloadUpdates );
 
     void ensureProjectCreated();
-    void cancelPush();
 
     void refreshDeltaList();
     void refreshModification();
@@ -443,7 +443,7 @@ class QfCloudProject : public QObject
 
     void deltaFileIdChanged();
     void deltaFilePushStatusChanged();
-    void deltaFilePushStatusStringChanged();
+    void deltaFilePushErrorChanged();
     void deltaLayersToDownloadChanged();
 
     void pushDeltaProgressChanged();
@@ -451,7 +451,7 @@ class QfCloudProject : public QObject
     void isPackagingActiveChanged();
     void isPackagingFailedChanged();
     void packagingStatusChanged();
-    void packagingStatusStringChanged();
+    void packagingErrorChanged();
     void packagedLayerErrorsChanged();
 
     void forceAutoPushChanged();
@@ -482,19 +482,19 @@ class QfCloudProject : public QObject
 
     void thumbnailPathChanged();
 
-    void downloadAttachmentFinished( const QString &fileName, const QString &error = QString() );
-    void downloadFinished( const QString &error = QString() );
-    void downloaded( const QString &error = QString() );
+    void downloadAttachmentFinished( const QString &fileName, const QfCloudError &error = QfCloudError() );
+    void downloadFinished( const QfCloudError &error = QfCloudError() );
+    void downloaded( const QfCloudError &error = QfCloudError() );
 
-    void pushFinished( bool isDownloading, const QString &error = QString() );
+    void pushFinished( bool isDownloading, const QfCloudError &error = QfCloudError() );
 
-    void uploadFinished( const QString &error = QString() );
+    void uploadFinished( const QfCloudError &error = QfCloudError() );
 
     void networkDeltaPushed();
     void networkDeltaStatusChecked();
 
-    void dataRefreshed( ProjectRefreshReason reason, const QString &error = QString() );
-    void jobFinished( JobType type, const QString &error = QString() );
+    void dataRefreshed( ProjectRefreshReason reason, const QfCloudError &error = QfCloudError() );
+    void jobFinished( JobType type, const QfCloudError &error = QfCloudError() );
 
   private:
     void download();
@@ -504,6 +504,8 @@ class QfCloudProject : public QObject
     void downloadFilesCompleted( bool emptyDownload = false );
 
     void uploadFiles();
+
+    void cancelPush();
 
     void startJob( JobType type );
     void getJobStatus( JobType type );
@@ -569,13 +571,13 @@ class QfCloudProject : public QObject
 
     QString mDeltaFileId;
     DeltaFileStatus mDeltaFilePushStatus = DeltaLocalStatus;
-    QString mDeltaFilePushStatusString;
+    QfCloudError mDeltaFilePushError;
     QStringList mDeltaLayersToDownload;
 
     bool mIsPackagingActive = false;
     bool mIsPackagingFailed = false;
     PackagingStatus mPackagingStatus = PackagingUnstartedStatus;
-    QString mPackagingStatusString;
+    QfCloudError mPackagingError;
     QStringList mPackagedLayerErrors;
 
     QStringList mActiveFilesToDownload;

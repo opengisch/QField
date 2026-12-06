@@ -5532,10 +5532,10 @@ ApplicationWindow {
     layerObserver: layerObserverAlias
     gpkgFlusher: gpkgFlusherAlias
 
-    onProjectDownloaded: (projectId, projectName, projectOwner, hasError, errorString) => {
+    onProjectDownloaded: (projectId, projectName, projectOwner, hasError, error) => {
       if (hasError) {
         const ownerIsUser = cloudConnection.username === projectOwner;
-        if (errorString.indexOf(`"code":"${QFieldCloudUtils.errorCodeOverQuota}"`) >= 0) {
+        if (error.qfcCode === QfCloudError.ErrorCode.OverQuota) {
           if (ownerIsUser && cloudConnection.url == cloudConnection.defaultUrl && Qt.platform.os !== "ios") {
             displayToast(qsTr("Project %1 cannot be packaged as your available storage is full.").arg(projectName), 'info', qsTr('Upgrade storage'), function () {
               Qt.openUrlExternally('https://app.qfield.cloud/plans');
@@ -5543,7 +5543,7 @@ ApplicationWindow {
           } else {
             displayToast(qsTr("Project %1 cannot be packaged as the project owner's available storage is full.").arg(projectName), 'warning');
           }
-        } else if (errorString.indexOf(`"code":"${QFieldCloudUtils.errorCodePlanInsufficient}"`) >= 0) {
+        } else if (error.qfcCode === QfCloudError.ErrorCode.PermissionDeniedPlanInsufficient) {
           if (ownerIsUser && cloudConnection.url == cloudConnection.defaultUrl && Qt.platform.os !== "ios") {
             displayToast(qsTr("Project %1 cannot be downloaded as your subscription plan is insufficient.").arg(projectName), 'info', qsTr('Upgrade plan'), function () {
               Qt.openUrlExternally('https://app.qfield.cloud/plans');
@@ -5560,14 +5560,14 @@ ApplicationWindow {
       }
     }
 
-    onPushFinished: (projectId, isDownloadingProject, hasError, errorString) => {
+    onPushFinished: (projectId, isDownloadingProject, hasError, error) => {
       if (hasError) {
         qfieldCloudStatus.refresh();
-        displayToast(qsTr("Changes failed to reach QFieldCloud: %1").arg(errorString), 'error');
+        displayToast(qsTr("Changes failed to reach QFieldCloud: %1").arg(error.message), 'error');
         return;
       }
       if (!isDownloadingProject && (qfieldCloudScreen.visible || qfieldCloudPopup.visible || welcomeScreen.visible)) {
-        displayToast(qsTr("Changes successfully pushed to QFieldCloud"));
+        displayToast(qsTr("Changes successfully uploaded to QFieldCloud"));
       }
       if (QfCloudUtils.hasPendingAttachments(cloudConnection.username)) {
         // Go ahead and upload pending attachments in the background

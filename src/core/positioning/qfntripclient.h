@@ -84,7 +84,7 @@ class QfNtripClient : public QObject
     //! Emmitted when correction \a data has been received from an NTRIP server
     void correctionDataReceived( const QByteArray &data );
 
-    //! Emmitted when an error occured while communicating with an NTRIP server
+    //! Emmitted when an error occurred while communicating with an NTRIP server
     void errorOccurred( const QString &message, bool isPermanent );
 
     //! Emitted when the received bytes counts have changed
@@ -157,7 +157,7 @@ class QfNtripSocket : public QObject
     //! Emmitted when the socket has received \a data from an NTRIP server
     void correctionDataReceived( const QByteArray &data );
 
-    //! Emmitted when an error occured while the socket communicates with an NTRIP server
+    //! Emmitted when an error occurred while the socket communicates with an NTRIP server
     void errorOccurred( const QString &message, bool isPermanent );
 
     //! Emitted when the socket has successfully connected to an NTRIP server

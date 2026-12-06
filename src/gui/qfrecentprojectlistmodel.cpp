@@ -21,6 +21,7 @@
 
 #include <QDir>
 #include <QFile>
+#include <QJsonArray>
 #include <QSettings>
 
 QfRecentProjectListModel::QfRecentProjectListModel( QObject *parent )

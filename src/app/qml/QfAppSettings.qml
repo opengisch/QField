@@ -93,7 +93,7 @@ Page {
 
   Component.onCompleted: {
     if (settings.valueBool('nativeCameraLaunched', false)) {
-      // a crash occured while the native camera was launched, disable it
+      // a crash occurred while the native camera was launched, disable it
       nativeCamera2 = false;
     }
     proxyEnabled = settings.valueBool('proxy/proxy-enabled', false);

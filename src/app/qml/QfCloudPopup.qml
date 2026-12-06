@@ -422,10 +422,6 @@ Popup {
             detailsColor: QfTheme.secondaryTextColor
             font: QfTheme.tipFont
             iconSource: QfTheme.getThemeVectorIcon('ic_error_outline_24dp')
-
-            externalLink: QfCloudUtils.documentationFromErrorString(detailsText)
-            titleText: QfCloudUtils.userFriendlyErrorString(detailsText)
-            detailsText: ''
           }
 
           ColumnLayout {
@@ -1070,22 +1066,24 @@ Popup {
   Connections {
     target: cloudProjectsModel
 
-    function onPushFinished(projectId, isDownloadingProject, hasError, errorString) {
+    function onPushFinished(projectId, isDownloadingProject, hasError, error) {
       if (projectId === cloudProjectsModel.currentProjectId && !isDownloadingProject) {
         popup.isSynchronizing = false;
       }
       transferError.hasError = hasError;
       if (transferError.visible) {
-        transferError.detailsText = errorString;
+        transferError.titleText = error.category !== "" ? error.category : error.message;
+        transferError.detailsText = error.rawMessage;
+        transferError.externalLink = error.documentationLink;
       }
     }
 
-    function onProjectDownloaded(projectId, projectName, projectOwner, hasError, errorString) {
+    function onProjectDownloaded(projectId, projectName, projectOwner, hasError, error) {
       if (projectId === cloudProjectsModel.currentProjectId) {
         popup.isSynchronizing = false;
       }
       if (hasError) {
-        if (errorString.indexOf(`"code":"${QFieldCloudUtils.errorCodeOverQuota}"`) >= 0) {
+        if (error.qfcCode === QfCloudError.ErrorCode.OverQuota) {
           // Let the storage meter and the toast message inviting users to upgrade subscription
           transferError.hasError = false;
           if (transferError.visible) {
@@ -1094,7 +1092,9 @@ Popup {
         } else {
           transferError.hasError = hasError;
           if (transferError.visible) {
-            transferError.detailsText = errorString;
+            transferError.titleText = error.category !== "" ? error.category : error.message;
+            transferError.detailsText = error.rawMessage;
+            transferError.externalLink = error.documentationLink;
           }
         }
       }
@@ -1105,7 +1105,7 @@ Popup {
       }
     }
 
-    function onProjectCreated(projectId, fromProjectId, hasError, errorString) {
+    function onProjectCreated(projectId, fromProjectId, hasError, error) {
       if (pendingUploadPath == "") {
         return;
       }
@@ -1113,7 +1113,7 @@ Popup {
         qfieldCloudPopup.visible = true;
       }
       if (hasError) {
-        cloudifyError.titleText = errorString;
+        cloudifyError.titleText = error.message;
         return;
       }
       const createdCloudProject = cloudProjectsModel.findProject(projectId);
@@ -1131,8 +1131,8 @@ Popup {
     target: null
 
     function onUploadFinished(error) {
-      if (error !== '') {
-        cloudifyError.titleText = error;
+      if (error.hasError) {
+        cloudifyError.titleText = error.message;
         cloudProjectCreationConnection.target = null;
         return;
       }
@@ -1140,8 +1140,8 @@ Popup {
     }
 
     function onDownloadFinished(error) {
-      if (error !== '') {
-        displayToast(error, 'error');
+      if (error.hasError) {
+        displayToast(error.message, 'error');
       }
       iface.loadFile(cloudProjectCreationConnection.target.localPath, cloudProjectCreationConnection.target.name);
       cloudProjectCreationConnection.target = null;
