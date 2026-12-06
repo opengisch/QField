@@ -280,6 +280,9 @@ public class QFieldActivity extends QtActivity {
                     new File(importProjectPath).mkdir();
                 }
 
+                Log.v("QField", "Processing project intent scheme: " + scheme);
+                Log.v("QField", "Processing project intent action: " + action);
+
                 if ((scheme.compareTo(ContentResolver.SCHEME_CONTENT) == 0 ||
                      action.compareTo(Intent.ACTION_SEND) == 0) &&
                     importDatasetPath != "") {
@@ -299,6 +302,8 @@ public class QFieldActivity extends QtActivity {
                     }
 
                     if (fileName != null) {
+                        ContentResolver resolver = getContentResolver();
+
                         String fileBaseName = fileName;
                         String fileExtension = "";
                         if (fileName.lastIndexOf(".") > -1) {
@@ -308,8 +313,16 @@ public class QFieldActivity extends QtActivity {
                                 fileName.substring(fileName.lastIndexOf("."));
                         }
 
-                        ContentResolver resolver = getContentResolver();
-                        if (type != null && type.equals("application/zip")) {
+                        Log.v("QField", "Processing file name: " + fileName);
+                        Log.v("QField",
+                              "Processing file extension: " + fileExtension);
+                        Log.v("QField", "Processing file mime type: " +
+                                            (type != null ? type : "null"));
+
+                        if (fileExtension.toLowerCase() == ".zip" ||
+                            (type != null &&
+                             (type.equals("application/zip") ||
+                              type.equals("application/x-zip-compressed")))) {
                             String projectName = "";
                             try {
                                 InputStream input =
