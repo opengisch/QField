@@ -192,11 +192,11 @@ QfEditorWidgetBase {
   function commitValue(text) {
     if (text !== '') {
       if (field.isNumeric) {
-        let value = parseFloat(text);
+        const parsedValue = parseValueToNumber(text);
         // Only trigger value change for valid numerical values to insure we do not
         // interfere with 'Autogenerate' value
-        if (!isNaN(value)) {
-          valueChangeRequested(value, false);
+        if (!isNaN(parsedValue)) {
+          valueChangeRequested(parsedValue, false);
         }
       } else {
         valueChangeRequested(text, false);

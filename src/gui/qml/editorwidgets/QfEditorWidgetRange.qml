@@ -395,10 +395,10 @@ QfEditorWidgetBase {
       const currentValue = parseValueToNumber(widgetStyleLoader.item.currentValue);
       if (increase) {
         increaseValue();
-        hitBoundary = parsedValue >= rangeItem.max;
+        hitBoundary = currentValue >= rangeItem.max;
       } else {
         decreaseValue();
-        hitBoundary = parsedValue <= rangeItem.min;
+        hitBoundary = currentValue <= rangeItem.min;
       }
       if (!hitBoundary) {
         if (interval > 50)
