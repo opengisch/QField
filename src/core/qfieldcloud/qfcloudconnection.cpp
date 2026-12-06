@@ -19,6 +19,7 @@
 #include <QDirIterator>
 #include <QFile>
 #include <QHttpMultiPart>
+#include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QLockFile>
@@ -156,25 +157,14 @@ bool QfCloudConnection::isReachable() const
   return true;
 }
 
-QMap<QString, QString> QfCloudConnection::sErrors = QMap<QString, QString>(
-  {
-    { "unknown_error", QObject::tr( "QFieldCloud Unknown Error" ) },
-    { "status_not_ok", QObject::tr( "Status not ok" ) },
-    { "empty_content", QObject::tr( "Empty content" ) },
-    { "object_not_found", QObject::tr( "Object not found" ) },
-    { "api_error", QObject::tr( "API Error" ) },
-    { "validation_error", QObject::tr( "Validation Error" ) },
-    { "multiple_projects", QObject::tr( "Multiple Projects" ) },
-    { "invalid_deltafile", QObject::tr( "Invalid delta file" ) },
-    { "no_qgis_project", QObject::tr( "The project does not contain a valid QGIS project file" ) },
-    { "invalid_job", QObject::tr( "Invalid job" ) },
-    { "qgis_export_error", QObject::tr( "QGIS export failed" ) },
-    { "qgis_cannot_open_project", QObject::tr( "QGIS is unable to open the QGIS project" ) },
-  } );
-
 QString QfCloudConnection::errorString( QNetworkReply *reply )
 {
-  return CloudError( reply ).message();
+  return QfCloudError( reply ).message();
+}
+
+QfCloudError QfCloudConnection::error( QNetworkReply *reply )
+{
+  return QfCloudError( reply );
 }
 
 QString QfCloudConnection::url() const
@@ -1270,96 +1260,6 @@ void QfCloudConnection::setClientHeaders( QNetworkRequest &request )
   }
 }
 
-QfCloudConnection::CloudError::CloudError( QNetworkReply *reply )
-{
-  if ( !reply )
-  {
-    return;
-  }
-
-  QString errorMessage;
-
-  mError = reply->error();
-  mHttpCode = reply->attribute( QNetworkRequest::HttpStatusCodeAttribute ).toInt();
-
-  switch ( mError )
-  {
-    case QNetworkReply::NoError:
-      break;
-    case QNetworkReply::TimeoutError:
-      errorMessage += tr( "[timeout] The request took too long to finish, please retry." );
-      break;
-    case QNetworkReply::OperationCanceledError:
-      errorMessage += tr( "[aborted] The request has been aborted." );
-      break;
-    default:
-      mPayload = reply->readAll();
-      QJsonParseError jsonError;
-      mJson = QJsonDocument::fromJson( mPayload.toUtf8(), &jsonError );
-      mJsonError = jsonError;
-
-      QJsonObject doc = mJson.object();
-
-      if ( jsonError.error == QJsonParseError::NoError )
-      {
-        if ( doc.contains( QStringLiteral( "code" ) ) )
-        {
-          mQfcCode = doc.value( QStringLiteral( "code" ) ).toString();
-          errorMessage += QStringLiteral( "[QF/%1] " ).arg( mQfcCode );
-
-          if ( sErrors.contains( mQfcCode ) )
-          {
-            errorMessage += sErrors.value( mQfcCode );
-          }
-          else
-          {
-            errorMessage += doc.value( QStringLiteral( "message" ) ).toString();
-          }
-        }
-        else
-        {
-          errorMessage += QStringLiteral( "<no server details>" );
-        }
-
-        if ( errorMessage.isEmpty() )
-        {
-          errorMessage += QStringLiteral( "<empty server details>" );
-        }
-      }
-      break;
-  }
-
-  errorMessage = QTextDocumentFragment::fromHtml( errorMessage ).toPlainText().trimmed();
-
-  QString httpErrorMessage = QStringLiteral( "[HTTP/%1] %2 " ).arg( mHttpCode ).arg( reply->url().toString() );
-  httpErrorMessage += ( mHttpCode >= 400 )
-                        ? tr( "Server Error." )
-                        : tr( "Network Error." );
-  httpErrorMessage += mPayload.left( 200 );
-  httpErrorMessage = QTextDocumentFragment::fromHtml( httpErrorMessage ).toPlainText().trimmed();
-  QString payloadPlainText = QTextDocumentFragment::fromHtml( mPayload ).toPlainText().trimmed();
-
-  if ( mPayload.size() > 200 )
-  {
-    errorMessage += QStringLiteral( "…" );
-  }
-
-  if ( errorMessage.isEmpty() )
-  {
-    errorMessage = httpErrorMessage;
-    QgsMessageLog::logMessage( QStringLiteral( "%1\n%2\n%3" ).arg( errorMessage, payloadPlainText, reply->errorString() ) );
-  }
-  else
-  {
-    QgsMessageLog::logMessage( QStringLiteral( "%1\n%2\n%3\n%4" ).arg( errorMessage, httpErrorMessage, payloadPlainText, reply->errorString() ) );
-  }
-
-  // strip HTML tags
-  errorMessage = QTextDocumentFragment::fromHtml( httpErrorMessage ).toPlainText();
-
-  mMessage = errorMessage;
-}
-
 qsizetype QfCloudConnection::uploadPendingAttachments()
 {
   if ( mUploadPendingCount > 0 )
@@ -1530,3 +1430,187 @@ void QfCloudConnection::saveCookies()
     }
   }
 }
+
+
+QfCloudError::QfCloudError( const QString &errorMessage )
+  : mMessage( errorMessage )
+  , mRawMessage( errorMessage )
+{
+}
+
+QfCloudError::QfCloudError( QNetworkReply *reply )
+{
+  if ( !reply )
+  {
+    return;
+  }
+
+  mCategory = QObject::tr( "A network error has occured, please try again." );
+  mNetworkError = reply->error();
+  mHttpCode = reply->attribute( QNetworkRequest::HttpStatusCodeAttribute ).toInt();
+
+  switch ( mNetworkError )
+  {
+    case QNetworkReply::NoError:
+      break;
+    case QNetworkReply::TimeoutError:
+      mMessage = QObject::tr( "The request took too long to finish, please retry" );
+      mRawMessage += QStringLiteral( "[Network/timeout] %1" ).arg( mMessage );
+      break;
+    case QNetworkReply::OperationCanceledError:
+      mMessage = QObject::tr( "The request has been aborted" );
+      mRawMessage += QStringLiteral( "[Network/operation_canceled] %1" ).arg( mMessage );
+      break;
+    default:
+      mPayload = reply->readAll();
+      QJsonParseError jsonError;
+      QJsonDocument json = QJsonDocument::fromJson( mPayload.toUtf8(), &jsonError );
+      QJsonObject doc = json.object();
+
+      if ( jsonError.error == QJsonParseError::NoError )
+      {
+        if ( doc.contains( QStringLiteral( "code" ) ) )
+        {
+          mCategory = QObject::tr( "A server error has occured, please try again." );
+          const QString qfcCodeString = doc.value( QStringLiteral( "code" ) ).toString().trimmed();
+
+          mQfcCode = stringToQfcCode( qfcCodeString );
+          if ( sErrors.contains( mQfcCode ) )
+          {
+            mMessage = sErrors.value( mQfcCode );
+          }
+          else
+          {
+            mMessage = doc.value( QStringLiteral( "message" ) ).toString();
+          }
+          mRawMessage = QStringLiteral( "[QF/%1] %2" ).arg( qfcCodeString ).arg( mMessage );
+        }
+        else
+        {
+          mMessage = QStringLiteral( "No server details provided" );
+          mRawMessage = QStringLiteral( "<no server details>" );
+        }
+      }
+      break;
+  }
+
+  mMessage = QTextDocumentFragment::fromHtml( mMessage ).toPlainText().trimmed();
+
+  QString httpErrorMessage = QStringLiteral( "[HTTP/%1] %2" ).arg( mHttpCode ).arg( reply->url().toString() );
+  httpErrorMessage += ( mHttpCode >= 400 )
+                        ? QObject::tr( "Server Error (%1)" ).arg( reply->url().toString() )
+                        : QObject::tr( "Network Error (%1)" ).arg( reply->url().toString() );
+  httpErrorMessage += mPayload.left( 200 );
+  httpErrorMessage = QTextDocumentFragment::fromHtml( httpErrorMessage ).toPlainText().trimmed();
+
+  if ( mPayload.size() > 200 )
+  {
+    httpErrorMessage += QStringLiteral( "…" );
+  }
+
+  if ( mMessage.isEmpty() )
+  {
+    mMessage = QObject::tr( "HTTP server error code %1" ).arg( mHttpCode );
+    mRawMessage = httpErrorMessage;
+  }
+  else
+  {
+    mRawMessage += QStringLiteral( "\n%1" ).arg( httpErrorMessage );
+  }
+  QgsMessageLog::logMessage( QStringLiteral( "%1\n%2" ).arg( mRawMessage, reply->errorString() ) );
+}
+
+QString QfCloudError::documentationLink()
+{
+  if ( mQfcCode == ErrorCode::OverQuota )
+  {
+    return QStringLiteral( "https://docs.qfield.org/get-started/storage-qfc/#adding-qfieldcloud-storage" );
+  }
+
+  return QString();
+}
+
+QfCloudError::ErrorCode QfCloudError::stringToQfcCode( const QString &string )
+{
+  if ( string.isEmpty() )
+  {
+    return ErrorCode::NoError;
+  }
+
+  if ( string.compare( QStringLiteral( "unknown_error" ) ) == 0 )
+  {
+    return ErrorCode::UnknownError;
+  }
+  else if ( string.compare( QStringLiteral( "status_not_ok" ) ) == 0 )
+  {
+    return ErrorCode::StatusNotOk;
+  }
+  else if ( string.compare( QStringLiteral( "empty_content" ) ) == 0 )
+  {
+    return ErrorCode::EmptyContent;
+  }
+  else if ( string.compare( QStringLiteral( "object_not_found" ) ) == 0 )
+  {
+    return ErrorCode::ObjectNotFound;
+  }
+  else if ( string.compare( QStringLiteral( "api_error" ) ) == 0 )
+  {
+    return ErrorCode::ApiError;
+  }
+  else if ( string.compare( QStringLiteral( "validation_error" ) ) == 0 )
+  {
+    return ErrorCode::ValidationError;
+  }
+  else if ( string.compare( QStringLiteral( "multiple_projects" ) ) == 0 )
+  {
+    return ErrorCode::MultipleProjects;
+  }
+  else if ( string.compare( QStringLiteral( "invalid_deltafile" ) ) == 0 )
+  {
+    return ErrorCode::InvalidDeltafile;
+  }
+  else if ( string.compare( QStringLiteral( "no_qgis_project" ) ) == 0 )
+  {
+    return ErrorCode::NoQgisProject;
+  }
+  else if ( string.compare( QStringLiteral( "invalid_job" ) ) == 0 )
+  {
+    return ErrorCode::InvalidJob;
+  }
+  else if ( string.compare( QStringLiteral( "qgis_export_error" ) ) == 0 )
+  {
+    return ErrorCode::QgisExportError;
+  }
+  else if ( string.compare( QStringLiteral( "qgis_cannot_open_project" ) ) == 0 )
+  {
+    return ErrorCode::QgisCannotOpenProject;
+  }
+  else if ( string.compare( QStringLiteral( "over_quota" ) ) == 0 )
+  {
+    return ErrorCode::OverQuota;
+  }
+  else if ( string.compare( QStringLiteral( "permission_denied_plan_insufficient" ) ) == 0 )
+  {
+    return ErrorCode::PermissionDeniedPlanInsufficient;
+  }
+
+  return ErrorCode::UnknownError;
+}
+
+QMap<QfCloudError::ErrorCode, QString> QfCloudError::sErrors = QMap<QfCloudError::ErrorCode, QString>(
+  {
+    { ErrorCode::UnknownError, QObject::tr( "Unknown QFieldCloud error" ) },
+    { ErrorCode::StatusNotOk, QObject::tr( "Status not ok" ) },
+    { ErrorCode::EmptyContent, QObject::tr( "Empty content" ) },
+    { ErrorCode::ObjectNotFound, QObject::tr( "Object not found" ) },
+    { ErrorCode::ApiError, QObject::tr( "API Error" ) },
+    { ErrorCode::ValidationError, QObject::tr( "Validation error" ) },
+    { ErrorCode::MultipleProjects, QObject::tr( "Multiple projects" ) },
+    { ErrorCode::InvalidDeltafile, QObject::tr( "Invalid delta file" ) },
+    { ErrorCode::NoQgisProject, QObject::tr( "Project does not contain a valid QGIS project file" ) },
+    { ErrorCode::InvalidJob, QObject::tr( "Invalid job" ) },
+    { ErrorCode::QgisExportError, QObject::tr( "QGIS is unabled to export the project" ) },
+    { ErrorCode::QgisCannotOpenProject, QObject::tr( "QGIS is unable to open the project" ) },
+    { ErrorCode::OverQuota, QObject::tr( "The project owner's available storage is full" ) },
+    { ErrorCode::PermissionDeniedPlanInsufficient, QObject::tr( "The project owner's subscription plan is insufficient" ) },
+  } );

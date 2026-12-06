@@ -16,7 +16,7 @@
 #ifndef QFCLOUDPROJECTSMODEL_H
 #define QFCLOUDPROJECTSMODEL_H
 
-#include "qfcloudproject.h"
+#include "qfcloudconnection.h"
 #include "qgsgpkgflusher.h"
 
 #include <QAbstractListModel>
@@ -29,6 +29,8 @@
 
 class QNetworkRequest;
 class QfCloudConnection;
+class QfCloudError;
+class QfCloudProject;
 class QfLayerObserver;
 class QgsMapLayer;
 
@@ -80,14 +82,13 @@ class QfCloudProjectsModel : public QAbstractListModel
       ProjectOutdatedRole,
       ProjectFileOutdatedRole,
       ErrorStatusRole,
-      ErrorStringRole,
+      ErrorRole,
       DownloadProgressRole,
       DownloadSizeRole,
       PackagingStatusRole,
       PackagedLayerErrorsRole,
       PushDeltaProgressRole,
       PushDeltaStatusRole,
-      PushDeltaStatusStringRole,
       LocalDeltasCountRole,
       LocalPathRole,
       LastLocalExportedAtRole,
@@ -226,11 +227,12 @@ class QfCloudProjectsModel : public QAbstractListModel
     void gpkgFlusherChanged();
     void warning( const QString &message );
 
-    void projectCreated( const QString &projectId, const QString &fromProjectId, const bool hasError, const QString &errorString );
-    void projectAppended( const QString &projectId, const bool hasError = false, const QString &errorString = QString() );
-    void projectsAppended( const QString &owner, const QString &search, const bool hasError = false, const QString &errorString = QString() );
-    void projectDownloaded( const QString &projectId, const QString &projectName, const QString &projectOwner, const bool hasError = false, const QString &errorString = QString() );
-    void pushFinished( const QString &projectId, bool isDownloadingProject, bool hasError = false, const QString &errorString = QString() );
+    void projectCreated( const QString &projectId, const QString &fromProjectId, const bool hasError, const QfCloudError &error = QfCloudError() );
+    void projectDownloaded( const QString &projectId, const QString &projectName, const QString &projectOwner, const bool hasError = false, const QfCloudError &error = QfCloudError() );
+    void pushFinished( const QString &projectId, bool isDownloadingProject, bool hasError = false, const QfCloudError &error = QfCloudError() );
+
+    void projectAppended( const QString &projectId, const bool hasError = false, const QfCloudError &error = QfCloudError() );
+    void projectsAppended( const QString &owner, const QString &search, const bool hasError = false, const QfCloudError &error = QfCloudError() );
 
     void projectUploaded( const QString &projectId );
 
@@ -384,7 +386,7 @@ class QfCloudProjectsFilterModel : public QSortFilterProxyModel
 
   private slots:
     void triggerProjectsAppending();
-    void projectsAppended( const QString &owner, const QString &search, const bool hasError = false, const QString &errorString = QString() );
+    void projectsAppended( const QString &owner, const QString &search, const bool hasError = false, const QfCloudError &error = QfCloudError() );
 
   protected:
     bool lessThan( const QModelIndex &sourceLeft, const QModelIndex &sourceRight ) const override;

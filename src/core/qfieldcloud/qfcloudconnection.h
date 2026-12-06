@@ -63,6 +63,87 @@ class QfAuthenticationProvider
 Q_DECLARE_METATYPE( QfAuthenticationProvider )
 
 
+class QfCloudError
+{
+    Q_GADGET
+
+    Q_PROPERTY( bool hasError READ hasError )
+    Q_PROPERTY( QString message READ message )
+    Q_PROPERTY( QString rawMessage READ rawMessage )
+    Q_PROPERTY( QString category READ category )
+    Q_PROPERTY( QString documentationLink READ documentationLink )
+    Q_PROPERTY( int httpCode READ httpCode )
+    Q_PROPERTY( ErrorCode qfcCode READ qfcCode )
+    Q_PROPERTY( QNetworkReply::NetworkError networkError READ networkError )
+
+  public:
+    enum class ErrorCode
+    {
+      NoError,
+      UnknownError,
+      StatusNotOk,
+      EmptyContent,
+      ObjectNotFound,
+      ApiError,
+      ValidationError,
+      MultipleProjects,
+      InvalidDeltafile,
+      NoQgisProject,
+      InvalidJob,
+      QgisExportError,
+      QgisCannotOpenProject,
+      OverQuota,
+      PermissionDeniedPlanInsufficient,
+    };
+    Q_ENUM( ErrorCode )
+
+    QfCloudError() {};
+    QfCloudError( const QString &errorMessage );
+    QfCloudError( QNetworkReply *reply );
+
+    bool hasError() const { return !mMessage.isEmpty(); }
+
+    QString category() const { return mCategory; }
+    QString message() const { return mMessage; }
+    QString rawMessage() const { return mRawMessage; }
+
+    int httpCode() const { return mHttpCode; }
+    ErrorCode qfcCode() const { return mQfcCode; }
+    QNetworkReply::NetworkError networkError() const { return mNetworkError; }
+
+    //Q_INVOKABLE QString userFriendlyMessage();
+
+    QString documentationLink();
+
+    static ErrorCode stringToQfcCode( const QString &string );
+
+    bool operator==( const QfCloudError &other ) const
+    {
+      return mNetworkError == other.mNetworkError && mHttpCode && other.mHttpCode && mRawMessage == other.mRawMessage;
+    }
+
+    bool operator!=( const QfCloudError &other ) const
+    {
+      return !operator==( other );
+    }
+
+  private:
+    //! Contains a map of error codes and translated messages.
+    static QMap<QfCloudError::ErrorCode, QString> sErrors;
+
+    QString mCategory;
+    QString mMessage;
+    QString mRawMessage;
+
+    int mHttpCode = 0;
+    ErrorCode mQfcCode = ErrorCode::NoError;
+    QNetworkReply::NetworkError mNetworkError = QNetworkReply::NetworkError::NoError;
+
+    QString mPayload;
+};
+
+Q_DECLARE_METATYPE( QfCloudError )
+
 /**
  * \ingroup core
  */
@@ -107,32 +188,14 @@ class QfCloudConnection : public QObject
     };
     Q_ENUM( ConnectionState )
 
-    class CloudError
-    {
-      public:
-        explicit CloudError( QNetworkReply *reply );
-
-        QString message() const { return mMessage; }
-        QString qfcCode() const { return mQfcCode; }
-
-      private:
-        int mHttpCode = 0;
-        QString mMessage;
-        QString mPayload;
-        QString mQfcCode;
-        QJsonDocument mJson;
-        QJsonParseError mJsonError;
-        QNetworkReply::NetworkError mError;
-    };
-
     QfCloudConnection();
     ~QfCloudConnection();
 
-    //!Returns an error string to be shown to the user if \a reply has an error.
-    static QString errorString( QNetworkReply *reply );
+    //! Returns an error object.
+    static QfCloudError error( QNetworkReply *reply );
 
-    //!Contains a map of error codes and translated messages
-    static QMap<QString, QString> sErrors;
+    //! Returns an error string to be shown to the user if \a reply has an error.
+    static QString errorString( QNetworkReply *reply );
 
     /**
      * Returns the currently set server connection URL.
