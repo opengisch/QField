@@ -133,14 +133,14 @@ class QfNetworkReply : public QObject
 
 
     /**
-     * Emitted when a new error has occured.
+     * Emitted when a new error has occurred.
      * @param code
      */
     void errorOccurred( QNetworkReply::NetworkError code );
 
 
     /**
-     * Emitted when a new temporary error has occured. This is basically emitting the error that has occured during a retry.
+     * Emitted when a new temporary error has occurred. This is basically emitting the error that has occurred during a retry.
      * @param code
      */
     void temporaryErrorOccurred( QNetworkReply::NetworkError code );

@@ -496,10 +496,10 @@ Page {
                         case QfCloudProject.NoErrorStatus:
                           break;
                         case QfCloudProject.DownloadErrorStatus:
-                          status = qsTr('Downloading error. ') + Error.category;
+                          status = qsTr('Downloading error. ') + Error.message;
                           break;
                         case QfCloudProject.PushErrorStatus:
-                          status = qsTr('Uploading error. ') + Error.category;
+                          status = qsTr('Uploading error. ') + Error.message;
                           break;
                         }
 
@@ -1187,7 +1187,7 @@ Page {
       busyOverlay.state = "hidden";
 
       if (hasError) {
-        if (error.qfcError === QfCloudError.ErrorCode.OverQuota) {
+        if (error.qfcCode === QfCloudError.ErrorCode.OverQuota) {
           displayToast(qsTr("Project created but downloading failed: %1").arg(error.message));
         }
         return;

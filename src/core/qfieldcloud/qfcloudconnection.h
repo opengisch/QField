@@ -101,8 +101,7 @@ class QfCloudError
     QfCloudError( const QString &errorMessage );
     QfCloudError( QNetworkReply *reply );
 
-    bool hasError() const { return !mMessage.isEmpty(); }
-
+    bool hasError() const;
     QString category() const { return mCategory; }
     QString message() const { return mMessage; }
     QString rawMessage() const { return mRawMessage; }
@@ -110,16 +109,13 @@ class QfCloudError
     int httpCode() const { return mHttpCode; }
     ErrorCode qfcCode() const { return mQfcCode; }
     QNetworkReply::NetworkError networkError() const { return mNetworkError; }
-
-    //Q_INVOKABLE QString userFriendlyMessage();
-
-    QString documentationLink();
+    QString documentationLink() const;
 
     static ErrorCode stringToQfcCode( const QString &string );
 
     bool operator==( const QfCloudError &other ) const
     {
-      return mNetworkError == other.mNetworkError && mHttpCode && other.mHttpCode && mRawMessage == other.mRawMessage;
+      return mNetworkError == other.mNetworkError && mHttpCode == other.mHttpCode && mRawMessage == other.mRawMessage;
     }
 
     bool operator!=( const QfCloudError &other ) const

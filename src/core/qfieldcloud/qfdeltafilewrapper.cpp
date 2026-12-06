@@ -935,7 +935,7 @@ void QfDeltaFileWrapper::mergeDeleteDelta( const QJsonObject &delta )
 
     Q_ASSERT( existingDeltaIdx >= 0 );
 
-    // Feature creation/deletion occured in the same delta session, just remove as if nothing had ever occured
+    // Feature creation/deletion occurred in the same delta session, just remove as if nothing had ever occurred
     const QJsonObject existingDelta = mDeltas.at( existingDeltaIdx ).toObject();
     const QString existingDeltaMethod = existingDelta.value( QStringLiteral( "method" ) ).toString();
 
