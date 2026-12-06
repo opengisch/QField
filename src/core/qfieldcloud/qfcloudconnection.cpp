@@ -145,10 +145,12 @@ bool QfCloudConnection::isReachable() const
   switch ( mNetworkInformation->reachability() )
   {
     case QNetworkInformation::Reachability::Online:
-    case QNetworkInformation::Reachability::Local:
-    case QNetworkInformation::Reachability::Site:
     case QNetworkInformation::Reachability::Unknown:
       return true;
+
+    case QNetworkInformation::Reachability::Local:
+    case QNetworkInformation::Reachability::Site:
+      return mUrl != defaultUrl();
 
     case QNetworkInformation::Reachability::Disconnected:
       return false;
@@ -196,6 +198,7 @@ void QfCloudConnection::setUrl( const QString &url )
   }
 
   emit urlChanged();
+  emit isReachableChanged();
 }
 
 QString QfCloudConnection::defaultUrl()
