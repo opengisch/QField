@@ -1072,7 +1072,7 @@ Popup {
       }
       transferError.hasError = hasError;
       if (transferError.visible) {
-        transferError.titleText = error.category;
+        transferError.titleText = error.category !== "" ? error.category : error.message;
         transferError.detailsText = error.rawMessage;
         transferError.externalLink = error.documentationLink;
       }
@@ -1092,7 +1092,7 @@ Popup {
         } else {
           transferError.hasError = hasError;
           if (transferError.visible) {
-            transferError.titleText = error.category;
+            transferError.titleText = error.category !== "" ? error.category : error.message;
             transferError.detailsText = error.rawMessage;
             transferError.externalLink = error.documentationLink;
           }

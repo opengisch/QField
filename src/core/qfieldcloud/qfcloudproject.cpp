@@ -1847,7 +1847,6 @@ void QfCloudProject::cancelPush()
   setStatus( ProjectStatus::Idle );
   setErrorStatus( PushErrorStatus );
 
-  qDebug() << "xxx" << mDeltaFilePushError.message();
   emit pushFinished( false, mDeltaFilePushError );
 
   return;

@@ -1458,40 +1458,48 @@ QfCloudError::QfCloudError( QNetworkReply *reply )
       break;
     case QNetworkReply::TimeoutError:
       mMessage = QObject::tr( "The request took too long to finish, please retry" );
-      mRawMessage += QStringLiteral( "[Network/timeout] %1" ).arg( mMessage );
+      mRawMessage = QStringLiteral( "[Qt/TimeoutError] %1" ).arg( mMessage );
       break;
     case QNetworkReply::OperationCanceledError:
       mMessage = QObject::tr( "The request has been aborted" );
-      mRawMessage += QStringLiteral( "[Network/operation_canceled] %1" ).arg( mMessage );
+      mRawMessage = QStringLiteral( "[Qt/OperationCanceledError] %1" ).arg( mMessage );
       break;
     default:
       mPayload = reply->readAll();
-      QJsonParseError jsonError;
-      QJsonDocument json = QJsonDocument::fromJson( mPayload.toUtf8(), &jsonError );
-      QJsonObject doc = json.object();
-
-      if ( jsonError.error == QJsonParseError::NoError )
+      if ( mPayload.isEmpty() )
       {
-        if ( doc.contains( QStringLiteral( "code" ) ) )
-        {
-          mCategory = QObject::tr( "A server error has occured, please try again." );
-          const QString qfcCodeString = doc.value( QStringLiteral( "code" ) ).toString().trimmed();
+        mMessage = QObject::tr( "The request has failed due to network error" );
+        mRawMessage = QStringLiteral( "[Qt/%1] %2" ).arg( QMetaEnum::fromType<QNetworkReply::NetworkError>().valueToKey( mNetworkError ), mMessage );
+      }
+      else
+      {
+        QJsonParseError jsonError;
+        QJsonDocument json = QJsonDocument::fromJson( mPayload.toUtf8(), &jsonError );
+        QJsonObject doc = json.object();
 
-          mQfcCode = stringToQfcCode( qfcCodeString );
-          if ( sErrors.contains( mQfcCode ) )
+        if ( jsonError.error == QJsonParseError::NoError )
+        {
+          if ( doc.contains( QStringLiteral( "code" ) ) )
           {
-            mMessage = sErrors.value( mQfcCode );
+            mCategory = QObject::tr( "A server error has occured, please try again." );
+            const QString qfcCodeString = doc.value( QStringLiteral( "code" ) ).toString().trimmed();
+
+            mQfcCode = stringToQfcCode( qfcCodeString );
+            if ( sErrors.contains( mQfcCode ) )
+            {
+              mMessage = sErrors.value( mQfcCode );
+            }
+            else
+            {
+              mMessage = doc.value( QStringLiteral( "message" ) ).toString();
+            }
+            mRawMessage = QStringLiteral( "[QF/%1] %2" ).arg( qfcCodeString ).arg( mMessage );
           }
           else
           {
-            mMessage = doc.value( QStringLiteral( "message" ) ).toString();
+            mMessage = QStringLiteral( "No server details provided" );
+            mRawMessage = QStringLiteral( "<no server details>" );
           }
-          mRawMessage = QStringLiteral( "[QF/%1] %2" ).arg( qfcCodeString ).arg( mMessage );
-        }
-        else
-        {
-          mMessage = QStringLiteral( "No server details provided" );
-          mRawMessage = QStringLiteral( "<no server details>" );
         }
       }
       break;
@@ -1499,27 +1507,24 @@ QfCloudError::QfCloudError( QNetworkReply *reply )
 
   mMessage = QTextDocumentFragment::fromHtml( mMessage ).toPlainText().trimmed();
 
-  QString httpErrorMessage = QStringLiteral( "[HTTP/%1] %2" ).arg( mHttpCode ).arg( reply->url().toString() );
-  httpErrorMessage += ( mHttpCode >= 400 )
-                        ? QObject::tr( "Server Error (%1)" ).arg( reply->url().toString() )
-                        : QObject::tr( "Network Error (%1)" ).arg( reply->url().toString() );
-  httpErrorMessage += mPayload.left( 200 );
-  httpErrorMessage = QTextDocumentFragment::fromHtml( httpErrorMessage ).toPlainText().trimmed();
+  if ( mHttpCode > 0 )
+  {
+    QString httpErrorMessage;
+    httpErrorMessage = QStringLiteral( "[HTTP/%1] %2" ).arg( mHttpCode ).arg( reply->url().toString() );
+    httpErrorMessage += ( mHttpCode >= 400 )
+                          ? QObject::tr( "Server Error (%1)" ).arg( reply->url().toString() )
+                          : QObject::tr( "Network Error (%1)" ).arg( reply->url().toString() );
+    httpErrorMessage += mPayload.left( 200 );
+    httpErrorMessage = QTextDocumentFragment::fromHtml( httpErrorMessage ).toPlainText().trimmed();
 
-  if ( mPayload.size() > 200 )
-  {
-    httpErrorMessage += QStringLiteral( "…" );
-  }
+    if ( mPayload.size() > 200 )
+    {
+      httpErrorMessage += QStringLiteral( "…" );
+    }
 
-  if ( mMessage.isEmpty() )
-  {
-    mMessage = QObject::tr( "HTTP server error code %1" ).arg( mHttpCode );
-    mRawMessage = httpErrorMessage;
-  }
-  else
-  {
     mRawMessage += QStringLiteral( "\n%1" ).arg( httpErrorMessage );
   }
+
   QgsMessageLog::logMessage( QStringLiteral( "%1\n%2" ).arg( mRawMessage, reply->errorString() ) );
 }
 
