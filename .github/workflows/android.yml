@@ -118,10 +118,12 @@ jobs:
 
       - name: Set up Gradle cache
         uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
 
       - name: Resolve Sentry NDK
         run: |
-          platform/android/gradlew -p platform/android/sentry-bootstrap \
+          gradle -p platform/android/sentry-bootstrap \
             --no-daemon extractSentryNdk
 
       - name: 🌱 Install dependencies and generate project files
