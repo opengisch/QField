@@ -447,17 +447,26 @@ void QfCloudProjectsModel::projectPackageAndDownload( const QString &projectId )
   }
 
   QfCloudProject *project = mProjects[projectIndex.row()];
-
-  if ( project->status() != QfCloudProject::ProjectStatus::Idle )
+  switch ( project->status() )
   {
-    qDebug() << project->status();
-    QgsLogger::debug( QStringLiteral( "Project %1: package and download cancelled, the project is currently busy." ).arg( projectId ) );
-    emit warning( tr( "Project busy." ) );
-    return;
+    case QfCloudProject::ProjectStatus::Creating:
+    case QfCloudProject::ProjectStatus::Downloading:
+    case QfCloudProject::ProjectStatus::Uploading:
+    case QfCloudProject::ProjectStatus::Pushing:
+      QgsLogger::debug( QStringLiteral( "Project %1: package and download cancelled, the project is currently busy." ).arg( projectId ) );
+      emit warning( tr( "Project is currently busy." ) );
+      return;
+
+    case QfCloudProject::ProjectStatus::Failing:
+      QgsLogger::debug( QStringLiteral( "Project %1: package and download cancelled, the project is currently failing." ).arg( projectId ) );
+      emit warning( tr( "Project is invalid, currently failing." ) );
+      return;
+
+    case ::QfCloudProject::ProjectStatus::Idle:
+      break;
   }
 
   project->packageAndDownload();
-
   emit dataChanged( projectIndex, projectIndex );
 }
 
