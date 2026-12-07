@@ -469,6 +469,11 @@ def test_gallery_editor(app, screenshot_path, screenshot_check, extra, process_a
     move_y = bounds[1] + 100
     pyautogui.moveTo(move_x, move_y, duration=0.5)
     pyautogui.click(interval=0.5)
+    app.setStringProperty(
+        "mainWindow/featureForm/attributeEditorLoaderAttachments/galleryRelationEditor",
+        "isCardView",
+        "true",
+    )
     time.sleep(4)
 
     app.takeScreenshot(
