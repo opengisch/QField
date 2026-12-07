@@ -168,7 +168,7 @@ cmake --build build
 
 ## WebAssembly
 
-Install the [emsdk](https://emscripten.org/docs/getting_started/downloads.html) with emscripten 7.0.1:
+Install the [emsdk](https://emscripten.org/docs/getting_started/downloads.html)
 
 ```sh
 git clone https://github.com/emscripten-core/emsdk.git
