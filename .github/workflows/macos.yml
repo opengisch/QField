@@ -21,18 +21,18 @@ jobs:
     strategy:
       matrix:
         include:
-          - os: macos-15
+          -
             triplet: x64-osx
             deployment-target: "13.3"
             target-arch: x86_64
             run-tests: false
-          - os: macos-15
+          -
             triplet: arm64-osx
             deployment-target: "13.3"
             target-arch: arm64
             run-tests: true
     name: build (macos)
-    runs-on: ${{ matrix.os }}
+    runs-on: blacksmith-6vcpu-macos-27
 
     steps:
       - name: 🐣 Checkout
@@ -68,11 +68,12 @@ jobs:
       - name: 🐩 Install CMake and Ninja
         uses: lukka/get-cmake@latest
         with:
-          cmakeVersion: 3.31.6
+          cmakeVersion: 4.5
+
       - name: 🍭 Setup XCode
         uses: maxim-lobanov/setup-xcode@v1.7.0
         with:
-          xcode-version: 16.2
+          xcode-version: 27
 
       - name: 🍮 ccache
         uses: hendrikmuhs/ccache-action@v1.2.26
@@ -107,6 +108,7 @@ jobs:
                 -D CMAKE_CXX_VISIBILITY_PRESET=hidden \
                 -D CMAKE_OSX_DEPLOYMENT_TARGET=${{ matrix.deployment-target }} \
                 -D CMAKE_OSX_ARCHITECTURES=${{ matrix.target-arch }} \
+                -D CMAKE_OSX_SYSROOT=macosx \
                 -D VCPKG_TARGET_TRIPLET=${{ matrix.triplet }} \
                 -D WITH_CCACHE=ON \
                 -D VCPKG_INSTALL_OPTIONS="--x-abi-tools-use-exact-versions"
