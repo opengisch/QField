@@ -64,7 +64,9 @@ static void testVirtualRover( bool forwardPosition, int expectedQuality )
   REQUIRE( source.ntripBytesReceived() > 0 );
   REQUIRE( source.positionInformation().quality() == expectedQuality );
   if ( rover.state() != QProcess::NotRunning )
+  {
     REQUIRE( rover.waitForFinished( 5000 ) );
+  }
   INFO( "Virtual rover: " << QString::fromUtf8( rover.readAllStandardError() ) );
   REQUIRE( rover.exitStatus() == QProcess::NormalExit );
   REQUIRE( rover.exitCode() == 0 );
