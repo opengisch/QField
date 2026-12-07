@@ -38,11 +38,9 @@ static void testVirtualRover( bool forwardPosition, int expectedQuality )
   source.setDeviceId( QStringLiteral( "tcp:127.0.0.1:%1" ).arg( ports.at( 0 ) ) );
   source.setActive( true );
 
-  QElapsedTimer timer;
-  timer.start();
-  while ( source.deviceSocketState() != QAbstractSocket::ConnectedState && timer.elapsed() < 5000 )
-    QTest::qWait( 20 );
-  REQUIRE( source.deviceSocketState() == QAbstractSocket::ConnectedState );
+  REQUIRE( QTest::qWaitFor( [&source]() {
+    return source.deviceSocketState() == QAbstractSocket::ConnectedState );
+  }, 5000 ) );
   QTest::qWait( 250 );
   REQUIRE( source.ntripBytesReceived() == 0 );
   REQUIRE( source.positionInformation().quality() != expectedQuality );
