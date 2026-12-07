@@ -114,6 +114,8 @@ android {
 }
 
 // Add Sentry's SDK as a dependency.
+apply from: 'sentry-dependency.gradle'
+
 dependencies {
-    implementation 'io.sentry:sentry-android:7.22.6'
+    implementation sentryAndroidDependency
 }

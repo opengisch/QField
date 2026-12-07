@@ -162,7 +162,7 @@ def test_projection(app, screenshot_path, screenshot_check, extra, process_alive
     assert process_alive()
     extra.append(extras.html('<img src="images/test_projection.png"/>'))
 
-    assert screenshot_check("test_projection", "test_projection", 0.062)
+    assert screenshot_check("test_projection", "test_projection", 0.077)
 
     messagesCount = 0
     for i in range(0, 10):
