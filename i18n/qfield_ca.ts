@@ -2896,7 +2896,7 @@ Cancel·leu per fer una anàlisi mínima del dispositiu.</translation>
     </message>
     <message>
         <source>QFieldCloud Unknown Error</source>
-        <translation>Error desconegut de QFieldCloud</translation>
+        <translation type="vanished">Error desconegut de QFieldCloud</translation>
     </message>
     <message>
         <source>Status not ok</source>
@@ -2916,11 +2916,11 @@ Cancel·leu per fer una anàlisi mínima del dispositiu.</translation>
     </message>
     <message>
         <source>Validation Error</source>
-        <translation>Error de validació</translation>
+        <translation type="vanished">Error de validació</translation>
     </message>
     <message>
         <source>Multiple Projects</source>
-        <translation>Projectes múltiples</translation>
+        <translation type="vanished">Projectes múltiples</translation>
     </message>
     <message>
         <source>Invalid delta file</source>
@@ -2928,7 +2928,7 @@ Cancel·leu per fer una anàlisi mínima del dispositiu.</translation>
     </message>
     <message>
         <source>The project does not contain a valid QGIS project file</source>
-        <translation>El projecte no conté un fitxer de projecte QGIS vàlid.</translation>
+        <translation type="vanished">El projecte no conté un fitxer de projecte QGIS vàlid.</translation>
     </message>
     <message>
         <source>Invalid job</source>
@@ -2936,11 +2936,11 @@ Cancel·leu per fer una anàlisi mínima del dispositiu.</translation>
     </message>
     <message>
         <source>QGIS export failed</source>
-        <translation>L&apos;exportació de QGIS ha fallat</translation>
+        <translation type="vanished">L&apos;exportació de QGIS ha fallat</translation>
     </message>
     <message>
         <source>QGIS is unable to open the QGIS project</source>
-        <translation>QGIS no pot obrir el projecte QGIS.</translation>
+        <translation type="vanished">QGIS no pot obrir el projecte QGIS.</translation>
     </message>
     <message>
         <source>There was an error opening the database &lt;b&gt;%1&lt;/b&gt;: %2</source>
@@ -3120,6 +3120,78 @@ Cancel·leu per fer una anàlisi mínima del dispositiu.</translation>
     </message>
     <message>
         <source>Error creating zip archive &apos;%1&apos;: %2</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>A network error has occurred, please try again.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>The request took too long to finish, please retry</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>The request has been aborted</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>The request has failed due to network error</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>A server error has occurred, please try again.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>No server details provided</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Server Error (%1)</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Network Error (%1)</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Server Error (%1) </source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Network Error (%1) </source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Unknown QFieldCloud error</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Validation error</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Multiple projects</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Project does not contain a valid QGIS project file</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>QGIS is unabled to export the project</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>QGIS is unable to open the project</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>The project owner&apos;s available storage is full</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>The project owner&apos;s subscription plan is insufficient</source>
         <translation type="unfinished"/>
     </message>
 </context>
@@ -4402,19 +4474,19 @@ Cancel·leu per fer una anàlisi mínima del dispositiu.</translation>
     </message>
     <message>
         <source>[timeout] The request took too long to finish, please retry.</source>
-        <translation>[timeout] La sol·licitud ha trigat massa a completar-se, si us plau, torneu-ho a provar.</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>[aborted] The request has been aborted.</source>
-        <translation>[aborted] La sol·licitud s&apos;ha abandonat.</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Server Error.</source>
-        <translation>Error del servidor.</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Network Error.</source>
-        <translation>Error de la xarxa.</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Failed to upload attachment stored at `%1`, reason:
@@ -5010,11 +5082,11 @@ Tot i que encara podeu veure i utilitzar el projecte, es recomana vivament resta
     </message>
     <message>
         <source>Packaging job finished unsuccessfully for `%1`. %2</source>
-        <translation>La feina d&apos;empaquetatge s&apos;ha acabat sense èxit per a `%1`. %2</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Failed to refresh the latest info for `%1`: %2</source>
-        <translation>No s&apos;ha pogut actualitzar la informació més recent per a `%1`: %2</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Failed to get latest package data.</source>
@@ -5211,7 +5283,7 @@ Tot i que encara podeu veure i utilitzar el projecte, es recomana vivament resta
     <name>QfCloudProjectsModel</name>
     <message>
         <source>Project busy.</source>
-        <translation>Projecte ocupat.</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Network is not currently active. We will push the changes automatically once you are back online.</source>
@@ -5228,6 +5300,14 @@ Tot i que encara podeu veure i utilitzar el projecte, es recomana vivament resta
     <message>
         <source>Cloud project details not found.</source>
         <translation>No s&apos;ha trobat els detalls del projecte al núvol.</translation>
+    </message>
+    <message>
+        <source>Project is currently busy.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Project is invalid, currently failing.</source>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -5623,19 +5703,11 @@ Tot i que encara podeu veure i utilitzar el projecte, es recomana vivament resta
     <name>QfCloudUtils</name>
     <message>
         <source>A server error has occured, please try again.</source>
-        <translation>S&apos;ha produït un error del servidor, si us plau, torneu-ho a provar.</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>A network error has occured, please try again.</source>
-        <translation>S&apos;ha produït un error de xarxa, si us plau, torneu-ho a provar.</translation>
-    </message>
-    <message>
-        <source>The project owner&apos;s available storage is full.</source>
-        <translation>L&apos;emmagatzematge disponible del propietari del projecte està ple.</translation>
-    </message>
-    <message>
-        <source>The project owner&apos;s subscription plan is insufficient.</source>
-        <translation>El pla de subscripció del propietari del projecte és insuficient.</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Expected the json document to be an array of delta status</source>
@@ -9811,7 +9883,7 @@ per mostrar les accions</translation>
     </message>
     <message>
         <source>Changes successfully pushed to QFieldCloud</source>
-        <translation>Els canvis s&apos;han enviat correctament a QFieldCloud</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Unlock the screen to close project and app</source>
@@ -9987,6 +10059,10 @@ per mostrar les accions</translation>
     </message>
     <message>
         <source>Surface</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Changes successfully uploaded to QFieldCloud</source>
         <translation type="unfinished"/>
     </message>
 </context>

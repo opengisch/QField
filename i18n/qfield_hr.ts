@@ -2893,7 +2893,7 @@ Otkažite da pokrenete minimalno skeniranje uređaja.</translation>
     </message>
     <message>
         <source>QFieldCloud Unknown Error</source>
-        <translation>QFieldCloud nepoznata greška</translation>
+        <translation type="vanished">QFieldCloud nepoznata greška</translation>
     </message>
     <message>
         <source>Status not ok</source>
@@ -2913,11 +2913,11 @@ Otkažite da pokrenete minimalno skeniranje uređaja.</translation>
     </message>
     <message>
         <source>Validation Error</source>
-        <translation>Greška validacije</translation>
+        <translation type="vanished">Greška validacije</translation>
     </message>
     <message>
         <source>Multiple Projects</source>
-        <translation>Više Projekata</translation>
+        <translation type="vanished">Više Projekata</translation>
     </message>
     <message>
         <source>Invalid delta file</source>
@@ -2925,7 +2925,7 @@ Otkažite da pokrenete minimalno skeniranje uređaja.</translation>
     </message>
     <message>
         <source>The project does not contain a valid QGIS project file</source>
-        <translation>Projekt ne sadrži ispravanu QGIS projektnu datoteku</translation>
+        <translation type="vanished">Projekt ne sadrži ispravanu QGIS projektnu datoteku</translation>
     </message>
     <message>
         <source>Invalid job</source>
@@ -2933,11 +2933,11 @@ Otkažite da pokrenete minimalno skeniranje uređaja.</translation>
     </message>
     <message>
         <source>QGIS export failed</source>
-        <translation>Izvoz iz QGISa nije uspio</translation>
+        <translation type="vanished">Izvoz iz QGISa nije uspio</translation>
     </message>
     <message>
         <source>QGIS is unable to open the QGIS project</source>
-        <translation>QGIS ne može otvoriti QGIS projekt</translation>
+        <translation type="vanished">QGIS ne može otvoriti QGIS projekt</translation>
     </message>
     <message>
         <source>There was an error opening the database &lt;b&gt;%1&lt;/b&gt;: %2</source>
@@ -3117,6 +3117,78 @@ Otkažite da pokrenete minimalno skeniranje uređaja.</translation>
     </message>
     <message>
         <source>Error creating zip archive &apos;%1&apos;: %2</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>A network error has occurred, please try again.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>The request took too long to finish, please retry</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>The request has been aborted</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>The request has failed due to network error</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>A server error has occurred, please try again.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>No server details provided</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Server Error (%1)</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Network Error (%1)</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Server Error (%1) </source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Network Error (%1) </source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Unknown QFieldCloud error</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Validation error</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Multiple projects</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Project does not contain a valid QGIS project file</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>QGIS is unabled to export the project</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>QGIS is unable to open the project</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>The project owner&apos;s available storage is full</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>The project owner&apos;s subscription plan is insufficient</source>
         <translation type="unfinished"/>
     </message>
 </context>
@@ -4399,19 +4471,19 @@ Otkažite da pokrenete minimalno skeniranje uređaja.</translation>
     </message>
     <message>
         <source>[timeout] The request took too long to finish, please retry.</source>
-        <translation>[vrijeme isteklo] Zahtjevu treba predugo da završi, molimo pokušajte ponovo.</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>[aborted] The request has been aborted.</source>
-        <translation>[otkazano] Zahtjev je otkazan.</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Server Error.</source>
-        <translation>Greška Servera.</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Network Error.</source>
-        <translation>Mrežna Greška.</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Failed to upload attachment stored at `%1`, reason:
@@ -5002,11 +5074,11 @@ While you can still view and use the project, it is strongly recommended to rese
     </message>
     <message>
         <source>Packaging job finished unsuccessfully for `%1`. %2</source>
-        <translation>Pakiranje neuspješno za `%1`. %2</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Failed to refresh the latest info for `%1`: %2</source>
-        <translation>Nije uspjelo osvježavanje informacija za `%1`: %2</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Failed to get latest package data.</source>
@@ -5203,7 +5275,7 @@ While you can still view and use the project, it is strongly recommended to rese
     <name>QfCloudProjectsModel</name>
     <message>
         <source>Project busy.</source>
-        <translation>Projekt zauzet</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Network is not currently active. We will push the changes automatically once you are back online.</source>
@@ -5219,6 +5291,14 @@ While you can still view and use the project, it is strongly recommended to rese
     </message>
     <message>
         <source>Cloud project details not found.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Project is currently busy.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Project is invalid, currently failing.</source>
         <translation type="unfinished"/>
     </message>
 </context>
@@ -5615,18 +5695,10 @@ While you can still view and use the project, it is strongly recommended to rese
     <name>QfCloudUtils</name>
     <message>
         <source>A server error has occured, please try again.</source>
-        <translation>Dogodila se greška servera, molimo pokušajte ponovo.</translation>
-    </message>
-    <message>
-        <source>A network error has occured, please try again.</source>
-        <translation>Dogodila se mrežna pogreška, molimo pokušajte ponovo.</translation>
-    </message>
-    <message>
-        <source>The project owner&apos;s available storage is full.</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <source>The project owner&apos;s subscription plan is insufficient.</source>
+        <source>A network error has occured, please try again.</source>
         <translation type="unfinished"/>
     </message>
     <message>
@@ -9799,7 +9871,7 @@ to show actions</source>
     </message>
     <message>
         <source>Changes successfully pushed to QFieldCloud</source>
-        <translation>Promjene uspješno poslane na QFieldCloud</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Unlock the screen to close project and app</source>
@@ -9975,6 +10047,10 @@ to show actions</source>
     </message>
     <message>
         <source>Surface</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Changes successfully uploaded to QFieldCloud</source>
         <translation type="unfinished"/>
     </message>
 </context>

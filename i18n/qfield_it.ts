@@ -2900,7 +2900,7 @@ Annullare per eseguire una scansione veloce del dispositivo.</translation>
     </message>
     <message>
         <source>QFieldCloud Unknown Error</source>
-        <translation>QFieldCloud Errore Sconosciuto</translation>
+        <translation type="vanished">QFieldCloud Errore Sconosciuto</translation>
     </message>
     <message>
         <source>Status not ok</source>
@@ -2920,11 +2920,11 @@ Annullare per eseguire una scansione veloce del dispositivo.</translation>
     </message>
     <message>
         <source>Validation Error</source>
-        <translation>Errore di Validazione</translation>
+        <translation type="vanished">Errore di Validazione</translation>
     </message>
     <message>
         <source>Multiple Projects</source>
-        <translation>Progetti Multipli</translation>
+        <translation type="vanished">Progetti Multipli</translation>
     </message>
     <message>
         <source>Invalid delta file</source>
@@ -2932,7 +2932,7 @@ Annullare per eseguire una scansione veloce del dispositivo.</translation>
     </message>
     <message>
         <source>The project does not contain a valid QGIS project file</source>
-        <translation>Il progetto non contiene un file QGIS di progetto valido</translation>
+        <translation type="vanished">Il progetto non contiene un file QGIS di progetto valido</translation>
     </message>
     <message>
         <source>Invalid job</source>
@@ -2940,11 +2940,11 @@ Annullare per eseguire una scansione veloce del dispositivo.</translation>
     </message>
     <message>
         <source>QGIS export failed</source>
-        <translation>Esportazione di QGIS fallita</translation>
+        <translation type="vanished">Esportazione di QGIS fallita</translation>
     </message>
     <message>
         <source>QGIS is unable to open the QGIS project</source>
-        <translation>QGIS non può aprire il progetto</translation>
+        <translation type="vanished">QGIS non può aprire il progetto</translation>
     </message>
     <message>
         <source>There was an error opening the database &lt;b&gt;%1&lt;/b&gt;: %2</source>
@@ -3124,6 +3124,78 @@ Annullare per eseguire una scansione veloce del dispositivo.</translation>
     </message>
     <message>
         <source>Error creating zip archive &apos;%1&apos;: %2</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>A network error has occurred, please try again.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>The request took too long to finish, please retry</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>The request has been aborted</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>The request has failed due to network error</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>A server error has occurred, please try again.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>No server details provided</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Server Error (%1)</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Network Error (%1)</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Server Error (%1) </source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Network Error (%1) </source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Unknown QFieldCloud error</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Validation error</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Multiple projects</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Project does not contain a valid QGIS project file</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>QGIS is unabled to export the project</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>QGIS is unable to open the project</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>The project owner&apos;s available storage is full</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>The project owner&apos;s subscription plan is insufficient</source>
         <translation type="unfinished"/>
     </message>
 </context>
@@ -4406,19 +4478,19 @@ Annullare per eseguire una scansione veloce del dispositivo.</translation>
     </message>
     <message>
         <source>[timeout] The request took too long to finish, please retry.</source>
-        <translation>[timeout] La richiesta ha impiegato troppo tempo per il completamento. Riprovare.</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>[aborted] The request has been aborted.</source>
-        <translation>[aborted] La richiesta è stata annullata.</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Server Error.</source>
-        <translation>Errore del Server. </translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Network Error.</source>
-        <translation>Errore di Rete.</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Failed to upload attachment stored at `%1`, reason:
@@ -5011,11 +5083,11 @@ Anche se puoi ancora visualizzare e utilizzare questo progetto, è altamente rac
     </message>
     <message>
         <source>Packaging job finished unsuccessfully for `%1`. %2</source>
-        <translation>Impacchettamento del lavoro terminato con successo per `%1`. %2</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Failed to refresh the latest info for `%1`: %2</source>
-        <translation>Impossibile aggiornare le ultime informazioni per `%1`: %2</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Failed to get latest package data.</source>
@@ -5213,7 +5285,7 @@ Messaggio dell&apos;errore: %4</translation>
     <name>QfCloudProjectsModel</name>
     <message>
         <source>Project busy.</source>
-        <translation>Il progetto é occupato</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Network is not currently active. We will push the changes automatically once you are back online.</source>
@@ -5229,6 +5301,14 @@ Messaggio dell&apos;errore: %4</translation>
     </message>
     <message>
         <source>Cloud project details not found.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Project is currently busy.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Project is invalid, currently failing.</source>
         <translation type="unfinished"/>
     </message>
 </context>
@@ -5625,18 +5705,10 @@ Messaggio dell&apos;errore: %4</translation>
     <name>QfCloudUtils</name>
     <message>
         <source>A server error has occured, please try again.</source>
-        <translation>Si è verificato un errore del server, riprovare.</translation>
-    </message>
-    <message>
-        <source>A network error has occured, please try again.</source>
-        <translation>Si è verificato un errore di rete, riprovare.</translation>
-    </message>
-    <message>
-        <source>The project owner&apos;s available storage is full.</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <source>The project owner&apos;s subscription plan is insufficient.</source>
+        <source>A network error has occured, please try again.</source>
         <translation type="unfinished"/>
     </message>
     <message>
@@ -9809,7 +9881,7 @@ to show actions</source>
     </message>
     <message>
         <source>Changes successfully pushed to QFieldCloud</source>
-        <translation>Modifiche inviate con successo a QFieldCloud</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Unlock the screen to close project and app</source>
@@ -9985,6 +10057,10 @@ to show actions</source>
     </message>
     <message>
         <source>Surface</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Changes successfully uploaded to QFieldCloud</source>
         <translation type="unfinished"/>
     </message>
 </context>

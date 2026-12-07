@@ -2891,7 +2891,7 @@ Cancel to make a minimal device scan instead.</source>
     </message>
     <message>
         <source>QFieldCloud Unknown Error</source>
-        <translation>QFieldCloud அறியப்படாத பிழை</translation>
+        <translation type="vanished">QFieldCloud அறியப்படாத பிழை</translation>
     </message>
     <message>
         <source>Status not ok</source>
@@ -2911,11 +2911,11 @@ Cancel to make a minimal device scan instead.</source>
     </message>
     <message>
         <source>Validation Error</source>
-        <translation>சரிபார்ப்பு பிழை</translation>
+        <translation type="vanished">சரிபார்ப்பு பிழை</translation>
     </message>
     <message>
         <source>Multiple Projects</source>
-        <translation>பல திட்டங்கள்</translation>
+        <translation type="vanished">பல திட்டங்கள்</translation>
     </message>
     <message>
         <source>Invalid delta file</source>
@@ -2923,7 +2923,7 @@ Cancel to make a minimal device scan instead.</source>
     </message>
     <message>
         <source>The project does not contain a valid QGIS project file</source>
-        <translation>திட்டத்தில் சரியான QGIS திட்டக் கோப்பு இல்லை</translation>
+        <translation type="vanished">திட்டத்தில் சரியான QGIS திட்டக் கோப்பு இல்லை</translation>
     </message>
     <message>
         <source>Invalid job</source>
@@ -2931,11 +2931,11 @@ Cancel to make a minimal device scan instead.</source>
     </message>
     <message>
         <source>QGIS export failed</source>
-        <translation>QGIS ஏற்றுமதி தோல்வியடைந்தது</translation>
+        <translation type="vanished">QGIS ஏற்றுமதி தோல்வியடைந்தது</translation>
     </message>
     <message>
         <source>QGIS is unable to open the QGIS project</source>
-        <translation>QGIS ஆல் QGIS திட்டத்தை திறக்க முடியவில்லை</translation>
+        <translation type="vanished">QGIS ஆல் QGIS திட்டத்தை திறக்க முடியவில்லை</translation>
     </message>
     <message>
         <source>There was an error opening the database &lt;b&gt;%1&lt;/b&gt;: %2</source>
@@ -3115,6 +3115,78 @@ Cancel to make a minimal device scan instead.</source>
     </message>
     <message>
         <source>Error creating zip archive &apos;%1&apos;: %2</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>A network error has occurred, please try again.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>The request took too long to finish, please retry</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>The request has been aborted</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>The request has failed due to network error</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>A server error has occurred, please try again.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>No server details provided</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Server Error (%1)</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Network Error (%1)</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Server Error (%1) </source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Network Error (%1) </source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Unknown QFieldCloud error</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Validation error</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Multiple projects</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Project does not contain a valid QGIS project file</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>QGIS is unabled to export the project</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>QGIS is unable to open the project</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>The project owner&apos;s available storage is full</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>The project owner&apos;s subscription plan is insufficient</source>
         <translation type="unfinished"/>
     </message>
 </context>
@@ -4397,19 +4469,19 @@ Cancel to make a minimal device scan instead.</source>
     </message>
     <message>
         <source>[timeout] The request took too long to finish, please retry.</source>
-        <translation>[நேரம் முடிந்தது] கோரிக்கையை முடிக்க அதிக நேரம் எடுத்தது, மீண்டும் முயற்சிக்கவும்.</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>[aborted] The request has been aborted.</source>
-        <translation>[aborted] கோரிக்கை கைவிடப்பட்டது.</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Server Error.</source>
-        <translation>சர்வர் பிழை.</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Network Error.</source>
-        <translation>பிணையம் பிழை.</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Failed to upload attachment stored at `%1`, reason:
@@ -5002,11 +5074,11 @@ While you can still view and use the project, it is strongly recommended to rese
     </message>
     <message>
         <source>Packaging job finished unsuccessfully for `%1`. %2</source>
-        <translation>`%1`க்கான பேக்கேசிங் வேலை தோல்வியுற்றது. % 2</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Failed to refresh the latest info for `%1`: %2</source>
-        <translation>`%1`க்கான அண்மைக் கால தகவலைப் புதுப்பிக்க முடியவில்லை: %2</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Failed to get latest package data.</source>
@@ -5203,7 +5275,7 @@ While you can still view and use the project, it is strongly recommended to rese
     <name>QfCloudProjectsModel</name>
     <message>
         <source>Project busy.</source>
-        <translation>திட்டம் பிசி.</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Network is not currently active. We will push the changes automatically once you are back online.</source>
@@ -5219,6 +5291,14 @@ While you can still view and use the project, it is strongly recommended to rese
     </message>
     <message>
         <source>Cloud project details not found.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Project is currently busy.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Project is invalid, currently failing.</source>
         <translation type="unfinished"/>
     </message>
 </context>
@@ -5615,18 +5695,10 @@ While you can still view and use the project, it is strongly recommended to rese
     <name>QfCloudUtils</name>
     <message>
         <source>A server error has occured, please try again.</source>
-        <translation>சர்வர் பிழை ஏற்பட்டது, மீண்டும் முயற்சிக்கவும்.</translation>
-    </message>
-    <message>
-        <source>A network error has occured, please try again.</source>
-        <translation>பிணையம் பிழை ஏற்பட்டது, மீண்டும் முயற்சிக்கவும்.</translation>
-    </message>
-    <message>
-        <source>The project owner&apos;s available storage is full.</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <source>The project owner&apos;s subscription plan is insufficient.</source>
+        <source>A network error has occured, please try again.</source>
         <translation type="unfinished"/>
     </message>
     <message>
@@ -9797,7 +9869,7 @@ to show actions</source>
     </message>
     <message>
         <source>Changes successfully pushed to QFieldCloud</source>
-        <translation>மாற்றங்கள் QFieldCloud க்கு வெற்றிகரமாக தள்ளப்பட்டன</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Unlock the screen to close project and app</source>
@@ -9973,6 +10045,10 @@ to show actions</source>
     </message>
     <message>
         <source>Surface</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Changes successfully uploaded to QFieldCloud</source>
         <translation type="unfinished"/>
     </message>
 </context>

@@ -2899,7 +2899,7 @@ Anuluj, aby wykonać zamiast tego minimalne skanowanie urządzeń.</translation>
     </message>
     <message>
         <source>QFieldCloud Unknown Error</source>
-        <translation>Nieznany błąd QFieldCloud</translation>
+        <translation type="vanished">Nieznany błąd QFieldCloud</translation>
     </message>
     <message>
         <source>Status not ok</source>
@@ -2919,11 +2919,11 @@ Anuluj, aby wykonać zamiast tego minimalne skanowanie urządzeń.</translation>
     </message>
     <message>
         <source>Validation Error</source>
-        <translation>Błąd walidacji</translation>
+        <translation type="vanished">Błąd walidacji</translation>
     </message>
     <message>
         <source>Multiple Projects</source>
-        <translation>Wiele projektów</translation>
+        <translation type="vanished">Wiele projektów</translation>
     </message>
     <message>
         <source>Invalid delta file</source>
@@ -2931,7 +2931,7 @@ Anuluj, aby wykonać zamiast tego minimalne skanowanie urządzeń.</translation>
     </message>
     <message>
         <source>The project does not contain a valid QGIS project file</source>
-        <translation>Projekt nie zawiera prawidłowego pliku projektu QGIS</translation>
+        <translation type="vanished">Projekt nie zawiera prawidłowego pliku projektu QGIS</translation>
     </message>
     <message>
         <source>Invalid job</source>
@@ -2939,11 +2939,11 @@ Anuluj, aby wykonać zamiast tego minimalne skanowanie urządzeń.</translation>
     </message>
     <message>
         <source>QGIS export failed</source>
-        <translation>Eksport do QGIS nie powiódł się</translation>
+        <translation type="vanished">Eksport do QGIS nie powiódł się</translation>
     </message>
     <message>
         <source>QGIS is unable to open the QGIS project</source>
-        <translation>QGIS nie może otworzyć projektu QGIS.</translation>
+        <translation type="vanished">QGIS nie może otworzyć projektu QGIS.</translation>
     </message>
     <message>
         <source>There was an error opening the database &lt;b&gt;%1&lt;/b&gt;: %2</source>
@@ -3111,19 +3111,91 @@ Anuluj, aby wykonać zamiast tego minimalne skanowanie urządzeń.</translation>
     </message>
     <message>
         <source>Error input file does not exist: &apos;%1&apos;</source>
-        <translation type="unfinished"/>
+        <translation>Błąd - plik wejściowy nie istnieje: „%1”</translation>
     </message>
     <message>
         <source>Error adding file &apos;%1&apos;: %2</source>
-        <translation type="unfinished"/>
+        <translation>Błąd dodawania pliku „%1”: %2</translation>
     </message>
     <message>
         <source>Error creating data source &apos;%1&apos;: %2</source>
-        <translation type="unfinished"/>
+        <translation>Błąd tworzenia źródła danych „%1”: %2</translation>
     </message>
     <message>
         <source>Error creating zip archive &apos;%1&apos;: %2</source>
-        <translation type="unfinished"/>
+        <translation>Błąd tworzenia archiwum ZIP „%1”: %2</translation>
+    </message>
+    <message>
+        <source>A network error has occurred, please try again.</source>
+        <translation>Wystąpił błąd sieciowy Spróbuj jeszcze raz.</translation>
+    </message>
+    <message>
+        <source>The request took too long to finish, please retry</source>
+        <translation>Realizacja żądania trwała zbyt długo, spróbuj jeszcze raz.</translation>
+    </message>
+    <message>
+        <source>The request has been aborted</source>
+        <translation>Żądanie zostało przerwane</translation>
+    </message>
+    <message>
+        <source>The request has failed due to network error</source>
+        <translation>Żądanie nie powiodło się z powodu problemu z siecią</translation>
+    </message>
+    <message>
+        <source>A server error has occurred, please try again.</source>
+        <translation>Wystąpił błąd serwera – spróbuj jeszcze raz.</translation>
+    </message>
+    <message>
+        <source>No server details provided</source>
+        <translation>Nie podano żadnych informacji o serwerze</translation>
+    </message>
+    <message>
+        <source>Server Error (%1)</source>
+        <translation>Błąd serwera (%1)</translation>
+    </message>
+    <message>
+        <source>Network Error (%1)</source>
+        <translation>Błąd sieci (%1)</translation>
+    </message>
+    <message>
+        <source>Server Error (%1) </source>
+        <translation>Błąd serwera (%1) </translation>
+    </message>
+    <message>
+        <source>Network Error (%1) </source>
+        <translation>Błąd sieci (%1) </translation>
+    </message>
+    <message>
+        <source>Unknown QFieldCloud error</source>
+        <translation>Nieznany błąd QFieldCloud</translation>
+    </message>
+    <message>
+        <source>Validation error</source>
+        <translation>Błąd walidacji</translation>
+    </message>
+    <message>
+        <source>Multiple projects</source>
+        <translation>Wiele projektów</translation>
+    </message>
+    <message>
+        <source>Project does not contain a valid QGIS project file</source>
+        <translation>Projekt nie zawiera poprawnego pliku projektu QGIS</translation>
+    </message>
+    <message>
+        <source>QGIS is unabled to export the project</source>
+        <translation>QGIS nie może wyeksportować projektu</translation>
+    </message>
+    <message>
+        <source>QGIS is unable to open the project</source>
+        <translation>QGIS nie może otworzyć projektu</translation>
+    </message>
+    <message>
+        <source>The project owner&apos;s available storage is full</source>
+        <translation>Dostępna przestrzeń dyskowa właściciela projektu jest zapełniona</translation>
+    </message>
+    <message>
+        <source>The project owner&apos;s subscription plan is insufficient</source>
+        <translation>Plan subskrypcyjny dla właściciela projektu jest niewystarczający</translation>
     </message>
 </context>
 <context>
@@ -3791,31 +3863,31 @@ Anuluj, aby wykonać zamiast tego minimalne skanowanie urządzeń.</translation>
     </message>
     <message>
         <source>Disconnected from default server</source>
-        <translation type="unfinished"/>
+        <translation>Rozłączono połączenie z domyślnym serwerem</translation>
     </message>
     <message>
         <source>Disconnected from &apos;%1&apos;</source>
-        <translation type="unfinished"/>
+        <translation>Rozłączono połączenie z „%1”</translation>
     </message>
     <message>
         <source>Connecting to default server</source>
-        <translation type="unfinished"/>
+        <translation>Łączenie się z serwerem domyślnym</translation>
     </message>
     <message>
         <source>Connecting to &apos;%1&apos;</source>
-        <translation type="unfinished"/>
+        <translation>Łączenie się z „%1”</translation>
     </message>
     <message>
         <source>Connected to default server</source>
-        <translation type="unfinished"/>
+        <translation>Połączono z serwerem domyślnym</translation>
     </message>
     <message>
         <source>Connected to &apos;%1&apos;</source>
-        <translation type="unfinished"/>
+        <translation>Połączono z „%1”</translation>
     </message>
     <message>
         <source>Default server</source>
-        <translation type="unfinished"/>
+        <translation>Serwer domyślny</translation>
     </message>
 </context>
 <context>
@@ -4405,19 +4477,19 @@ Anuluj, aby wykonać zamiast tego minimalne skanowanie urządzeń.</translation>
     </message>
     <message>
         <source>[timeout] The request took too long to finish, please retry.</source>
-        <translation>[koniec czasu] Upłynęło zbyt dużo czasu, proszę spróbować ponownie.</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>[aborted] The request has been aborted.</source>
-        <translation>[przerwano] Żadanie zostało przerwane.</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Server Error.</source>
-        <translation>Błąd serwera.</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Network Error.</source>
-        <translation>Błąd sieci.</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Failed to upload attachment stored at `%1`, reason:
@@ -4720,7 +4792,7 @@ Chociaż nadal możesz wyświetlać i używać projektu, zdecydowanie zaleca si�
     </message>
     <message>
         <source>%1 to %2</source>
-        <translation type="unfinished"/>
+        <translation>%1 do %2</translation>
     </message>
     <message>
         <source>Hide empty fields</source>
@@ -5012,11 +5084,11 @@ Chociaż nadal możesz wyświetlać i używać projektu, zdecydowanie zaleca si�
     </message>
     <message>
         <source>Packaging job finished unsuccessfully for `%1`. %2</source>
-        <translation>Nie udało się wykonać spakowania dla &quot;%1&quot;. %2</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Failed to refresh the latest info for `%1`: %2</source>
-        <translation>Nie udało się odświeżyć informacji dla &quot;%1&quot;: %2</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Failed to get latest package data.</source>
@@ -5213,7 +5285,7 @@ Chociaż nadal możesz wyświetlać i używać projektu, zdecydowanie zaleca si�
     <name>QfCloudProjectsModel</name>
     <message>
         <source>Project busy.</source>
-        <translation>Projekt zajęty.</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Network is not currently active. We will push the changes automatically once you are back online.</source>
@@ -5230,6 +5302,14 @@ Chociaż nadal możesz wyświetlać i używać projektu, zdecydowanie zaleca si�
     <message>
         <source>Cloud project details not found.</source>
         <translation>Nie znaleziono szczegółów projektu w chmurze.</translation>
+    </message>
+    <message>
+        <source>Project is currently busy.</source>
+        <translation>Projekt jest teraz zajęty.</translation>
+    </message>
+    <message>
+        <source>Project is invalid, currently failing.</source>
+        <translation>Projekt jest nieprawidłowy, obecnie nie działa.</translation>
     </message>
 </context>
 <context>
@@ -5625,19 +5705,11 @@ Chociaż nadal możesz wyświetlać i używać projektu, zdecydowanie zaleca si�
     <name>QfCloudUtils</name>
     <message>
         <source>A server error has occured, please try again.</source>
-        <translation>Wystąpił błąd serwera, proszę spróbuj ponownie.</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>A network error has occured, please try again.</source>
-        <translation>Wystąpił błąd sieci, proszę spróbuj ponownie.</translation>
-    </message>
-    <message>
-        <source>The project owner&apos;s available storage is full.</source>
-        <translation>Dostępna przestrzeń w chmurze dla projektu jest zapełniona.</translation>
-    </message>
-    <message>
-        <source>The project owner&apos;s subscription plan is insufficient.</source>
-        <translation>Plan subskrypcyjny właściciela projektu jest niewystarczający.</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Expected the json document to be an array of delta status</source>
@@ -6116,11 +6188,11 @@ Chociaż nadal możesz wyświetlać i używać projektu, zdecydowanie zaleca si�
     <name>QfExternalAccessoryDeviceChooser</name>
     <message>
         <source>Select the accessory from the list below:</source>
-        <translation type="unfinished"/>
+        <translation>Wybierz akcesorium z poniższej listy:</translation>
     </message>
     <message>
         <source>No accessories detected, refresh the list once a receiver is connected.</source>
-        <translation type="unfinished"/>
+        <translation>Nie wykryto żadnych akcesoriów – odśwież listę po podłączeniu odbiornika.</translation>
     </message>
     <message>
         <source>Refresh list</source>
@@ -6128,11 +6200,11 @@ Chociaż nadal możesz wyświetlać i używać projektu, zdecydowanie zaleca si�
     </message>
     <message>
         <source>Accessory name:</source>
-        <translation type="unfinished"/>
+        <translation>Nazwa akcesorium:</translation>
     </message>
     <message>
         <source>Accessory serial number:</source>
-        <translation type="unfinished"/>
+        <translation>Numer seryjny akcesorium:</translation>
     </message>
 </context>
 <context>
@@ -6502,23 +6574,23 @@ Geometrie elementów zostaną połączone w element &quot;%1&quot;, który zacho
     <name>QfGeofencer</name>
     <message>
         <source>Position has trespassed into &quot;%1&quot;</source>
-        <translation type="unfinished"/>
+        <translation>Pozycja wkroczyła w obszar &quot;%1&quot;</translation>
     </message>
     <message>
         <source>Position entered into &quot;%1&quot;</source>
-        <translation type="unfinished"/>
+        <translation>Pozycja wkroczyła do &quot;%1&quot;</translation>
     </message>
     <message>
         <source>Position left from &quot;%1&quot;</source>
-        <translation type="unfinished"/>
+        <translation>Pozycja w lewo od „%1”</translation>
     </message>
     <message>
         <source>Position outside areas after leaving &quot;%1&quot;</source>
-        <translation type="unfinished"/>
+        <translation>Pozycja poza obszarem po opuszczeniu &quot;%1&quot;</translation>
     </message>
     <message>
         <source>Position outside areas</source>
-        <translation type="unfinished"/>
+        <translation>Pozycja na zewnątrz obszarów</translation>
     </message>
 </context>
 <context>
@@ -6680,7 +6752,7 @@ Geometrie elementów zostaną połączone w element &quot;%1&quot;, który zacho
     </message>
     <message>
         <source>Default server</source>
-        <translation type="unfinished"/>
+        <translation>Serwer domyślny</translation>
     </message>
 </context>
 <context>
@@ -7918,7 +7990,7 @@ Geometrie elementów zostaną połączone w element &quot;%1&quot;, który zacho
     </message>
     <message>
         <source>External accessory (NMEA)</source>
-        <translation type="unfinished"/>
+        <translation>Akcesoria zewnętrzne (NMEA)</translation>
     </message>
 </context>
 <context>
@@ -8043,23 +8115,23 @@ Geometrie elementów zostaną połączone w element &quot;%1&quot;, który zacho
     </message>
     <message>
         <source>Preset</source>
-        <translation type="unfinished"/>
+        <translation>Ustawienie wstępne</translation>
     </message>
     <message>
         <source>Rename Preset</source>
-        <translation type="unfinished"/>
+        <translation>Zmień nazwę ustawienia wstępnego</translation>
     </message>
     <message>
         <source>Add Preset</source>
-        <translation type="unfinished"/>
+        <translation>Dodaj ustawienie wstępne</translation>
     </message>
     <message>
         <source>Enter the preset name</source>
-        <translation type="unfinished"/>
+        <translation>Wpisz nazwę ustawienia wstępnego</translation>
     </message>
     <message>
         <source>Remove Preset</source>
-        <translation type="unfinished"/>
+        <translation>Usuń ustawienie wstępne</translation>
     </message>
     <message>
         <source>Are you sure you want to remove `%1`?</source>
@@ -8067,7 +8139,7 @@ Geometrie elementów zostaną połączone w element &quot;%1&quot;, który zacho
     </message>
     <message>
         <source>Default server</source>
-        <translation type="unfinished"/>
+        <translation>Serwer domyślny</translation>
     </message>
 </context>
 <context>
@@ -8113,7 +8185,7 @@ Geometrie elementów zostaną połączone w element &quot;%1&quot;, który zacho
     </message>
     <message>
         <source>Default server</source>
-        <translation type="unfinished"/>
+        <translation>Serwer domyślny</translation>
     </message>
 </context>
 <context>
@@ -9816,7 +9888,7 @@ aby wyświetlić działania</translation>
     </message>
     <message>
         <source>Changes successfully pushed to QFieldCloud</source>
-        <translation>Zmiany wysłane pomyślnie do QFieldCloud</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Unlock the screen to close project and app</source>
@@ -9993,6 +10065,10 @@ aby wyświetlić działania</translation>
     <message>
         <source>Surface</source>
         <translation>Powierzchnia</translation>
+    </message>
+    <message>
+        <source>Changes successfully uploaded to QFieldCloud</source>
+        <translation>Zmiany zostały pomyślnie przesłane do QFieldCloud</translation>
     </message>
 </context>
 <context>

@@ -2895,7 +2895,7 @@ Välj Avbryt för att i stället göra en begränsad enhetssökning.</translatio
     </message>
     <message>
         <source>QFieldCloud Unknown Error</source>
-        <translation>Okänt QFieldCloud-fel</translation>
+        <translation type="vanished">Okänt QFieldCloud-fel</translation>
     </message>
     <message>
         <source>Status not ok</source>
@@ -2915,11 +2915,11 @@ Välj Avbryt för att i stället göra en begränsad enhetssökning.</translatio
     </message>
     <message>
         <source>Validation Error</source>
-        <translation>Valideringsfel</translation>
+        <translation type="vanished">Valideringsfel</translation>
     </message>
     <message>
         <source>Multiple Projects</source>
-        <translation>Flera projekt</translation>
+        <translation type="vanished">Flera projekt</translation>
     </message>
     <message>
         <source>Invalid delta file</source>
@@ -2927,7 +2927,7 @@ Välj Avbryt för att i stället göra en begränsad enhetssökning.</translatio
     </message>
     <message>
         <source>The project does not contain a valid QGIS project file</source>
-        <translation>Projektet innehåller inte en giltig QGIS projektfil</translation>
+        <translation type="vanished">Projektet innehåller inte en giltig QGIS projektfil</translation>
     </message>
     <message>
         <source>Invalid job</source>
@@ -2935,11 +2935,11 @@ Välj Avbryt för att i stället göra en begränsad enhetssökning.</translatio
     </message>
     <message>
         <source>QGIS export failed</source>
-        <translation>QGIS-exporten misslyckades</translation>
+        <translation type="vanished">QGIS-exporten misslyckades</translation>
     </message>
     <message>
         <source>QGIS is unable to open the QGIS project</source>
-        <translation>QGIS kan inte öppna QGIS-projektet</translation>
+        <translation type="vanished">QGIS kan inte öppna QGIS-projektet</translation>
     </message>
     <message>
         <source>There was an error opening the database &lt;b&gt;%1&lt;/b&gt;: %2</source>
@@ -3119,6 +3119,78 @@ Välj Avbryt för att i stället göra en begränsad enhetssökning.</translatio
     </message>
     <message>
         <source>Error creating zip archive &apos;%1&apos;: %2</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>A network error has occurred, please try again.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>The request took too long to finish, please retry</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>The request has been aborted</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>The request has failed due to network error</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>A server error has occurred, please try again.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>No server details provided</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Server Error (%1)</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Network Error (%1)</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Server Error (%1) </source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Network Error (%1) </source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Unknown QFieldCloud error</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Validation error</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Multiple projects</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Project does not contain a valid QGIS project file</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>QGIS is unabled to export the project</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>QGIS is unable to open the project</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>The project owner&apos;s available storage is full</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>The project owner&apos;s subscription plan is insufficient</source>
         <translation type="unfinished"/>
     </message>
 </context>
@@ -4401,19 +4473,19 @@ Välj Avbryt för att i stället göra en begränsad enhetssökning.</translatio
     </message>
     <message>
         <source>[timeout] The request took too long to finish, please retry.</source>
-        <translation>[timeout] Begäran tog för lång tid att slutföra, försök igen.</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>[aborted] The request has been aborted.</source>
-        <translation>[avbruten] Begäran har avbrutits.</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Server Error.</source>
-        <translation>Serverfel.</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Network Error.</source>
-        <translation>Nätverksfel.</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Failed to upload attachment stored at `%1`, reason:
@@ -5007,11 +5079,11 @@ Du kan fortfarande visa och använda projektet, men vi rekommenderar starkt att 
     </message>
     <message>
         <source>Packaging job finished unsuccessfully for `%1`. %2</source>
-        <translation>Paketeringsjobbet för `%1` misslyckades. %2</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Failed to refresh the latest info for `%1`: %2</source>
-        <translation>Det gick inte att uppdatera den senaste informationen för `%1`: %2</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Failed to get latest package data.</source>
@@ -5208,7 +5280,7 @@ Du kan fortfarande visa och använda projektet, men vi rekommenderar starkt att 
     <name>QfCloudProjectsModel</name>
     <message>
         <source>Project busy.</source>
-        <translation>Projektet är upptaget.</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Network is not currently active. We will push the changes automatically once you are back online.</source>
@@ -5224,6 +5296,14 @@ Du kan fortfarande visa och använda projektet, men vi rekommenderar starkt att 
     </message>
     <message>
         <source>Cloud project details not found.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Project is currently busy.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Project is invalid, currently failing.</source>
         <translation type="unfinished"/>
     </message>
 </context>
@@ -5620,19 +5700,11 @@ Du kan fortfarande visa och använda projektet, men vi rekommenderar starkt att 
     <name>QfCloudUtils</name>
     <message>
         <source>A server error has occured, please try again.</source>
-        <translation>Ett serverfel inträffade. Försök igen.</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>A network error has occured, please try again.</source>
-        <translation>Ett nätverksfel inträffade. Försök igen.</translation>
-    </message>
-    <message>
-        <source>The project owner&apos;s available storage is full.</source>
-        <translation>Projektägarens lagringsutrymme är fullt.</translation>
-    </message>
-    <message>
-        <source>The project owner&apos;s subscription plan is insufficient.</source>
-        <translation>Projektägarens prenumerationsplan är otillräcklig.</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Expected the json document to be an array of delta status</source>
@@ -9806,7 +9878,7 @@ för att visa åtgärder</translation>
     </message>
     <message>
         <source>Changes successfully pushed to QFieldCloud</source>
-        <translation>Ändringarna har laddats upp till QFieldCloud</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Unlock the screen to close project and app</source>
@@ -9982,6 +10054,10 @@ för att visa åtgärder</translation>
     </message>
     <message>
         <source>Surface</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Changes successfully uploaded to QFieldCloud</source>
         <translation type="unfinished"/>
     </message>
 </context>

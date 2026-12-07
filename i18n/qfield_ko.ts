@@ -2893,7 +2893,7 @@ Cancel to make a minimal device scan instead.</source>
     </message>
     <message>
         <source>QFieldCloud Unknown Error</source>
-        <translation>QFieldCloud 알 수 없는 오류</translation>
+        <translation type="vanished">QFieldCloud 알 수 없는 오류</translation>
     </message>
     <message>
         <source>Status not ok</source>
@@ -2913,11 +2913,11 @@ Cancel to make a minimal device scan instead.</source>
     </message>
     <message>
         <source>Validation Error</source>
-        <translation>유효성 검사 오류</translation>
+        <translation type="vanished">유효성 검사 오류</translation>
     </message>
     <message>
         <source>Multiple Projects</source>
-        <translation>프로젝트가 여러 개입니다</translation>
+        <translation type="vanished">프로젝트가 여러 개입니다</translation>
     </message>
     <message>
         <source>Invalid delta file</source>
@@ -2925,7 +2925,7 @@ Cancel to make a minimal device scan instead.</source>
     </message>
     <message>
         <source>The project does not contain a valid QGIS project file</source>
-        <translation>프로젝트에 유효한 QGIS 프로젝트 파일이 없습니다</translation>
+        <translation type="vanished">프로젝트에 유효한 QGIS 프로젝트 파일이 없습니다</translation>
     </message>
     <message>
         <source>Invalid job</source>
@@ -2933,11 +2933,11 @@ Cancel to make a minimal device scan instead.</source>
     </message>
     <message>
         <source>QGIS export failed</source>
-        <translation>QGIS 내보내기에 실패했습니다</translation>
+        <translation type="vanished">QGIS 내보내기에 실패했습니다</translation>
     </message>
     <message>
         <source>QGIS is unable to open the QGIS project</source>
-        <translation>QGIS가 해당 QGIS 프로젝트를 열 수 없습니다</translation>
+        <translation type="vanished">QGIS가 해당 QGIS 프로젝트를 열 수 없습니다</translation>
     </message>
     <message>
         <source>There was an error opening the database &lt;b&gt;%1&lt;/b&gt;: %2</source>
@@ -3117,6 +3117,78 @@ Cancel to make a minimal device scan instead.</source>
     </message>
     <message>
         <source>Error creating zip archive &apos;%1&apos;: %2</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>A network error has occurred, please try again.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>The request took too long to finish, please retry</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>The request has been aborted</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>The request has failed due to network error</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>A server error has occurred, please try again.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>No server details provided</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Server Error (%1)</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Network Error (%1)</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Server Error (%1) </source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Network Error (%1) </source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Unknown QFieldCloud error</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Validation error</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Multiple projects</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Project does not contain a valid QGIS project file</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>QGIS is unabled to export the project</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>QGIS is unable to open the project</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>The project owner&apos;s available storage is full</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>The project owner&apos;s subscription plan is insufficient</source>
         <translation type="unfinished"/>
     </message>
 </context>
@@ -4399,19 +4471,19 @@ Cancel to make a minimal device scan instead.</source>
     </message>
     <message>
         <source>[timeout] The request took too long to finish, please retry.</source>
-        <translation>[시간 초과] 요청 처리가 너무 오래 걸렸습니다. 다시 시도하십시오.</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>[aborted] The request has been aborted.</source>
-        <translation>[중단됨] 요청이 중단되었습니다.</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Server Error.</source>
-        <translation>서버 오류입니다.</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Network Error.</source>
-        <translation>네트워크 오류입니다.</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Failed to upload attachment stored at `%1`, reason:
@@ -5005,11 +5077,11 @@ While you can still view and use the project, it is strongly recommended to rese
     </message>
     <message>
         <source>Packaging job finished unsuccessfully for `%1`. %2</source>
-        <translation>`%1`의 패키징 작업이 실패로 종료되었습니다. %2</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Failed to refresh the latest info for `%1`: %2</source>
-        <translation>`%1`의 최신 정보를 갱신하지 못했습니다: %2</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Failed to get latest package data.</source>
@@ -5206,7 +5278,7 @@ While you can still view and use the project, it is strongly recommended to rese
     <name>QfCloudProjectsModel</name>
     <message>
         <source>Project busy.</source>
-        <translation>프로젝트가 처리 중입니다.</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Network is not currently active. We will push the changes automatically once you are back online.</source>
@@ -5222,6 +5294,14 @@ While you can still view and use the project, it is strongly recommended to rese
     </message>
     <message>
         <source>Cloud project details not found.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Project is currently busy.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Project is invalid, currently failing.</source>
         <translation type="unfinished"/>
     </message>
 </context>
@@ -5618,19 +5698,11 @@ While you can still view and use the project, it is strongly recommended to rese
     <name>QfCloudUtils</name>
     <message>
         <source>A server error has occured, please try again.</source>
-        <translation>서버 오류가 발생했습니다. 다시 시도하십시오.</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>A network error has occured, please try again.</source>
-        <translation>네트워크 오류가 발생했습니다. 다시 시도하십시오.</translation>
-    </message>
-    <message>
-        <source>The project owner&apos;s available storage is full.</source>
-        <translation>프로젝트 소유자의 저장 용량이 가득 찼습니다.</translation>
-    </message>
-    <message>
-        <source>The project owner&apos;s subscription plan is insufficient.</source>
-        <translation>프로젝트 소유자의 구독 요금제로는 이용할 수 없습니다.</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Expected the json document to be an array of delta status</source>
@@ -9802,7 +9874,7 @@ to show actions</source>
     </message>
     <message>
         <source>Changes successfully pushed to QFieldCloud</source>
-        <translation>변경 사항을 QFieldCloud로 전송했습니다</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Unlock the screen to close project and app</source>
@@ -9978,6 +10050,10 @@ to show actions</source>
     </message>
     <message>
         <source>Surface</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Changes successfully uploaded to QFieldCloud</source>
         <translation type="unfinished"/>
     </message>
 </context>

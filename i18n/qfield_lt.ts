@@ -2899,7 +2899,7 @@ Atšaukite, jei vietoj jos norite atlikti minimalią įrenginių paiešką.</tra
     </message>
     <message>
         <source>QFieldCloud Unknown Error</source>
-        <translation>Nežinoma QFieldCloud klaida</translation>
+        <translation type="vanished">Nežinoma QFieldCloud klaida</translation>
     </message>
     <message>
         <source>Status not ok</source>
@@ -2919,11 +2919,11 @@ Atšaukite, jei vietoj jos norite atlikti minimalią įrenginių paiešką.</tra
     </message>
     <message>
         <source>Validation Error</source>
-        <translation>Tikrinimo klaida</translation>
+        <translation type="vanished">Tikrinimo klaida</translation>
     </message>
     <message>
         <source>Multiple Projects</source>
-        <translation>Keli projektai</translation>
+        <translation type="vanished">Keli projektai</translation>
     </message>
     <message>
         <source>Invalid delta file</source>
@@ -2931,7 +2931,7 @@ Atšaukite, jei vietoj jos norite atlikti minimalią įrenginių paiešką.</tra
     </message>
     <message>
         <source>The project does not contain a valid QGIS project file</source>
-        <translation>Projekte nėra tinkamo QGIS projekto failo</translation>
+        <translation type="vanished">Projekte nėra tinkamo QGIS projekto failo</translation>
     </message>
     <message>
         <source>Invalid job</source>
@@ -2939,11 +2939,11 @@ Atšaukite, jei vietoj jos norite atlikti minimalią įrenginių paiešką.</tra
     </message>
     <message>
         <source>QGIS export failed</source>
-        <translation>QGIS eksportuoti nepavyko</translation>
+        <translation type="vanished">QGIS eksportuoti nepavyko</translation>
     </message>
     <message>
         <source>QGIS is unable to open the QGIS project</source>
-        <translation>QGIS nepavyksta atverti QGIS projekto</translation>
+        <translation type="vanished">QGIS nepavyksta atverti QGIS projekto</translation>
     </message>
     <message>
         <source>There was an error opening the database &lt;b&gt;%1&lt;/b&gt;: %2</source>
@@ -3123,6 +3123,78 @@ Atšaukite, jei vietoj jos norite atlikti minimalią įrenginių paiešką.</tra
     </message>
     <message>
         <source>Error creating zip archive &apos;%1&apos;: %2</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>A network error has occurred, please try again.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>The request took too long to finish, please retry</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>The request has been aborted</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>The request has failed due to network error</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>A server error has occurred, please try again.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>No server details provided</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Server Error (%1)</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Network Error (%1)</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Server Error (%1) </source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Network Error (%1) </source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Unknown QFieldCloud error</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Validation error</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Multiple projects</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Project does not contain a valid QGIS project file</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>QGIS is unabled to export the project</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>QGIS is unable to open the project</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>The project owner&apos;s available storage is full</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>The project owner&apos;s subscription plan is insufficient</source>
         <translation type="unfinished"/>
     </message>
 </context>
@@ -4405,19 +4477,19 @@ Atšaukite, jei vietoj jos norite atlikti minimalią įrenginių paiešką.</tra
     </message>
     <message>
         <source>[timeout] The request took too long to finish, please retry.</source>
-        <translation>[skirtasis laikas] Užklausa vykdyta per ilgai. Bandykite dar kartą.</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>[aborted] The request has been aborted.</source>
-        <translation>[nutraukta] Užklausa nutraukta.</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Server Error.</source>
-        <translation>Serverio klaida.</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Network Error.</source>
-        <translation>Tinklo klaida.</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Failed to upload attachment stored at `%1`, reason:
@@ -5011,11 +5083,11 @@ Projektą vis dar galite peržiūrėti ir naudoti, tačiau primygtinai rekomendu
     </message>
     <message>
         <source>Packaging job finished unsuccessfully for `%1`. %2</source>
-        <translation>„%1“ pakavimo užduotis baigta nesėkmingai. %2</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Failed to refresh the latest info for `%1`: %2</source>
-        <translation>Nepavyko atnaujinti naujausios „%1“ informacijos: %2</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Failed to get latest package data.</source>
@@ -5212,7 +5284,7 @@ Projektą vis dar galite peržiūrėti ir naudoti, tačiau primygtinai rekomendu
     <name>QfCloudProjectsModel</name>
     <message>
         <source>Project busy.</source>
-        <translation>Projektas užimtas.</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Network is not currently active. We will push the changes automatically once you are back online.</source>
@@ -5228,6 +5300,14 @@ Projektą vis dar galite peržiūrėti ir naudoti, tačiau primygtinai rekomendu
     </message>
     <message>
         <source>Cloud project details not found.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Project is currently busy.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Project is invalid, currently failing.</source>
         <translation type="unfinished"/>
     </message>
 </context>
@@ -5624,19 +5704,11 @@ Projektą vis dar galite peržiūrėti ir naudoti, tačiau primygtinai rekomendu
     <name>QfCloudUtils</name>
     <message>
         <source>A server error has occured, please try again.</source>
-        <translation>Įvyko serverio klaida. Bandykite dar kartą.</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>A network error has occured, please try again.</source>
-        <translation>Įvyko tinklo klaida. Bandykite dar kartą.</translation>
-    </message>
-    <message>
-        <source>The project owner&apos;s available storage is full.</source>
-        <translation>Projekto savininko saugykloje nebėra vietos.</translation>
-    </message>
-    <message>
-        <source>The project owner&apos;s subscription plan is insufficient.</source>
-        <translation>Projekto savininko prenumeratos plano nepakanka.</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Expected the json document to be an array of delta status</source>
@@ -9815,7 +9887,7 @@ kad būtų parodyti veiksmai</translation>
     </message>
     <message>
         <source>Changes successfully pushed to QFieldCloud</source>
-        <translation>Pakeitimai sėkmingai nusiųsti į QFieldCloud</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Unlock the screen to close project and app</source>
@@ -9991,6 +10063,10 @@ kad būtų parodyti veiksmai</translation>
     </message>
     <message>
         <source>Surface</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Changes successfully uploaded to QFieldCloud</source>
         <translation type="unfinished"/>
     </message>
 </context>

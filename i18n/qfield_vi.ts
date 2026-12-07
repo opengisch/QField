@@ -2888,7 +2888,7 @@ Hủy để thay vào đó chỉ quét thiết bị ở mức tối thiểu.</tr
     </message>
     <message>
         <source>QFieldCloud Unknown Error</source>
-        <translation>Lỗi QFieldCloud không xác định</translation>
+        <translation type="vanished">Lỗi QFieldCloud không xác định</translation>
     </message>
     <message>
         <source>Status not ok</source>
@@ -2908,11 +2908,11 @@ Hủy để thay vào đó chỉ quét thiết bị ở mức tối thiểu.</tr
     </message>
     <message>
         <source>Validation Error</source>
-        <translation>Lỗi xác thực dữ liệu</translation>
+        <translation type="vanished">Lỗi xác thực dữ liệu</translation>
     </message>
     <message>
         <source>Multiple Projects</source>
-        <translation>Nhiều dự án</translation>
+        <translation type="vanished">Nhiều dự án</translation>
     </message>
     <message>
         <source>Invalid delta file</source>
@@ -2920,7 +2920,7 @@ Hủy để thay vào đó chỉ quét thiết bị ở mức tối thiểu.</tr
     </message>
     <message>
         <source>The project does not contain a valid QGIS project file</source>
-        <translation>Dự án không chứa tệp dự án QGIS hợp lệ</translation>
+        <translation type="vanished">Dự án không chứa tệp dự án QGIS hợp lệ</translation>
     </message>
     <message>
         <source>Invalid job</source>
@@ -2932,7 +2932,7 @@ Hủy để thay vào đó chỉ quét thiết bị ở mức tối thiểu.</tr
     </message>
     <message>
         <source>QGIS is unable to open the QGIS project</source>
-        <translation>QGIS không thể mở dự án QGIS</translation>
+        <translation type="vanished">QGIS không thể mở dự án QGIS</translation>
     </message>
     <message>
         <source>There was an error opening the database &lt;b&gt;%1&lt;/b&gt;: %2</source>
@@ -3112,6 +3112,78 @@ Hủy để thay vào đó chỉ quét thiết bị ở mức tối thiểu.</tr
     </message>
     <message>
         <source>Error creating zip archive &apos;%1&apos;: %2</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>A network error has occurred, please try again.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>The request took too long to finish, please retry</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>The request has been aborted</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>The request has failed due to network error</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>A server error has occurred, please try again.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>No server details provided</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Server Error (%1)</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Network Error (%1)</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Server Error (%1) </source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Network Error (%1) </source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Unknown QFieldCloud error</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Validation error</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Multiple projects</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Project does not contain a valid QGIS project file</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>QGIS is unabled to export the project</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>QGIS is unable to open the project</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>The project owner&apos;s available storage is full</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>The project owner&apos;s subscription plan is insufficient</source>
         <translation type="unfinished"/>
     </message>
 </context>
@@ -4394,19 +4466,19 @@ Hủy để thay vào đó chỉ quét thiết bị ở mức tối thiểu.</tr
     </message>
     <message>
         <source>[timeout] The request took too long to finish, please retry.</source>
-        <translation>[hết thời gian chờ] Yêu cầu mất quá nhiều thời gian để hoàn tất, vui lòng thử lại.</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>[aborted] The request has been aborted.</source>
-        <translation>[đã hủy] Yêu cầu đã bị hủy.</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Server Error.</source>
-        <translation>Lỗi máy chủ.</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Network Error.</source>
-        <translation>Lỗi mạng.</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Failed to upload attachment stored at `%1`, reason:
@@ -5217,6 +5289,14 @@ While you can still view and use the project, it is strongly recommended to rese
         <source>Cloud project details not found.</source>
         <translation type="unfinished"/>
     </message>
+    <message>
+        <source>Project is currently busy.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Project is invalid, currently failing.</source>
+        <translation type="unfinished"/>
+    </message>
 </context>
 <context>
     <name>QfCloudRegister</name>
@@ -5611,18 +5691,10 @@ While you can still view and use the project, it is strongly recommended to rese
     <name>QfCloudUtils</name>
     <message>
         <source>A server error has occured, please try again.</source>
-        <translation>Đã xảy ra lỗi máy chủ, vui lòng thử lại.</translation>
-    </message>
-    <message>
-        <source>A network error has occured, please try again.</source>
-        <translation>Đã xảy ra lỗi mạng, vui lòng thử lại.</translation>
-    </message>
-    <message>
-        <source>The project owner&apos;s available storage is full.</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <source>The project owner&apos;s subscription plan is insufficient.</source>
+        <source>A network error has occured, please try again.</source>
         <translation type="unfinished"/>
     </message>
     <message>
@@ -9790,7 +9862,7 @@ to show actions</source>
     </message>
     <message>
         <source>Changes successfully pushed to QFieldCloud</source>
-        <translation>Thay đổi đã được đẩy thành công lên QFieldCloud</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Unlock the screen to close project and app</source>
@@ -9966,6 +10038,10 @@ to show actions</source>
     </message>
     <message>
         <source>Surface</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Changes successfully uploaded to QFieldCloud</source>
         <translation type="unfinished"/>
     </message>
 </context>
