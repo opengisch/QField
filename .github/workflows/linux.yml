@@ -21,24 +21,13 @@ concurrency:
 jobs:
   build:
     name: build (linux)
-    runs-on: ubuntu-24.04
+    runs-on: blacksmith-8vcpu-ubuntu-2404
 
     steps:
       - name: 🐣 Checkout
         uses: actions/checkout@v7.0.1
         with:
           submodules: recursive
-
-      - name: ♻️ Check disk space
-        run: df . -h
-
-      - name: 🧹 Reclaim disk space
-        run: |
-          sudo rm -rf /usr/local/lib/android/
-          sudo rm -rf /opt/ghc
-
-      - name: ♻️ Check disk space
-        run: df . -h
 
       - name: 🌾 Prepare variables
         id: vars
@@ -62,7 +51,7 @@ jobs:
           sudo chmod +r /usr/share/keyrings/mono-official-archive-keyring.gpg
           echo "deb [signed-by=/usr/share/keyrings/mono-official-archive-keyring.gpg] https://download.mono-project.com/repo/ubuntu stable-focal main" | sudo tee /etc/apt/sources.list.d/mono-official-stable.list
           sudo apt update
-          sudo apt install mono-devel
+          sudo apt install mono-devel ca-certificates-mono
 
       - name: 🐩 Install CMake and Ninja
         uses: lukka/get-cmake@latest

@@ -1,6 +1,4 @@
 # Based on https://crascit.com/2016/04/09/using-ccache-with-cmake/
-cmake_minimum_required(VERSION 3.4)
-
 find_program(CCACHE_PROGRAM ccache REQUIRED)
 
 # Set up wrapper scripts
