@@ -2615,10 +2615,10 @@ void QfCloudProject::uploadFiles()
     if ( mUploadFileTransfers.isEmpty() )
     {
       setStatus( ProjectStatus::Idle );
+
       if ( mUploadDeleteAfterSuccessfulUpload && mUploadFilesFailed == 0 )
       {
-        const QString currentProjectLocalPath = QfFileUtils::absolutePath( QgsProject::instance()->fileName() );
-        if ( mUploadLocalPath == currentProjectLocalPath )
+        if ( !mUploadLocalPath.startsWith( QfCloudUtils::localCloudDirectory() ) )
         {
           // Remove local path in favor of cloud version
           QDir uploadLocalDir( mUploadLocalPath );
