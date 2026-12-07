@@ -190,9 +190,6 @@ class QfCloudConnection : public QObject
     //! Returns an error object.
     static QfCloudError error( QNetworkReply *reply );
 
-    //! Returns an error string to be shown to the user if \a reply has an error.
-    static QString errorString( QNetworkReply *reply );
-
     /**
      * Returns the currently set server connection URL.
      */

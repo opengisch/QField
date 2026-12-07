@@ -850,8 +850,9 @@ void QfCloudProject::download()
 
     if ( rawReply->error() != QNetworkReply::NoError )
     {
-      QgsLogger::debug( QStringLiteral( "Project %1: failed to get latest package data. %2" ).arg( mId, QfCloudConnection::errorString( rawReply ) ) );
-      emit downloadFinished( QfCloudConnection::error( rawReply ) );
+      const QfCloudError error( rawReply );
+      QgsLogger::debug( QStringLiteral( "Project %1: failed to get latest package data. %2" ).arg( mId, error.message() ) );
+      emit downloadFinished( error );
       return;
     }
 
@@ -1022,8 +1023,9 @@ void QfCloudProject::download()
         }
         else
         {
-          QgsLogger::debug( QStringLiteral( "Project %1: failed to get latest shared datasets data. %2" ).arg( mId, QfCloudConnection::errorString( localizedDatasetsRawReply ) ) );
-          emit downloadFinished( QfCloudError( tr( "Failed to get latest package data." ) ) );
+          const QfCloudError error( localizedDatasetsRawReply );
+          QgsLogger::debug( QStringLiteral( "Project %1: failed to get latest shared datasets data. %2" ).arg( mId, error.message() ) );
+          emit downloadFinished( error );
           return;
         }
 
@@ -1332,7 +1334,8 @@ void QfCloudProject::downloadFileConnections( const QString &fileKey )
       }
 
       hasError = true;
-      errorMessageDetail = QfCloudConnection::errorString( rawReply );
+      const QfCloudError error( rawReply );
+      errorMessageDetail = error.message();
       errorMessage = tr( "Network error. Failed to download file `%1`." ).arg( fileKey );
     }
 
@@ -1880,8 +1883,9 @@ void QfCloudProject::startJob( JobType type )
 
     if ( rawReply->error() != QNetworkReply::NoError )
     {
-      QgsLogger::debug( QStringLiteral( "Project %1: job creation failed with an error: %2" ).arg( mId, QfCloudConnection::errorString( rawReply ) ) );
-      emit jobFinished( type, QfCloudConnection::error( rawReply ) );
+      const QfCloudError error( rawReply );
+      QgsLogger::debug( QStringLiteral( "Project %1: job creation failed with an error: %2" ).arg( mId, error.message() ) );
+      emit jobFinished( type, error );
       return;
     }
 
@@ -2006,10 +2010,10 @@ void QfCloudProject::getJobStatus( const JobType type )
 
     if ( rawReply->error() != QNetworkReply::NoError )
     {
-      QString errorString = QfCloudConnection::errorString( rawReply );
-      QgsLogger::debug( QStringLiteral( "Project %1, job %2: getting job status finished with an error: %3." ).arg( mId, jobId, errorString ) );
+      const QfCloudError error( rawReply );
+      QgsLogger::debug( QStringLiteral( "Project %1, job %2: getting job status finished with an error: %3." ).arg( mId, jobId, error.message() ) );
       mJobs[type].status = JobFailedStatus;
-      emit jobFinished( type, errorString );
+      emit jobFinished( type, error );
       return;
     }
 
@@ -2072,7 +2076,8 @@ void QfCloudProject::ensureProjectCreated()
     QNetworkReply *rawReply = reply->currentRawReply();
     if ( rawReply->error() != QNetworkReply::NoError )
     {
-      QgsLogger::debug( QStringLiteral( "Project %1: fetching create job failed: %2" ).arg( mId, QfCloudConnection::errorString( rawReply ) ) );
+      const QfCloudError error( rawReply );
+      QgsLogger::debug( QStringLiteral( "Project %1: fetching create job failed: %2" ).arg( mId, error.message() ) );
       setStatus( ProjectStatus::Failing );
       return;
     }
@@ -2098,7 +2103,8 @@ void QfCloudProject::getCreateProjectJobStatus()
     QNetworkReply *rawReply = reply->currentRawReply();
     if ( rawReply->error() != QNetworkReply::NoError )
     {
-      QgsLogger::debug( QStringLiteral( "Project %1, job %2: create poll failed: %3" ).arg( mId, mCreateJobId, QfCloudConnection::errorString( rawReply ) ) );
+      const QfCloudError error( rawReply );
+      QgsLogger::debug( QStringLiteral( "Project %1, job %2: create poll failed: %3" ).arg( mId, mCreateJobId, error.message() ) );
       setStatus( ProjectStatus::Failing );
       return;
     }
