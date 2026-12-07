@@ -7,6 +7,7 @@ import subprocess
 import tarfile
 import tempfile
 import threading
+import time
 from pathlib import Path
 
 
@@ -59,16 +60,23 @@ def main():
                     connection.sendall(corrections)
                     if not position_sent.wait(15):
                         raise RuntimeError("No position was sent to the virtual rover")
-                    connection.settimeout(2 if args.forward_gga == "on" else 1)
+                    deadline = time.monotonic() + (2 if args.forward_gga == "on" else 1)
+                    data = b""
                     try:
-                        data = connection.recv(4096)
-                        if not data:
-                            raise RuntimeError(
-                                "Caster client disconnected before GGA check"
-                            )
-                        caster_data.append(data)
+                        while b"\r\n" not in data:
+                            remaining = deadline - time.monotonic()
+                            if remaining <= 0:
+                                break
+                            connection.settimeout(remaining)
+                            chunk = connection.recv(4096)
+                            if not chunk:
+                                raise RuntimeError(
+                                    "Caster client disconnected before GGA check"
+                                )
+                            data += chunk
                     except socket.timeout:
-                        caster_data.append(b"")
+                        pass
+                    caster_data.append(data)
             except Exception as error:
                 caster_errors.append(error)
 

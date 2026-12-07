@@ -17,7 +17,6 @@
 #include "catch2.h"
 #include "positioning/qfpositioningsource.h"
 
-#include <QElapsedTimer>
 #include <QProcess>
 #include <QTest>
 
@@ -39,8 +38,9 @@ static void testVirtualRover( bool forwardPosition, int expectedQuality )
   source.setActive( true );
 
   REQUIRE( QTest::qWaitFor( [&source]() {
-    return source.deviceSocketState() == QAbstractSocket::ConnectedState );
-  }, 5000 ) );
+    return source.deviceSocketState() == QAbstractSocket::ConnectedState;
+  },
+                            5000 ) );
   QTest::qWait( 250 );
   REQUIRE( source.ntripBytesReceived() == 0 );
   REQUIRE( source.positionInformation().quality() != expectedQuality );
@@ -55,9 +55,10 @@ static void testVirtualRover( bool forwardPosition, int expectedQuality )
   source.setNtripSettings( settings );
   source.setEnableNtrip( true );
 
-  timer.restart();
-  while ( source.positionInformation().quality() != expectedQuality && timer.elapsed() < 30000 )
-    QTest::qWait( 20 );
+  REQUIRE( QTest::qWaitFor( [&source, expectedQuality]() {
+    return source.positionInformation().quality() == expectedQuality;
+  },
+                            30000 ) );
 
   INFO( "NTRIP error: " << source.ntripLastError() );
   INFO( "Virtual rover: " << QString::fromUtf8( rover.readAllStandardError() ) );
