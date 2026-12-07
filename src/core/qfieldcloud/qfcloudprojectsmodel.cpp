@@ -620,7 +620,8 @@ void QfCloudProjectsModel::projectListReceived()
     }
     updateHasTemplates();
 
-    emit warning( QfCloudConnection::errorString( rawReply ) );
+    const QfCloudError error( rawReply );
+    emit warning( error.message() );
     return;
   }
 

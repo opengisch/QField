@@ -282,7 +282,8 @@ void QfCloudUtils::addPendingAttachments( const QString &username, const QString
 
       if ( rawReply->error() != QNetworkReply::NoError )
       {
-        QgsLogger::debug( QStringLiteral( "Project %1: failed to retrieve file information. %2" ).arg( projectId, QfCloudConnection::errorString( rawReply ) ) );
+        const QfCloudError error( rawReply );
+        QgsLogger::debug( QStringLiteral( "Project %1: failed to retrieve file information. %2" ).arg( projectId, error.message() ) );
 
         // Fallback to non-checksum path
         writeToAttachmentsFile( username, projectId, fileNames, nullptr, false, cloudConnection );

@@ -159,11 +159,6 @@ bool QfCloudConnection::isReachable() const
   return true;
 }
 
-QString QfCloudConnection::errorString( QNetworkReply *reply )
-{
-  return QfCloudError( reply ).message();
-}
-
 QfCloudError QfCloudConnection::error( QNetworkReply *reply )
 {
   return QfCloudError( reply );
@@ -464,7 +459,7 @@ QString QfCloudConnection::formErrorString( QNetworkReply *reply )
     return tr( "Too many attempts, please wait a minute before trying again." );
   }
 
-  return errorString( reply );
+  return error( reply ).message();
 }
 
 QfNetworkReply *QfCloudConnection::postForm( const QString &path, const QByteArray &body )
@@ -775,8 +770,8 @@ void QfCloudConnection::login( const QString &password )
         }
         else
         {
-          QString message( errorString( rawReply ) );
-          emit loginFailed( message );
+          const QfCloudError error = QfCloudConnection::error( rawReply );
+          emit loginFailed( error.message() );
         }
 
         if ( !mProvider.isEmpty() && !mProviderConfigId.isEmpty() )
@@ -1326,8 +1321,9 @@ void QfCloudConnection::processPendingAttachments()
       const int httpCode = attachmentReply->attribute( QNetworkRequest::HttpStatusCodeAttribute ).toInt();
       if ( attachmentReply->error() != QNetworkReply::NoError )
       {
+        const QfCloudError error = QfCloudConnection::error( attachmentReply );
         QgsMessageLog::logMessage( tr( "Failed to upload attachment stored at `%1`, reason:\n%2" )
-                                     .arg( fileName, QfCloudConnection::errorString( attachmentReply ) ) );
+                                     .arg( fileName, error.message() ) );
 
         bool retryOnFail = true;
         // 400: Attachment file name contains invalid character or content missing/empty
@@ -1451,6 +1447,7 @@ QfCloudError::QfCloudError( QNetworkReply *reply )
   mCategory = QObject::tr( "A network error has occurred, please try again." );
   mNetworkError = reply->error();
   mHttpCode = reply->attribute( QNetworkRequest::HttpStatusCodeAttribute ).toInt();
+  mPayload = reply->readAll();
 
   switch ( mNetworkError )
   {
@@ -1465,7 +1462,6 @@ QfCloudError::QfCloudError( QNetworkReply *reply )
       mRawMessage = QStringLiteral( "[Qt/OperationCanceledError] %1" ).arg( mMessage );
       break;
     default:
-      mPayload = reply->readAll();
       if ( mPayload.isEmpty() )
       {
         mMessage = QObject::tr( "The request has failed due to network error" );
@@ -1516,8 +1512,7 @@ QfCloudError::QfCloudError( QNetworkReply *reply )
                    : QObject::tr( "Network Error (%1)" ).arg( reply->url().toString() );
     }
 
-    QString httpErrorMessage;
-    httpErrorMessage = QStringLiteral( "[HTTP/%1] " ).arg( mHttpCode ).arg( reply->url().toString() );
+    QString httpErrorMessage = QStringLiteral( "[HTTP/%1] " ).arg( mHttpCode );
     httpErrorMessage += mHttpCode >= 400
                           ? QObject::tr( "Server Error (%1) " ).arg( reply->url().toString() )
                           : QObject::tr( "Network Error (%1) " ).arg( reply->url().toString() );
