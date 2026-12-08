@@ -8,6 +8,7 @@ vcpkg_from_github(
         no-werror.patch
         pkgconfig.diff
         rtti.diff
+        avx-intrinsics.patch
 )
 file(COPY "${CURRENT_PORT_DIR}/snappy.pc.in" DESTINATION "${SOURCE_PATH}")
 
@@ -15,7 +16,6 @@ vcpkg_check_features(OUT_FEATURE_OPTIONS options
     FEATURES
         rtti    SNAPPY_WITH_RTTI
 )
-
 
 vcpkg_cmake_configure(
     SOURCE_PATH "${SOURCE_PATH}"
