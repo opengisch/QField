@@ -43,6 +43,8 @@ endif()
 if(VCPKG_TARGET_IS_EMSCRIPTEN)
     # https://github.com/qt/qtbase/commit/bcf4147964af19bd289ef0c39c31a0d9a6be194c with the QtWasmHelpers.cmake hunk rebased on 6.11.3
     list(APPEND ${PORT}_PATCHES wasm-stream-network-reply.patch)
+    # https://github.com/qt/qtbase/commit/874872db0041695e05e29e90ebee00e6eedf0ff7
+    list(APPEND ${PORT}_PATCHES wasm-keep-error-bodies.patch)
 endif()
 
 list(APPEND ${PORT}_PATCHES
