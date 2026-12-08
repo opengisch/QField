@@ -46,7 +46,7 @@ jobs:
       - name: 🐩 Install CMake and Ninja
         uses: lukka/get-cmake@latest
         with:
-          cmakeVersion: 3.29.0
+          cmakeVersion: 4.5
 
       - name: 🔨 Prepare build env
         run: |
