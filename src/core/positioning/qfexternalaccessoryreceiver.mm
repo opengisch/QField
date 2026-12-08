@@ -15,12 +15,28 @@
  ***************************************************************************/
 
 #include "qfexternalaccessoryreceiver.h"
+#include "qfield.h"
 
 #include <QDebug>
 
 #include <ExternalAccessory/ExternalAccessory.h>
 
-static NSArray<NSString *> *const sNmeaProtocols = @[@"com.emlid.nmea"];
+static NSString *const sBadElfProtocol = @"com.bad-elf.gnss";
+static NSArray<NSString *> *const sNmeaProtocols = @[@"com.emlid.nmea", sBadElfProtocol];
+
+// Bad Elf receivers wait for this message before streaming NMEA sentences, see
+// https://github.com/BadElf/gps-sdk/wiki/Integration-Guide:-iOS-&-iPadOS
+static QByteArray badElfSessionMessage()
+{
+  const QString bundleIdentifier = QString::fromNSString( [[NSBundle mainBundle] bundleIdentifier] );
+  const QByteArray sentence = QStringLiteral( "PBEJS,{\"method\":\"session\",\"params\":{\"appName\":\"%1\",\"appId\":\"%2\",\"appVersion\":\"%3\",\"msgs\":\"NMEA\"}}" ).arg( Qfield::appName, bundleIdentifier, Qfield::appVersion ).toUtf8();
+  char checksum = 0;
+  for ( const char character : sentence )
+  {
+    checksum ^= character;
+  }
+  return "$" + sentence + "*" + QByteArray::number( static_cast<uchar>( checksum ), 16 ).rightJustified( 2, '0' ).toUpper() + "\r\n";
+}
 
 @interface ExternalAccessoryStreamDelegate : NSObject <NSStreamDelegate>
 @property( nonatomic, copy ) void ( ^streamEventHandler )( NSStream *, NSStreamEvent );
@@ -38,7 +54,9 @@ class QfExternalAccessoryReceiver::SessionContainer
 {
   public:
     EASession *session = nil;
+    NSOutputStream *outputStream = nil;
     ExternalAccessoryStreamDelegate *streamDelegate = nil;
+    QByteArray startMessage;
 };
 
 QLatin1String QfExternalAccessoryReceiver::identifier = QLatin1String( "externalaccessory" );
@@ -67,6 +85,17 @@ QfExternalAccessoryReceiver::QfExternalAccessoryReceiver( const QString &serialN
           }
           break;
         }
+
+        case NSStreamEventHasSpaceAvailable:
+          if ( !mSession->startMessage.isEmpty() )
+          {
+            const NSInteger bytesWritten = [( NSOutputStream * ) stream write:reinterpret_cast<const uint8_t *>( mSession->startMessage.constData() ) maxLength:mSession->startMessage.size()];
+            if ( bytesWritten > 0 )
+            {
+              mSession->startMessage.remove( 0, bytesWritten );
+            }
+          }
+          break;
 
         case NSStreamEventErrorOccurred:
         case NSStreamEventEndEncountered:
@@ -134,10 +163,19 @@ void QfExternalAccessoryReceiver::openSession()
     return;
   }
 
-  NSInputStream *inputStream = mSession->session.inputStream;
-  inputStream.delegate = mSession->streamDelegate;
-  [inputStream scheduleInRunLoop:[NSRunLoop mainRunLoop] forMode:NSRunLoopCommonModes];
-  [inputStream open];
+  if ( [mSession->session.protocolString isEqualToString:sBadElfProtocol] )
+  {
+    mSession->startMessage = badElfSessionMessage();
+    mSession->outputStream = mSession->session.outputStream;
+  }
+
+  NSStream *streams[] = { mSession->session.inputStream, mSession->outputStream };
+  for ( NSStream *stream : streams )
+  {
+    stream.delegate = mSession->streamDelegate;
+    [stream scheduleInRunLoop:[NSRunLoop mainRunLoop] forMode:NSRunLoopCommonModes];
+    [stream open];
+  }
 
   qInfo() << "ExternalAccessoryReceiver: Session opened with protocol" << QString::fromNSString( mSession->session.protocolString );
   mBuffer->open( QIODevice::ReadWrite | QIODevice::Truncate );
@@ -146,11 +184,15 @@ void QfExternalAccessoryReceiver::openSession()
 
 void QfExternalAccessoryReceiver::closeSession()
 {
-  NSInputStream *inputStream = mSession->session.inputStream;
-  inputStream.delegate = nil;
-  [inputStream close];
-  [inputStream removeFromRunLoop:[NSRunLoop mainRunLoop] forMode:NSRunLoopCommonModes];
+  NSStream *streams[] = { mSession->session.inputStream, mSession->outputStream };
+  for ( NSStream *stream : streams )
+  {
+    stream.delegate = nil;
+    [stream close];
+    [stream removeFromRunLoop:[NSRunLoop mainRunLoop] forMode:NSRunLoopCommonModes];
+  }
   mSession->session = nil;
+  mSession->outputStream = nil;
 
   mLastGnssPositionValid = false;
 }
