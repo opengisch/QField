@@ -312,16 +312,64 @@ Page {
       QfButton {
         id: nextPageButton
 
+        property bool isReadOnly: form.state === 'ReadOnly'
         property bool isLastPage: tabRow.currentIndex >= (tabRow.count - 1)
         property bool isCurrentPageConstraintHardValid: !tabRow.currentItem || tabRow.currentItem.constraintHardValid
+        property bool isCurrentPageConstraintSoftValid: !tabRow.currentItem || tabRow.currentItem.constraintSoftValid
 
         Layout.fillWidth: tabRow.count <= 1
         Layout.preferredWidth: (parent.width - progressRing.size - 20) / 2
-        borderColor: isLastPage && form.state !== 'ReadOnly' ? bgcolor : QfTheme.secondaryTextColor
-        bgcolor: isLastPage && form.state !== 'ReadOnly' ? !form.model.constraintsHardValid ? QfTheme.errorColor : !form.model.constraintsSoftValid ? QfTheme.warningColor : QfTheme.mainColor : "transparent"
-        color: isLastPage && form.state !== 'ReadOnly' ? QfTheme.mainOverlayColor : QfTheme.mainTextColor
-        text: isLastPage && form.state !== 'ReadOnly' ? qsTr("Save") : qsTr("Next page")
-        opacity: (isLastPage && form.state === 'ReadOnly') ? 0.5 : 1.0
+        borderColor: {
+          if (!isReadOnly) {
+            if (isLastPage) {
+              return bgcolor;
+            } else if (!isCurrentPageConstraintHardValid) {
+              return QfTheme.errorColor;
+            } else if (!isCurrentPageConstraintSoftValid) {
+              return QfTheme.warningColor;
+            }
+            return QfTheme.secondaryTextColor;
+          }
+          return QfTheme.secondaryTextColor;
+        }
+        bgcolor: {
+          if (!isReadOnly) {
+            if (isLastPage) {
+              if (!form.model.constraintsHardValid) {
+                return QfTheme.errorColor;
+              } else if (!form.model.constraintsSoftValid) {
+                return QfTheme.warningColor;
+              }
+              return QfTheme.mainColor;
+            } else {
+              return "transparent";
+            }
+          } else {
+            return "transparent";
+          }
+        }
+        color: {
+          if (!isReadOnly) {
+            if (isLastPage) {
+              return QfTheme.mainOverlayColor;
+            } else if (!isCurrentPageConstraintHardValid) {
+              return QfTheme.errorColor;
+            } else if (!isCurrentPageConstraintSoftValid) {
+              return QfTheme.warningColor;
+            }
+            return QfTheme.mainTextColor;
+          }
+          return QfTheme.mainTextColor;
+        }
+        opacity: {
+          return isReadOnly && isLastPage ? 0.5 : 1.0;
+        }
+        text: {
+          if (!isReadOnly) {
+            return isLastPage ? qsTr("Save") : qsTr("Next page");
+          }
+          return qsTr("Next page");
+        }
 
         onClicked: {
           if (!isCurrentPageConstraintHardValid && form.state !== 'ReadOnly') {
