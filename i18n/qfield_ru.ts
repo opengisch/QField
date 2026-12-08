@@ -9666,7 +9666,7 @@ to show actions</source>
     </message>
     <message>
         <source>About %1</source>
-        <translation>О программе 1 %</translation>
+        <translation>О программе %1</translation>
     </message>
     <message>
         <source>Select sensor below</source>

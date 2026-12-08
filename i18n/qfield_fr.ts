@@ -3104,11 +3104,11 @@ Cancel to make a minimal device scan instead.</source>
     </message>
     <message>
         <source>Error input file does not exist: &apos;%1&apos;</source>
-        <translation type="unfinished"/>
+        <translation>Erreur le fichier entré n&apos;existe pas : &apos;%1&apos; </translation>
     </message>
     <message>
         <source>Error adding file &apos;%1&apos;: %2</source>
-        <translation type="unfinished"/>
+        <translation>Erreur à l&apos;ajout du fichier &apos;%1&apos;: %2 </translation>
     </message>
     <message>
         <source>Error creating data source &apos;%1&apos;: %2</source>
