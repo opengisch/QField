@@ -70,23 +70,40 @@ jobs:
           source ./scripts/version_number.sh
           source ./scripts/ci/generate-version-details.sh
 
-          cmake -S "${{ github.workspace }}" \
-                -B "build" \
-                -G Ninja \
+          configure() {
+            local build_dir="$1"
+            shift
+            cmake -S "${{ github.workspace }}" \
+                  -B "${build_dir}" \
+                  -G Ninja \
+                  -D WITH_VCPKG=ON \
+                  -D VCPKG_TARGET_TRIPLET=wasm32-emscripten \
+                  -D VCPKG_HOST_TRIPLET=x64-linux \
+                  -D WITH_BLUETOOTH=OFF \
+                  -D WITH_SERIALPORT=OFF \
+                  -D WITH_NFC=OFF \
+                  -D WITH_TEXTTOSPEECH=OFF \
+                  -D APP_VERSION="${APP_VERSION}" \
+                  -D APP_VERSION_STR="${APP_VERSION_STR}" \
+                  -D APP_PACKAGE_NAME="${APP_PACKAGE_NAME}" \
+                  "$@"
+          }
+
+          # The release build installs the dependencies
+          configure build \
                 -D CMAKE_BUILD_TYPE=${{ env.BUILD_TYPE }} \
-                -D WITH_VCPKG=ON \
-                -D VCPKG_TARGET_TRIPLET=wasm32-emscripten \
-                -D VCPKG_HOST_TRIPLET=x64-linux \
-                -D WITH_BLUETOOTH=OFF \
-                -D WITH_SERIALPORT=OFF \
-                -D WITH_NFC=OFF \
-                -D WITH_TEXTTOSPEECH=OFF \
-                -D APP_VERSION="${APP_VERSION}" \
-                -D APP_VERSION_STR="${APP_VERSION_STR}" \
-                -D APP_PACKAGE_NAME="${APP_PACKAGE_NAME}" \
                 -D NUGET_USERNAME=opengisch \
                 -D NUGET_TOKEN=${{ secrets.GITHUB_TOKEN }} \
                 -D VCPKG_INSTALL_OPTIONS="--x-abi-tools-use-exact-versions"
+
+          # The profiling build has no build type and keeps the function names
+          # for readable stack traces. It reuses the vcpkg checkout and the
+          # dependencies of the release build instead of installing them again.
+          configure build-profiling \
+                -D FETCHCONTENT_BASE_DIR="${{ github.workspace }}/build/_deps" \
+                -D VCPKG_INSTALLED_DIR="${{ github.workspace }}/build/vcpkg_installed" \
+                -D VCPKG_MANIFEST_INSTALL=OFF \
+                -D CMAKE_EXE_LINKER_FLAGS="--profiling-funcs"
 
       - name: 📑 Upload dep build logs
         uses: actions/upload-artifact@v7
@@ -100,9 +117,16 @@ jobs:
         run: |
           source "${EMSDK}/emsdk_env.sh"
           cmake --build build --config ${{ env.BUILD_TYPE }}
+          cmake --build build-profiling
 
-      - name: 📦 Upload artifacts
+      - name: 📦 Upload release artifacts
         uses: actions/upload-artifact@v7
         with:
-          name: qfield-${{ env.CI_PACKAGE_FILE_SUFFIX }}-wasm
+          name: qfield-${{ env.CI_PACKAGE_FILE_SUFFIX }}-wasm-release
           path: build/output/bin
+
+      - name: 📦 Upload profiling artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: qfield-${{ env.CI_PACKAGE_FILE_SUFFIX }}-wasm-profiling
+          path: build-profiling/output/bin
