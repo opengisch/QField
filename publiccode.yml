@@ -3,12 +3,10 @@
 # metadata file that makes public software easily discoverable.
 # More info at https://github.com/italia/publiccode.yml
 
-publiccodeYmlVersion: '0'
+publiccodeYmlVersion: '1'
 name: QField
 url: 'https://github.com/opengisch/QField'
 logo: https://raw.githubusercontent.com/opengisch/QField/master/images/icons/qfield_logo.svg
-softwareVersion: v2.0.0
-releaseDate: '2021-06-09'
 
 categories:
   - collaboration
@@ -28,14 +26,14 @@ description:
 
     longDescription: |
       QField is the mobile data collection app for QGIS.
-      It uses QGIS projects directly, including their forms, styling and layouts.
+      Projects are prepared in QGIS on the desktop and taken to the field on a phone or tablet.
+      Developed and maintained by OPENGIS.ch, with professional support and hosted cloud services available.
 
       ## Features
 
       ### 1. Field work
 
       - Simple user interface designed for touch screens
-      - Uses QGIS project files directly
       - Highly configurable data entry forms
       - Adaptable to any data model
       - Capture photos and attach them to features
@@ -75,14 +73,14 @@ description:
 
     longDescription: |
       QField ist die mobile App zur Datenerfassung für QGIS.
-      Sie verwendet QGIS-Projekte direkt, einschließlich ihrer Formulare, Darstellung und Layouts.
+      Projekte werden am Desktop in QGIS vorbereitet und auf dem Smartphone oder Tablet ins Feld mitgenommen.
+      Entwickelt und gepflegt von OPENGIS.ch, mit professionellem Support und gehosteten Cloud-Diensten.
 
       ## Funktionen
 
       ### 1. Feldarbeit
 
       - Einfache, für Touchscreens ausgelegte Benutzeroberfläche
-      - Verwendet QGIS-Projektdateien direkt
       - Weitgehend konfigurierbare Erfassungsformulare
       - An jedes Datenmodell anpassbar
       - Fotos aufnehmen und Objekten zuordnen
@@ -130,6 +128,8 @@ intendedAudience:
 landingURL: 'https://qfield.org'
 legal:
   license: GPL-2.0-or-later
+  mainCopyrightOwner: OPENGIS.ch
+  repoOwner: OPENGIS.ch
 localisation:
   availableLanguages:
     - af
@@ -173,17 +173,20 @@ localisation:
   localisationReady: true
 
 maintenance:
+  type: internal
   contacts:
-    - email: users@lists.qfield.org
-      name: QField user list
-  type: community
+    - name: OPENGIS.ch
+      affiliation: OPENGIS.ch
+      # email: TODO add OPENGIS.ch contact address
+    - name: QField user list
+      email: users@lists.qfield.org
 
 platforms:
   - android
   - ios
   - linux
   - windows
-  - macOS
+  - mac
 
 softwareType: standalone/mobile
 developmentStatus: stable
