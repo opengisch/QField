@@ -146,7 +146,7 @@ QfDeltaFileWrapper::QfDeltaFileWrapper( const QString &projectId, const QString 
     qInfo() << QStringLiteral( "Creating deltas file at %1" ).arg( mFileName );
 
     mJsonRoot = QJsonObject( { { "version", DeltaFormatVersion },
-                               { "id", QUuid::createUuid().toString( QUuid::WithoutBraces ) },
+                               { "id", QUuid::createUuidV7().toString( QUuid::WithoutBraces ) },
                                { "project", mCloudProjectId },
                                { "deltas", mDeltas } } );
 
@@ -206,7 +206,7 @@ void QfDeltaFileWrapper::reset()
 
 void QfDeltaFileWrapper::resetId()
 {
-  mJsonRoot.insert( QStringLiteral( "id" ), QUuid::createUuid().toString( QUuid::WithoutBraces ) );
+  mJsonRoot.insert( QStringLiteral( "id" ), QUuid::createUuidV7().toString( QUuid::WithoutBraces ) );
 }
 
 
@@ -563,7 +563,7 @@ void QfDeltaFileWrapper::addPatch( const QgsProject *project, const QString &loc
       { "method", "patch" },
       { "sourcePk", QgsVariantUtils::isNull( sourcePk ) ? QString() : sourcePk.toString() },
       { "sourceLayerId", sourceLayerId },
-      { "uuid", QUuid::createUuid().toString( QUuid::WithoutBraces ) },
+      { "uuid", QUuid::createUuidV7().toString( QUuid::WithoutBraces ) },
       { "exportId", QfCloudUtils::projectSetting( mCloudProjectId, QStringLiteral( "lastExportId" ) ).toString() },
       { "clientId", QfCloudUtils::projectSetting( mCloudProjectId, QStringLiteral( "lastLocalExportId" ) ).toString() },
     } );
@@ -746,7 +746,7 @@ void QfDeltaFileWrapper::addDelete( const QgsProject *project, const QString &lo
       { "method", "delete" },
       { "sourcePk", QgsVariantUtils::isNull( sourcePk ) ? QString() : sourcePk.toString() },
       { "sourceLayerId", sourceLayerId },
-      { "uuid", QUuid::createUuid().toString( QUuid::WithoutBraces ) },
+      { "uuid", QUuid::createUuidV7().toString( QUuid::WithoutBraces ) },
       { "exportId", QfCloudUtils::projectSetting( mCloudProjectId, QStringLiteral( "lastExportId" ) ).toString() },
       { "clientId", QfCloudUtils::projectSetting( mCloudProjectId, QStringLiteral( "lastLocalExportId" ) ).toString() },
     } );
@@ -806,7 +806,7 @@ void QfDeltaFileWrapper::addCreate( const QgsProject *project, const QString &lo
       { "method", "create" },
       { "sourcePk", QgsVariantUtils::isNull( sourcePk ) ? QString() : sourcePk.toString() },
       { "sourceLayerId", sourceLayerId },
-      { "uuid", QUuid::createUuid().toString( QUuid::WithoutBraces ) },
+      { "uuid", QUuid::createUuidV7().toString( QUuid::WithoutBraces ) },
       { "exportId", QfCloudUtils::projectSetting( mCloudProjectId, QStringLiteral( "lastExportId" ) ).toString() },
       { "clientId", QfCloudUtils::projectSetting( mCloudProjectId, QStringLiteral( "lastLocalExportId" ) ).toString() },
     } );
