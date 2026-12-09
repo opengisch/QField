@@ -74,12 +74,6 @@ QfPopup {
         "value": QfPositioningDeviceModel.SerialPortDevice
       });
     }
-    if (Qfield.hasExternalAccessory) {
-      positioningDeviceTypeModel.insert(positioningDeviceTypeModel.count, {
-        "name": qsTr('External accessory (NMEA)'),
-        "value": QfPositioningDeviceModel.ExternalAccessoryDevice
-      });
-    }
     if (Qt.platform.os !== "android" && Qt.platform.os !== "ios") {
       positioningDeviceTypeModel.insert(positioningDeviceTypeModel.count, {
         "name": qsTr('Logs file (NMEA)'),
