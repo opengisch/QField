@@ -5089,7 +5089,7 @@ epäonnistui, syy: %2</translation>
     </message>
     <message>
         <source>Failed to get latest package data.</source>
-        <translation>Uusimpien pakettitietojen hakeminen epäonnistui.</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Latest package data response error.</source>

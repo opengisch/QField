@@ -5087,7 +5087,7 @@ Du kan fortfarande visa och använda projektet, men vi rekommenderar starkt att 
     </message>
     <message>
         <source>Failed to get latest package data.</source>
-        <translation>Det gick inte att hämta senaste paketeringsdata.</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Latest package data response error.</source>

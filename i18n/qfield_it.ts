@@ -5091,7 +5091,7 @@ Anche se puoi ancora visualizzare e utilizzare questo progetto, è altamente rac
     </message>
     <message>
         <source>Failed to get latest package data.</source>
-        <translation>Impossibile ottenere gli ultimi pacchetti di dati.</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Latest package data response error.</source>

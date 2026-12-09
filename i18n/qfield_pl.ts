@@ -5015,7 +5015,7 @@ Chociaż nadal możesz wyświetlać i używać projektu, zdecydowanie zaleca si�
     </message>
     <message numerus="yes">
         <source>%n addition(s)</source>
-        <translation type="unfinished"><numerusform></numerusform><numerusform></numerusform><numerusform></numerusform><numerusform></numerusform></translation>
+        <translation><numerusform>%n dodany</numerusform><numerusform>%n dodane</numerusform><numerusform>%n dodanych</numerusform><numerusform>%n dodanych</numerusform></translation>
     </message>
     <message numerus="yes">
         <source>%n edit(s)</source>
@@ -5092,7 +5092,7 @@ Chociaż nadal możesz wyświetlać i używać projektu, zdecydowanie zaleca si�
     </message>
     <message>
         <source>Failed to get latest package data.</source>
-        <translation>Nie udało się pobrać najnowszych danych pakietu.</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Latest package data response error.</source>

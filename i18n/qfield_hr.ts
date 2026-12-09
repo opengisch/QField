@@ -5082,7 +5082,7 @@ While you can still view and use the project, it is strongly recommended to rese
     </message>
     <message>
         <source>Failed to get latest package data.</source>
-        <translation>Nije uspjelo dohvačanje zadnjih paketa podataka.</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Latest package data response error.</source>

@@ -5090,7 +5090,7 @@ Tot i que encara podeu veure i utilitzar el projecte, es recomana vivament resta
     </message>
     <message>
         <source>Failed to get latest package data.</source>
-        <translation>No s&apos;han pogut obtenir les dades més recents del paquet.</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Latest package data response error.</source>

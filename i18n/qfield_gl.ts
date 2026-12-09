@@ -5086,7 +5086,7 @@ Aínda que podes seguir vendo e utilizando este proxecto, recoméndase fortement
     </message>
     <message>
         <source>Failed to get latest package data.</source>
-        <translation>Produciuse un erro ó obter os últimos datos do paquete.</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Latest package data response error.</source>

@@ -5083,7 +5083,7 @@ Du kannst das Projekt zwar weiterhin anzeigen und nutzen, aber es wird dringend 
     </message>
     <message>
         <source>Failed to get latest package data.</source>
-        <translation>Fehler beim Abrufen der letzten Paket-Daten.</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Latest package data response error.</source>

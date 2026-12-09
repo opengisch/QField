@@ -5086,7 +5086,7 @@ Hoewel u het project nog steeds kunt bekijken en gebruiken, wordt het ten zeerst
     </message>
     <message>
         <source>Failed to get latest package data.</source>
-        <translation>Kan de laatste package-gegevens niet ophalen.</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Latest package data response error.</source>

@@ -5089,7 +5089,7 @@ Tento projekt môžete naďalej prezerať a používať, avšak dôrazne odporú
     </message>
     <message>
         <source>Failed to get latest package data.</source>
-        <translation>Získanie posledných dát balíka zlyhalo.</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Latest package data response error.</source>

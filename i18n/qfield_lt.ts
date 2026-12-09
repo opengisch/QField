@@ -5091,7 +5091,7 @@ Projektą vis dar galite peržiūrėti ir naudoti, tačiau primygtinai rekomendu
     </message>
     <message>
         <source>Failed to get latest package data.</source>
-        <translation>Nepavyko gauti naujausių paketo duomenų.</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Latest package data response error.</source>

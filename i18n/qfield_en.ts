@@ -5109,7 +5109,7 @@ While you can still view and use the project, it is strongly recommended to rese
     </message>
     <message>
         <source>Failed to get latest package data.</source>
-        <translation type="unfinished">Failed to get latest package data.</translation>
+        <translation type="obsolete">Failed to get latest package data.</translation>
     </message>
     <message>
         <source>Latest package data response error.</source>

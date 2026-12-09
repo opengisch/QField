@@ -5084,7 +5084,7 @@ Acesse a %1página de configurações%2 para gerenciar sua conta</translation>
     </message>
     <message>
         <source>Failed to get latest package data.</source>
-        <translation>Falha ao obter os dados do pacote mais recente.</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Latest package data response error.</source>

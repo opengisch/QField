@@ -5085,7 +5085,7 @@ While you can still view and use the project, it is strongly recommended to rese
     </message>
     <message>
         <source>Failed to get latest package data.</source>
-        <translation>최신 패키지 데이터를 가져오지 못했습니다.</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Latest package data response error.</source>

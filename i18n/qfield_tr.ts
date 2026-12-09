@@ -5081,7 +5081,7 @@ Projeyi görüntülemeye ve kullanmaya devam edebilseniz de, geri alınamaz veri
     </message>
     <message>
         <source>Failed to get latest package data.</source>
-        <translation>Son paket verilerini almayı başaramadı.</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Latest package data response error.</source>

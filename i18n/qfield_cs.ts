@@ -5089,7 +5089,7 @@ Projekt sice můžete stále prohlížet a používat, ale důrazně doporučuje
     </message>
     <message>
         <source>Failed to get latest package data.</source>
-        <translation>Nepodařilo se získat nejnovější data balíčku.</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Latest package data response error.</source>

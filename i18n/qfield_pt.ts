@@ -5088,7 +5088,7 @@ Enquanto pode ver e usar o projeto, recomendamos fortemente a limpá-lo para evi
     </message>
     <message>
         <source>Failed to get latest package data.</source>
-        <translation>Falha ao obter os dados do pacote mais recente.</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <source>Latest package data response error.</source>
