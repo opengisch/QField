@@ -3,12 +3,10 @@
 # metadata file that makes public software easily discoverable.
 # More info at https://github.com/italia/publiccode.yml
 
-publiccodeYmlVersion: '0'
+publiccodeYmlVersion: '1'
 name: QField
 url: 'https://github.com/opengisch/QField'
 logo: https://raw.githubusercontent.com/opengisch/QField/master/images/icons/qfield_logo.svg
-softwareVersion: v2.0.0
-releaseDate: '2021-06-09'
 
 categories:
   - collaboration
@@ -27,67 +25,93 @@ description:
       - Cartography
 
     longDescription: |
-      QField is the leading GIS data collection app.
-      It integrates perfectly with QGIS.
+      QField is the mobile data collection app for QGIS.
+      Projects are prepared in QGIS on the desktop and taken to the field on a phone or tablet.
+      Developed and maintained by OPENGIS.ch, with professional support and hosted cloud services available.
 
       ## Features
 
-      ### 1. Efficient field work
+      ### 1. Field work
 
-      - Touch optimized, simple user interface
-      - Fully QGIS compatible
+      - Simple user interface designed for touch screens
       - Highly configurable data entry forms
       - Adaptable to any data model
-      - Capture pictures to illustrate the data
-      - External GNSS antenna integration through bluetooth
-      - Store accuracy information alongside recorded points for Q/A
-      - Print to mobile printers or PDF
+      - Capture photos and attach them to features
+      - Connect external GNSS receivers over Bluetooth
+      - Store positioning accuracy alongside recorded points for quality assurance
+      - Print to mobile printers or to PDF
 
-      ### 2. Flexible and powerful spatial data management
+      ### 2. Spatial data management
 
-      - Supports raster, vector, mesh, and point cloud data in a range of
-      industry-standard formats
-          - _Raster formats include_: GeoPackage, GeoTIFF, GRASS, ArcInfo binary and ASCII grids, ERDAS Imagine SDTS, WMS, WCS, PostgreSQL/PostGIS, and [other GDAL supported formats](https://gdal.org/drivers/raster/index.html).
-          - _Vector formats include_: GeoPackage, ESRI Shapefiles, GRASS, SpatiaLite, PostgreSQL/PostGIS, WFS, Vector Tiles and [other OGR supported formats](http://www.gdal.org/ogr_formats.html).
-          - _Point-cloud format_: LAS/LAZ and EPT datasets.
-      - Access and display local files, spatial databases (PostGIS,  SpatiaLite), web services (WMS, WCS, WFS,  ArcGIS REST
-      services), tile services, etc.
-
+      - Supports raster, vector, mesh and point cloud data in a range of industry-standard formats
+          - _Raster formats include_: GeoPackage, GeoTIFF, GRASS, ArcInfo binary and ASCII grids, ERDAS Imagine, SDTS, PostgreSQL/PostGIS and [other GDAL-supported formats](https://gdal.org/drivers/raster/index.html).
+          - _Vector formats include_: GeoPackage, Esri shapefiles, GRASS, SpatiaLite, PostgreSQL/PostGIS, vector tiles and [other OGR-supported formats](https://gdal.org/drivers/vector/index.html).
+          - _Point cloud formats_: LAS/LAZ and EPT datasets.
+      - Access and display local files, spatial databases (PostGIS, SpatiaLite), web services (WMS, WCS, WFS, ArcGIS REST services), tile services and more
       - Visual and numerical digitizing and editing
-
       - On-the-fly reprojection between coordinate reference systems (CRS)
+      - Support for time-based (temporal) data
 
-      - Temporal support
+      ### 3. Cartography
 
+      - Displays maps with the symbology, labels and legends defined in QGIS
+      - Renders advanced QGIS styling, including data-defined overrides, blending modes, draw effects and geometry generators
+      - Prints maps and reports from QGIS layouts and atlases, to PDF or directly to a printer
 
-      ### 3. Beautiful cartography
+      ### 4. Collaboration
 
-      - Large variety of rendering options
-
-      - Fine control over symbology, labeling, legends and additional graphical
-      elements for beautifully rendered maps
-
-      - Advanced styling using data-defined overrides, blending modes, and draw
-      effects
-
-      - Create and update maps with specified scale, extent, style, and
-      decorations via saved layouts
-
-      - Generate multiple maps (and reports) automatically using QGIS Atlas and
-      QGIS Reports
-
-      - Flexible output direct to printer, or as image (raster), PDF, or SVG for
-      further customization
-
-      - On-the-fly rendering enhancements using geometry generators (e.g. create
-      and style new geometries from existing features)
-
-      ### 4. Collaborative work
-
-      - Collaboratively work on datasets through [QFieldCloud](https://qfield.cloud)
+      - Work on shared datasets with others through [QFieldCloud](https://qfield.cloud)
 
     shortDescription: |-
-      QField is the leading full-featured, user-friendly, free-and-open-source mobile data collection app that integrates perfectly with QGIS.
+      QField is the free and open-source mobile data collection app for QGIS.
+
+  de:
+    features:
+      - Erfassung von Geodaten im Feld
+      - Verwaltung räumlicher Daten
+      - Kartografie
+
+    longDescription: |
+      QField ist die mobile App zur Datenerfassung für QGIS.
+      Projekte werden am Desktop in QGIS vorbereitet und auf dem Smartphone oder Tablet ins Feld mitgenommen.
+      Entwickelt und gepflegt von OPENGIS.ch, mit professionellem Support und gehosteten Cloud-Diensten.
+
+      ## Funktionen
+
+      ### 1. Feldarbeit
+
+      - Einfache, für Touchscreens ausgelegte Benutzeroberfläche
+      - Weitgehend konfigurierbare Erfassungsformulare
+      - An jedes Datenmodell anpassbar
+      - Fotos aufnehmen und Objekten zuordnen
+      - Externe GNSS-Empfänger über Bluetooth anbinden
+      - Positionsgenauigkeit zusammen mit erfassten Punkten speichern, zur Qualitätssicherung
+      - Drucken auf mobilen Druckern oder als PDF
+
+      ### 2. Verwaltung räumlicher Daten
+
+      - Unterstützt Raster-, Vektor-, Mesh- und Punktwolkendaten in zahlreichen branchenüblichen Formaten
+          - _Rasterformate, unter anderem_: GeoPackage, GeoTIFF, GRASS, ArcInfo-Binär- und ASCII-Grids, ERDAS Imagine, SDTS, PostgreSQL/PostGIS und [weitere von GDAL unterstützte Formate](https://gdal.org/drivers/raster/index.html).
+          - _Vektorformate, unter anderem_: GeoPackage, Esri-Shapefiles, GRASS, SpatiaLite, PostgreSQL/PostGIS, Vektorkacheln und [weitere von OGR unterstützte Formate](https://gdal.org/drivers/vector/index.html).
+          - _Punktwolkenformate_: LAS/LAZ- und EPT-Datensätze.
+      - Zugriff auf und Anzeige von lokalen Dateien, räumlichen Datenbanken (PostGIS, SpatiaLite), Webdiensten (WMS, WCS, WFS, ArcGIS-REST-Dienste), Kacheldiensten und mehr
+      - Visuelles und numerisches Digitalisieren und Bearbeiten
+      - Reprojektion zwischen Koordinatenbezugssystemen (KBS) in Echtzeit
+      - Unterstützung zeitbezogener (temporaler) Daten
+
+      ### 3. Kartografie
+
+      - Zeigt Karten mit der in QGIS festgelegten Symbolisierung, Beschriftung und Legende an
+      - Stellt erweiterte QGIS-Darstellungen dar, darunter datendefinierte Übersteuerungen, Mischmodi, Zeicheneffekte und Geometriegeneratoren
+      - Druckt Karten und Berichte aus QGIS-Layouts und -Atlanten, als PDF oder direkt auf einen Drucker
+
+      ### 4. Zusammenarbeit
+
+      - Über [QFieldCloud](https://qfield.cloud) gemeinsam mit anderen an Datensätzen arbeiten
+
+    shortDescription: |-
+      QField ist die freie und quelloffene mobile App zur Datenerfassung für QGIS.
+
 intendedAudience:
   scope:
     - agriculture
@@ -101,16 +125,11 @@ intendedAudience:
     - transportation
     - tourism
     - welfare
-IT:
-  countryExtensionVersion: '1.0'
-  piattaforme:
-    anpr: false
-    cie: false
-    pagopa: false
-    spid: false
 landingURL: 'https://qfield.org'
 legal:
   license: GPL-2.0-or-later
+  mainCopyrightOwner: OPENGIS.ch
+  repoOwner: OPENGIS.ch
 localisation:
   availableLanguages:
     - af
@@ -154,16 +173,20 @@ localisation:
   localisationReady: true
 
 maintenance:
+  type: internal
   contacts:
-    - email: users@lists.qfield.org
-      name: QField user list
-  type: community
+    - name: OPENGIS.ch
+      affiliation: OPENGIS.ch
+      # email: TODO add OPENGIS.ch contact address
+    - name: QField user list
+      email: users@lists.qfield.org
 
 platforms:
-  - linux
-  - windows
   - android
   - ios
+  - linux
+  - windows
+  - mac
 
 softwareType: standalone/mobile
 developmentStatus: stable
