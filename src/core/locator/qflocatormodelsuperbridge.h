@@ -220,6 +220,10 @@ class QfLocatorFiltersModel : public QAbstractListModel
 
     Q_INVOKABLE void setGeocoderLocatorFiltersDefaulByPosition( const QfGnssPositionInformation &position );
 
+    Q_INVOKABLE QStringList activeFilters() const;
+
+    Q_INVOKABLE void setActiveFilters( const QStringList &activeFilters );
+
   signals:
     void locatorModelSuperBridgeChanged();
 
