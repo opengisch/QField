@@ -13,22 +13,28 @@ status() {
 }
 
 wait_until_ready() {
-  local result attempt
+  local result normalized attempt
   for attempt in {1..20}; do
     echo "Store readiness check $attempt/20 at $(date -u +%FT%TZ)"
     if ! result=$(status); then
       echo "$result"
       return 1
     fi
-    echo "$result" | jq . || return 1
-    if echo "$result" | jq -e '
+    # The CLI renders JSON through Spectre.Console, which can wrap inside strings.
+    if ! normalized=$(printf '%s' "$result" | python -c 'import json, sys; print(json.dumps(json.load(sys.stdin, strict=False)))'); then
+      printf '%s\n' "$result"
+      echo "::error::Could not parse Store status output; not changing the submission."
+      return 1
+    fi
+    printf '%s\n' "$normalized" | jq .
+    if printf '%s\n' "$normalized" | jq -e '
       .IsSuccess == true and .ResponseData.IsReady == true and
       (.ResponseData.OngoingSubmissionId == null or .ResponseData.OngoingSubmissionId == "") and
       ((.Errors // []) | length == 0)
     ' >/dev/null; then
       return 0
     fi
-    if ! echo "$result" | jq -e '
+    if ! printf '%s\n' "$normalized" | jq -e '
       (.Errors // []) | all(
         ((.Code // "" | ascii_downcase) == "modulenotready" and
          (.Target // "" | ascii_downcase) == "packages") or

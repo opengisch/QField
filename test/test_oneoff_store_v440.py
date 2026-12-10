@@ -19,9 +19,11 @@ case "$2" in
   status)
     if [[ "$SCENARIO" == "not_ready" && ! -f "$SEEN" ]]; then
       touch "$SEEN"
-      echo '{"ResponseData":{"IsReady":false,"OngoingSubmissionId":null},"IsSuccess":true,"Errors":[{"Code":"modulenotready","Message":"Package Module is not in Ready Status.","Target":"packages"}]}'
+      printf '{"ResponseData":{"IsReady":false,"OngoingSubmissionId":null},"IsSuccess":true,"Errors":[{"Code":"modulenotready","Message":"Package Module is not in Ready\\nStatus.","Target":"packages"}]}\\n'
     elif [[ "$SCENARIO" == "other_error" ]]; then
       echo '{"IsSuccess":true,"ResponseData":{"IsReady":false},"Errors":[{"Code":"packageuploaderror","Target":"packages","Message":"Upload failed"}]}'
+    elif [[ "$SCENARIO" == "invalid" ]]; then
+      echo '{"IsSuccess":true,"ResponseData":broken}'
     else
       echo '{"IsSuccess":true,"ResponseData":{"IsReady":true,"OngoingSubmissionId":null},"Errors":[]}'
     fi ;;
@@ -60,6 +62,12 @@ printf same > "$2"
     def test_package_upload_error_is_not_retried(self):
         result, calls = self.run_submission("other_error")
         self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(calls, ["status"])
+
+    def test_invalid_output_is_reported_without_updating(self):
+        result, calls = self.run_submission("invalid")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('"ResponseData":broken', result.stdout)
         self.assertEqual(calls, ["status"])
 
 
