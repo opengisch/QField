@@ -13,7 +13,8 @@ status() {
 }
 
 wait_until_ready() {
-  local result normalized attempt
+  local result normalized attempt allow_empty=${1:-false}
+  skip_initial_polling=false
   for attempt in {1..20}; do
     echo "Store readiness check $attempt/20 at $(date -u +%FT%TZ)"
     if ! result=$(status); then
@@ -34,6 +35,21 @@ wait_until_ready() {
     ' >/dev/null; then
       return 0
     fi
+    if [[ "$allow_empty" == true ]] && printf '%s\n' "$normalized" | jq -e '
+      .IsSuccess == true and .ResponseData.IsReady == false and
+      (.ResponseData.OngoingSubmissionId == null or .ResponseData.OngoingSubmissionId == "") and
+      ((.Errors // []) | any((.Code // "" | ascii_downcase) == "nodatafound" and
+                              (.Target // "" | ascii_downcase) == "packages")) and
+      ((.Errors // []) | all(
+        (.Target // "" | ascii_downcase) == "packages" and
+        ((.Code // "" | ascii_downcase) == "nodatafound" or
+         (.Code // "" | ascii_downcase) == "modulenotready")
+      ))
+    ' >/dev/null; then
+      echo "Package draft is empty; the update must bypass initial readiness polling."
+      skip_initial_polling=true
+      return 0
+    fi
     if ! printf '%s\n' "$normalized" | jq -e '
       (.Errors // []) | all(
         ((.Code // "" | ascii_downcase) == "modulenotready" and
@@ -51,7 +67,7 @@ wait_until_ready() {
 }
 
 echo "Checking Store state before touching the 4.4.0 submission."
-wait_until_ready
+wait_until_ready true
 
 temp_dir=$(mktemp -d)
 cleanup() {
@@ -76,12 +92,16 @@ for arch in x64 arm64; do
 done
 
 echo "Rechecking Store state after package verification."
-wait_until_ready
+wait_until_ready true
 
 product_update='{"packages":[{"packageUrl":"https://sos-ch-dk-2.exo.io/qfieldapks/releases/files/QField-x64.msi","languages":["en"],"architectures":["X64"],"isSilentInstall":false,"installerParameters":"/quiet /norestart","packageType":"msi"},{"packageUrl":"https://sos-ch-dk-2.exo.io/qfieldapks/releases/files/QField-arm64.msi","languages":["en"],"architectures":["Arm64"],"isSilentInstall":false,"installerParameters":"/quiet /norestart","packageType":"msi"}]}'
 
 echo "Updating the submission once, with verbose diagnostics."
-if ! msstore submission update "$STORE_PRODUCT_ID" "$product_update" --verbose; then
+update_options=(--verbose)
+if [[ "$skip_initial_polling" == true ]]; then
+  update_options+=(--skipInitialPolling)
+fi
+if ! msstore submission update "$STORE_PRODUCT_ID" "$product_update" "${update_options[@]}"; then
   echo "::error::Update failed; it may already have committed changes. Not retrying or publishing."
   status || echo "::warning::Could not retrieve status after update failure."
   exit 1
