@@ -172,7 +172,7 @@ jobs:
           echo "ARTIFACT_NAME=qfield-${{ env.CI_PACKAGE_FILE_SUFFIX }}-windows-${{ matrix.platform_arch }}.${INSTALLER_SUFFIX}" >> $GITHUB_ENV
 
           if [[ "${{ github.event_name }}" == "release" ]]; then
-            STORE_ARTIFACT_NAME="qfield-${CI_PACKAGE_FILE_SUFFIX}-windows-${{ matrix.platform_arch }}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.${INSTALLER_SUFFIX}"
+            STORE_ARTIFACT_NAME="qfield-${CI_PACKAGE_FILE_SUFFIX}-windows-${{ matrix.platform_arch }}.${INSTALLER_SUFFIX}"
             echo "STORE_ARTIFACT_NAME=${STORE_ARTIFACT_NAME}" >> "$GITHUB_ENV"
             echo "store_artifact_name_${{ matrix.platform_arch }}=${STORE_ARTIFACT_NAME}" >> "$GITHUB_OUTPUT"
           fi
