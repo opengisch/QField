@@ -12,14 +12,14 @@ on:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: ${{ github.ref != 'refs/heads/oneoff/store-v4.4.0-diagnostics' }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/oneoff44' }}
 
 env:
   SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
 
 jobs:
   build:
-    if: github.ref != 'refs/heads/oneoff/store-v4.4.0-diagnostics'
+    if: github.ref != 'refs/heads/oneoff44'
     strategy:
       matrix:
         include:
@@ -277,6 +277,7 @@ jobs:
 
   store_v440_diagnostics:
     name: one-off Store submission (4.4.0)
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/oneoff44'
     runs-on: windows-2022
     timeout-minutes: 35
     steps:

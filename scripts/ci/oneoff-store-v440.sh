@@ -29,9 +29,13 @@ wait_until_ready() {
       return 0
     fi
     if ! echo "$result" | jq -e '
-      (.Errors // []) | all((.Message // "") | test("One Active Submission In-Progress"; "i"))
+      (.Errors // []) | all(
+        ((.Code // "" | ascii_downcase) == "modulenotready" and
+         (.Target // "" | ascii_downcase) == "packages") or
+        ((.Message // "") | test("One Active Submission In-Progress"; "i"))
+      )
     ' >/dev/null; then
-      echo "::error::Store returned an error other than an active submission; not retrying."
+      echo "::error::Store returned an unexpected error; not retrying."
       return 1
     fi
     if (( attempt < 20 )); then sleep 30; fi
