@@ -366,9 +366,10 @@ Item {
 
         anchors.margins: 10
         width: resultsList.width
-        height: textArea.childrenRect.height + textArea.topPadding + textArea.bottomPadding
+        height: Active ? textArea.childrenRect.height + textArea.topPadding + textArea.bottomPadding : 0
         color: "transparent"
         opacity: (Prefix === 'f' && dashBoard.activeLayer == undefined) ? 0.35 : 0.95
+        clip: true
 
         Ripple {
           clip: true
@@ -395,7 +396,7 @@ Item {
             anchors.right: parent.right
             anchors.leftMargin: 5
             anchors.rightMargin: 5
-            text: Name + ' (' + Prefix + ')' + (Prefix === 'f' && dashBoard.activeLayer ? ' — ' + dashBoard.activeLayer.name : '')
+            text: Active ? Name + ' (' + Prefix + ')' + (Prefix === 'f' && dashBoard.activeLayer ? ' — ' + dashBoard.activeLayer.name : '') : ''
             font: QfTheme.resultFont
             color: QfTheme.mainTextColor
             elide: Text.ElideRight
@@ -408,7 +409,7 @@ Item {
             anchors.right: parent.right
             anchors.leftMargin: 5
             anchors.rightMargin: 5
-            text: Description || ''
+            text: Active ? Description || '' : ''
             font: QfTheme.resultFont
             color: QfTheme.secondaryTextColor
             wrapMode: Text.WordWrap
@@ -419,7 +420,7 @@ Item {
         /* bottom border */
         Rectangle {
           anchors.bottom: parent.bottom
-          height: 1
+          height: Active ? 1 : 0
           color: QfTheme.controlBorderColor
           width: parent.width
         }
@@ -427,6 +428,7 @@ Item {
         MouseArea {
           id: mouseArea
           anchors.fill: parent
+          enabled: Active
 
           onClicked: {
             if (Prefix === 'f' && dashBoard.activeLayer == undefined) {
@@ -495,7 +497,7 @@ Item {
             anchors.right: parent.right
             anchors.leftMargin: 5
             anchors.rightMargin: 5
-            text: 'xxx' + locatorBridge.getLocatorModelDescription(index)
+            text: locatorBridge.getLocatorModelDescription(index)
             font: QfTheme.resultFont
             color: QfTheme.secondaryTextColor
             wrapMode: Text.WordWrap
