@@ -394,6 +394,35 @@ void QfLocatorFiltersModel::setGeocoderLocatorFiltersDefaulByPosition( const QfG
   }
 }
 
+QStringList QfLocatorFiltersModel::activeFilters() const
+{
+  QStringList activeFilters;
+  for ( QgsLocatorFilter *filter : mLocatorModelSuperBridge->locator()->filters() )
+  {
+    if ( filter && filter->enabled() )
+    {
+      activeFilters << filter->prefix();
+    }
+  }
+  return activeFilters;
+}
+
+void QfLocatorFiltersModel::setActiveFilters( const QStringList &activeFilters )
+{
+  const int rows = rowCount();
+  for ( int i = 0; i < rows; i++ )
+  {
+    const QModelIndex filterIndex = index( i, 0 );
+    QgsLocatorFilter *filter = filterForIndex( index( i, 0 ) );
+    if ( !filter )
+    {
+      continue;
+    }
+
+    setData( filterIndex, activeFilters.contains( filter->prefix() ), QfLocatorFiltersModel::ActiveRole );
+  }
+}
+
 QgsLocatorFilter *QfLocatorFiltersModel::filterForIndex( const QModelIndex &index ) const
 {
   if ( !mLocatorModelSuperBridge || !mLocatorModelSuperBridge->locator() )
@@ -416,16 +445,23 @@ void QfLocatorFiltersModel::locatorFiltersChanged()
 void QfLocatorFiltersModel::setLocatorModelSuperBridge( QfLocatorModelSuperBridge *locatorModelSuperBridge )
 {
   if ( mLocatorModelSuperBridge == locatorModelSuperBridge )
+  {
     return;
+  }
 
   if ( mLocatorModelSuperBridge )
   {
     disconnect( mLocatorModelSuperBridge, &QfLocatorModelSuperBridge::locatorFiltersChanged, this, &QfLocatorFiltersModel::locatorFiltersChanged );
   }
+
   emit beginResetModel();
   mLocatorModelSuperBridge = locatorModelSuperBridge;
-  emit locatorModelSuperBridgeChanged();
   emit endResetModel();
 
-  connect( mLocatorModelSuperBridge, &QfLocatorModelSuperBridge::locatorFiltersChanged, this, &QfLocatorFiltersModel::locatorFiltersChanged );
+  if ( mLocatorModelSuperBridge )
+  {
+    connect( mLocatorModelSuperBridge, &QfLocatorModelSuperBridge::locatorFiltersChanged, this, &QfLocatorFiltersModel::locatorFiltersChanged );
+  }
+
+  emit locatorModelSuperBridgeChanged();
 }
