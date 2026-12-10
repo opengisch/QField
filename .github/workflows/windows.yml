@@ -12,13 +12,14 @@ on:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref != 'refs/heads/oneoff/store-v4.4.0-diagnostics' }}
 
 env:
   SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
 
 jobs:
   build:
+    if: github.ref != 'refs/heads/oneoff/store-v4.4.0-diagnostics'
     strategy:
       matrix:
         include:
@@ -273,6 +274,40 @@ jobs:
 
             *(Built from commit ${{ github.event.pull_request.head.sha }})*
           pr: ${{ github.event.number }}
+
+  store_v440_diagnostics:
+    name: one-off Store submission (4.4.0)
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/oneoff/store-v4.4.0-diagnostics'
+    runs-on: windows-2022
+    timeout-minutes: 35
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: Set up MSStore CLI
+        uses: microsoft/microsoft-store-apppublisher@cc9910a8d59f2eb55cbb83df0a3800cf3b5300e0 # v1.4
+        with:
+          version: v0.4.1
+
+      - name: Configure Store Credentials
+        shell: bash
+        env:
+          STORE_SELLER_ID: ${{ secrets.MICROSOFT_STORE_SELLER_ID }}
+          STORE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+          STORE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+          STORE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
+        run: >-
+          msstore reconfigure
+          --tenantId "$STORE_TENANT_ID"
+          --sellerId "$STORE_SELLER_ID"
+          --clientId "$STORE_CLIENT_ID"
+          --clientSecret "$STORE_CLIENT_SECRET"
+
+      - name: Diagnose and submit 4.4.0
+        shell: bash
+        env:
+          STORE_PRODUCT_ID: ${{ secrets.MICROSOFT_STORE_PRODUCT_ID }}
+        run: bash scripts/ci/oneoff-store-v440.sh
 
   deploy:
     name: deploy (ms store)
