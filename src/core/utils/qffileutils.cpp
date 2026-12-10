@@ -548,79 +548,74 @@ void QfFileUtils::addImageStamp( const QString &imagePath, const QString &text, 
 
 bool QfFileUtils::isWithinProjectDirectory( const QString &filePath )
 {
+  if ( filePath.trimmed().isEmpty() )
+  {
+    return false;
+  }
+
   // Get the project instance
   QgsProject *project = QgsProject::instance();
   if ( !project || project->fileName().isEmpty() )
+  {
     return false;
+  }
 
   QFileInfo projectFileInfo( project->fileName() );
   if ( !projectFileInfo.exists() )
+  {
     return false;
+  }
 
   // Get the canonical path for the project directory
-  QString projectDirCanonical = QFileInfo( projectFileInfo.dir().absolutePath() ).canonicalFilePath();
-  if ( projectDirCanonical.isEmpty() )
+  QString projectDir = QFileInfo( projectFileInfo.dir().absolutePath() ).canonicalFilePath();
+  if ( projectDir.isEmpty() )
   {
     // Fallback to absolutePath() if canonicalFilePath() is empty
-    projectDirCanonical = QFileInfo( projectFileInfo.dir().absolutePath() ).absoluteFilePath();
-    if ( projectDirCanonical.isEmpty() )
+    projectDir = QFileInfo( projectFileInfo.dir().absolutePath() ).absoluteFilePath();
+    if ( projectDir.isEmpty() )
+    {
       return false;
-  }
-
-  // Get target file info and its canonical path
-  QFileInfo targetInfo( filePath );
-  QString targetCanonical;
-
-  if ( targetInfo.exists() || targetInfo.isSymLink() )
-  {
-    targetCanonical = targetInfo.canonicalFilePath();
-    if ( targetCanonical.isEmpty() )
-    {
-      targetCanonical = targetInfo.absoluteFilePath();
     }
   }
-  else
+
+  QString targetFilePath;
+  QString currentPath = QFileInfo( filePath ).absoluteFilePath();
+  while ( !currentPath.isEmpty() )
   {
-    // Walk up the directory tree until we find an existing parent
-    QDir dir = targetInfo.dir();
-    QStringList pendingSegments;
-
-    while ( !dir.exists() && dir.cdUp() )
+    const QFileInfo currentInfo( currentPath );
+    if ( currentInfo.exists() || currentInfo.isSymLink() )
     {
-      pendingSegments.prepend( QFileInfo( dir.path() ).fileName() );
+      targetFilePath = QFileInfo( currentPath ).canonicalFilePath();
+      if ( targetFilePath.isEmpty() )
+      {
+        targetFilePath = QFileInfo( currentPath ).absoluteFilePath();
+      }
+      break;
+    }
+    const QString fileName = currentInfo.fileName();
+    const QString parentPath = currentInfo.path();
+
+    // Stop if we reached root (e.g. "/" or "C:/") and cannot go higher
+    if ( parentPath == currentPath || fileName.isEmpty() )
+    {
+      return false;
     }
 
-    QString existingCanonical = QFileInfo( dir.path() ).canonicalFilePath();
-    if ( existingCanonical.isEmpty() )
-    {
-      existingCanonical = QFileInfo( dir.path() ).absoluteFilePath();
-      if ( existingCanonical.isEmpty() )
-        return false;
-    }
-
-    // Rebuild the target path from existing directories
-    QDir rebuiltDir( existingCanonical );
-    for ( const QString &segment : pendingSegments )
-    {
-      //cppcheck-suppress ignoredReturnValue
-      ( void ) rebuiltDir.cd( segment );
-    }
-
-    targetCanonical = rebuiltDir.absoluteFilePath( targetInfo.fileName() );
+    currentPath = parentPath;
   }
 
   // Normalize path separators
-  projectDirCanonical = QDir::fromNativeSeparators( projectDirCanonical );
-  targetCanonical = QDir::fromNativeSeparators( targetCanonical );
+  projectDir = QDir::fromNativeSeparators( projectDir );
+  targetFilePath = QDir::fromNativeSeparators( targetFilePath );
 
   // Normalize paths for Windows (case-insensitive check)
 #ifdef Q_OS_WIN
-  projectDirCanonical = projectDirCanonical.toLower();
-  targetCanonical = targetCanonical.toLower();
+  projectDir = projectDir.toLower();
+  targetFilePath = targetFilePath.toLower();
 #endif
 
   // Check if the target path is equal to or within the project directory
-  bool result = targetCanonical == projectDirCanonical || targetCanonical.startsWith( projectDirCanonical + "/" );
+  bool result = targetFilePath == projectDir || targetFilePath.startsWith( projectDir + "/" );
 
   return result;
 }
