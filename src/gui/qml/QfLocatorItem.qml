@@ -14,6 +14,7 @@ Item {
 
   property QfLocatorModelSuperBridge locatorBridge
 
+  property bool showCodeReader: true
   property bool showAvailableSearchDescription: true
   property bool searchFieldVisible: searchField.visible
   property alias locatorFiltersModel: locatorFilters
@@ -44,7 +45,7 @@ Item {
       }
       PropertyChanges {
         target: codeReaderButton
-        visible: true
+        visible: showCodeReader
       }
       PropertyChanges {
         target: clearButton
@@ -494,7 +495,7 @@ Item {
             anchors.right: parent.right
             anchors.leftMargin: 5
             anchors.rightMargin: 5
-            text: locatorBridge.getLocatorModelDescription(index)
+            text: 'xxx' + locatorBridge.getLocatorModelDescription(index)
             font: QfTheme.resultFont
             color: QfTheme.secondaryTextColor
             wrapMode: Text.WordWrap
