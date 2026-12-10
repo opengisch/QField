@@ -41,19 +41,23 @@ ListView {
     MouseArea {
       id: mouseArea
       anchors.fill: parent
-      enabled: markupLegend.isInteractive
       acceptedButtons: Qt.LeftButton | Qt.RightButton
       onClicked: mouse => {
-        if (allowActiveCollectionChange) {
-          markupLegend.activeCollection = collection;
+        if (!markupLegend.isInteractive || !markupLegend.allowActiveCollectionChange) {
+          return;
         }
+        markupLegend.activeCollection = collection;
       }
       onDoubleClicked: {
         openProperties(collection);
       }
-
       onPressAndHold: {
         openProperties(collection);
+      }
+      onReleased: mouse => {
+        if (mouse.button === Qt.RightButton) {
+          pressAndHold(mouse);
+        }
       }
     }
 

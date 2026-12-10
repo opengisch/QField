@@ -37,10 +37,9 @@ ListView {
     MouseArea {
       id: mouseArea
       anchors.fill: parent
-      enabled: legend.isInteractive
       acceptedButtons: Qt.LeftButton | Qt.RightButton
       onClicked: mouse => {
-        if (!allowActiveLayerChange) {
+        if (!legend.isInteractive || !legend.allowActiveLayerChange) {
           return;
         }
         if (!projectInfo.insertRights) {
@@ -55,15 +54,12 @@ ListView {
         activeLayer = VectorLayerPointer;
         projectInfo.activeLayer = VectorLayerPointer;
       }
-
       onDoubleClicked: {
         openProperties(index);
       }
-
       onPressAndHold: {
         openProperties(index);
       }
-
       onReleased: mouse => {
         if (mouse.button === Qt.RightButton) {
           pressAndHold(mouse);
