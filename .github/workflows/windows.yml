@@ -277,7 +277,6 @@ jobs:
 
   store_v440_diagnostics:
     name: one-off Store submission (4.4.0)
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/oneoff/store-v4.4.0-diagnostics'
     runs-on: windows-2022
     timeout-minutes: 35
     steps:
