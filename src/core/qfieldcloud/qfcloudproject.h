@@ -389,7 +389,7 @@ class QfCloudProject : public QObject
     void cancelDownload();
 
     //! Refreshes the project's detailed data from the server (e.g. user role, teams) for the given \a reason.
-    void refreshData( ProjectRefreshReason reason );
+    Q_INVOKABLE void refreshData( ProjectRefreshReason reason );
 
     Q_INVOKABLE void push( bool shouldDownloadUpdates );
 
