@@ -1608,13 +1608,40 @@ QfCloudError::ErrorCode QfCloudError::stringToQfcCode( const QString &string )
   {
     return ErrorCode::PermissionDeniedPlanInsufficient;
   }
+  else if ( string.compare( QStringLiteral( "not_authenticated" ) ) == 0 )
+  {
+    return ErrorCode::NotAuthenticated;
+  }
+  else if ( string.compare( QStringLiteral( "authentication_failed" ) ) == 0 )
+  {
+    return ErrorCode::AuthenticationFailed;
+  }
+  else if ( string.compare( QStringLiteral( "token_authentication_failed" ) ) == 0 )
+  {
+    return ErrorCode::TokenAuthenticationFailed;
+  }
+  else if ( string.compare( QStringLiteral( "too_many_failed_login_attempts" ) ) == 0 )
+  {
+    return ErrorCode::TooManyFailedLoginAttempts;
+  }
+  else if ( string.compare( QStringLiteral( "permission_denied" ) ) == 0 )
+  {
+    return ErrorCode::PermissionDenied;
+  }
+  else if ( string.compare( QStringLiteral( "multiple_contents" ) ) == 0 )
+  {
+    return ErrorCode::MultipleContents;
+  }
+  else if ( string.compare( QStringLiteral( "restricted_project_modification" ) ) == 0 )
+  {
+    return ErrorCode::RestrictedProjectModification;
+  }
 
   return ErrorCode::UnknownError;
 }
 
 QMap<QfCloudError::ErrorCode, QString> QfCloudError::sErrors = QMap<QfCloudError::ErrorCode, QString>(
-  {
-    { ErrorCode::UnknownError, QObject::tr( "Unknown QFieldCloud error" ) },
+  { { ErrorCode::UnknownError, QObject::tr( "Unknown QFieldCloud error" ) },
     { ErrorCode::StatusNotOk, QObject::tr( "Status not ok" ) },
     { ErrorCode::EmptyContent, QObject::tr( "Empty content" ) },
     { ErrorCode::ObjectNotFound, QObject::tr( "Object not found" ) },
@@ -1628,4 +1655,10 @@ QMap<QfCloudError::ErrorCode, QString> QfCloudError::sErrors = QMap<QfCloudError
     { ErrorCode::QgisCannotOpenProject, QObject::tr( "QGIS is unable to open the project" ) },
     { ErrorCode::OverQuota, QObject::tr( "The project owner's available storage is full" ) },
     { ErrorCode::PermissionDeniedPlanInsufficient, QObject::tr( "The project owner's subscription plan is insufficient" ) },
-  } );
+    { ErrorCode::NotAuthenticated, QObject::tr( "Not authenticated" ) },
+    { ErrorCode::AuthenticationFailed, QObject::tr( "Authentication failed" ) },
+    { ErrorCode::TokenAuthenticationFailed, QObject::tr( "Token authentication failed" ) },
+    { ErrorCode::TooManyFailedLoginAttempts, QObject::tr( "Too many failed login attempts" ) },
+    { ErrorCode::PermissionDenied, QObject::tr( "Permission denied" ) },
+    { ErrorCode::MultipleContents, QObject::tr( "Multiple contents" ) },
+    { ErrorCode::RestrictedProjectModification, QObject::tr( "Restricted project modification" ) } } );

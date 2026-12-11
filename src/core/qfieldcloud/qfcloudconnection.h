@@ -94,6 +94,13 @@ class QfCloudError
       QgisCannotOpenProject,
       OverQuota,
       PermissionDeniedPlanInsufficient,
+      NotAuthenticated,
+      AuthenticationFailed,
+      TokenAuthenticationFailed,
+      TooManyFailedLoginAttempts,
+      PermissionDenied,
+      MultipleContents,
+      RestrictedProjectModification,
     };
     Q_ENUM( ErrorCode )
 
