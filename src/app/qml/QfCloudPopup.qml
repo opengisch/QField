@@ -1070,11 +1070,21 @@ Popup {
       if (projectId === cloudProjectsModel.currentProjectId && !isDownloadingProject) {
         popup.isSynchronizing = false;
       }
-      transferError.hasError = hasError;
-      if (transferError.visible) {
-        transferError.titleText = error.category !== "" ? error.category : error.message;
-        transferError.detailsText = error.rawMessage;
-        transferError.externalLink = error.documentationLink;
+
+      if (hasError) {
+        if (error.qfcCode === QfCloudError.ErrorCode.ObjectNotFound) {
+          transferError.hasError = false;
+          displayToast(qsTr("The project was not found or could not be access remotely"), 'error');
+          return;
+        }
+        transferError.hasError = true;
+        if (transferError.visible) {
+          transferError.titleText = error.category !== "" ? error.category : error.message;
+          transferError.detailsText = error.rawMessage;
+          transferError.externalLink = error.documentationLink;
+        }
+      } else {
+        transferError.hasError = false;
       }
     }
 
@@ -1086,18 +1096,18 @@ Popup {
         if (error.qfcCode === QfCloudError.ErrorCode.OverQuota) {
           // Let the storage meter and the toast message inviting users to upgrade subscription
           transferError.hasError = false;
-          if (transferError.visible) {
-            transferError.detailsText = "";
-          }
         } else {
-          transferError.hasError = hasError;
+          transferError.hasError = true;
           if (transferError.visible) {
             transferError.titleText = error.category !== "" ? error.category : error.message;
             transferError.detailsText = error.rawMessage;
             transferError.externalLink = error.documentationLink;
           }
         }
+      } else {
+        transferError.hasError = false;
       }
+
       const cloudProject = cloudProjectsModel.findProject(projectId);
       if (cloudProject.packagedLayerErrors.length !== 0) {
         cloudPackageLayersFeedback.packagedLayersListViewModel = cloudProject.packagedLayerErrors;
