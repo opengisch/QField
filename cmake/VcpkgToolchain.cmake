@@ -58,7 +58,7 @@ endif()
 
 if(${VCPKG_TARGET_TRIPLET} MATCHES "emscripten")
   set(VCPKG_CHAINLOAD_TOOLCHAIN_FILE "${CMAKE_CURRENT_LIST_DIR}/EmscriptenToolchain.cmake")
-  set(VCPKG_C_FLAGS "-pthread -fwasm-exceptions -sSUPPORT_LONGJMP=wasm")
+  set(VCPKG_C_FLAGS "-pthread -fwasm-exceptions -sSUPPORT_LONGJMP=wasm -D_LIBCPP_KEEP_TRANSITIVE_INCLUDES_LLVM23")
   set(VCPKG_CXX_FLAGS "${VCPKG_C_FLAGS}")
 endif()
 

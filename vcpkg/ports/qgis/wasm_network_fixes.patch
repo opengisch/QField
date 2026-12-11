@@ -1,0 +1,98 @@
+diff --git a/src/core/network/qgsblockingnetworkrequest.cpp b/src/core/network/qgsblockingnetworkrequest.cpp
+index 2295e1a9c2e..04e351dcaeb 100644
+--- a/src/core/network/qgsblockingnetworkrequest.cpp
++++ b/src/core/network/qgsblockingnetworkrequest.cpp
+@@ -190,15 +190,24 @@ QgsBlockingNetworkRequest::ErrorCode QgsBlockingNetworkRequest::doRequest( Qgis:
+   bool threadFinished = false;
+   bool success = false;
+ 
+-  const bool requestMadeFromMainThread = QThread::currentThread() == QApplication::instance()->thread();
++#ifdef __EMSCRIPTEN__
++  // On WebAssembly the browser performs the request on the main thread, so a main thread blocked
++  // waiting for a downloader thread would deadlock. Instead the request is run inline: the nested
++  // event loop yields to the browser (JSPI/Asyncify) until the reply has finished.
++  const bool useDownloaderThread = false;
++#else
++  const bool useDownloaderThread = QThread::currentThread() == QApplication::instance()->thread();
++#endif
+ 
+   if ( mFeedback )
+     connect( mFeedback, &QgsFeedback::canceled, this, &QgsBlockingNetworkRequest::abort );
+ 
+-  const std::function<void()> downloaderFunction = [this, request, &waitConditionMutex, &authRequestBufferNotEmpty, &threadFinished, &success, requestMadeFromMainThread]() {
++  const std::function<void()> downloaderFunction = [this, request, &waitConditionMutex, &authRequestBufferNotEmpty, &threadFinished, &success, useDownloaderThread]() {
++#ifndef __EMSCRIPTEN__
+     // this function will always be run in worker threads -- either the blocking call is being made in a worker thread,
+     // or the blocking call has been made from the main thread and we've fired up a new thread for this function
+     Q_ASSERT( QThread::currentThread() != QgsApplication::instance()->thread() );
++#endif
+ 
+     QgsNetworkAccessManager::instance( Qt::DirectConnection );
+ 
+@@ -217,7 +226,7 @@ QgsBlockingNetworkRequest::ErrorCode QgsBlockingNetworkRequest::doRequest( Qgis:
+       {
+         QgsMessageLog::logMessage( mErrorMessage, tr( "Network" ) );
+       }
+-      if ( requestMadeFromMainThread )
++      if ( useDownloaderThread )
+         authRequestBufferNotEmpty.wakeAll();
+       success = false;
+     }
+@@ -249,7 +258,7 @@ QgsBlockingNetworkRequest::ErrorCode QgsBlockingNetworkRequest::doRequest( Qgis:
+       QMetaObject::Connection sslErrorsConnection;
+ #endif
+ 
+-      if ( requestMadeFromMainThread )
++      if ( useDownloaderThread )
+       {
+         authRequestConnection = connect( QgsNetworkAccessManager::instance(), &QgsNetworkAccessManager::authRequestOccurred, this, resumeMainThread, Qt::DirectConnection );
+         proxyAuthenticationConnection = connect( QgsNetworkAccessManager::instance(), &QgsNetworkAccessManager::proxyAuthenticationRequired, this, resumeMainThread, Qt::DirectConnection );
+@@ -266,7 +275,7 @@ QgsBlockingNetworkRequest::ErrorCode QgsBlockingNetworkRequest::doRequest( Qgis:
+       connect( this, &QgsBlockingNetworkRequest::finished, &loop, &QEventLoop::quit, Qt::DirectConnection );
+       loop.exec();
+ 
+-      if ( requestMadeFromMainThread )
++      if ( useDownloaderThread )
+       {
+         // event loop exited - need to disconnect as to not leave functor hanging to receive signals in future
+         disconnect( authRequestConnection );
+@@ -277,7 +286,7 @@ QgsBlockingNetworkRequest::ErrorCode QgsBlockingNetworkRequest::doRequest( Qgis:
+       }
+     }
+ 
+-    if ( requestMadeFromMainThread )
++    if ( useDownloaderThread )
+     {
+       waitConditionMutex.lock();
+       threadFinished = true;
+@@ -286,7 +295,7 @@ QgsBlockingNetworkRequest::ErrorCode QgsBlockingNetworkRequest::doRequest( Qgis:
+     }
+   };
+ 
+-  if ( requestMadeFromMainThread )
++  if ( useDownloaderThread )
+   {
+     auto downloaderThread = std::make_unique<DownloaderThread>( downloaderFunction );
+     downloaderThread->start();
+diff --git a/src/core/network/qgsnetworkaccessmanager.cpp b/src/core/network/qgsnetworkaccessmanager.cpp
+index a7f152279a0..3bf49d829a0 100644
+--- a/src/core/network/qgsnetworkaccessmanager.cpp
++++ b/src/core/network/qgsnetworkaccessmanager.cpp
+@@ -343,6 +343,9 @@ QNetworkReply *QgsNetworkAccessManager::createRequest( QNetworkAccessManager::Op
+   // copy request so we can modify it
+   QNetworkRequest modifiedRequest( req );
+ 
++#ifndef __EMSCRIPTEN__
++  // on WebAssembly the browser sets the User-Agent: setting it is either refused or, as a header that is
++  // not CORS-safelisted, turns every request into a CORS preflight that most servers reject
+   constexpr QNetworkRequest::Attribute attrSuffix = static_cast< QNetworkRequest::Attribute >( QgsNetworkRequestParameters::AttributeUserAgentSuffix );
+   const QVariant userAgentCustomSuffix = modifiedRequest.attribute( attrSuffix );
+ 
+@@ -353,6 +356,7 @@ QNetworkReply *QgsNetworkAccessManager::createRequest( QNetworkAccessManager::Op
+   }
+ 
+   modifiedRequest.setRawHeader( "User-Agent", userAgent.toLatin1() );
++#endif
+ 
+ #ifndef QT_NO_SSL
+   const bool ishttps = modifiedRequest.url().scheme().compare( "https"_L1, Qt::CaseInsensitive ) == 0;

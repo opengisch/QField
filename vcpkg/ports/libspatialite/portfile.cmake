@@ -18,6 +18,20 @@ vcpkg_extract_source_archive(SOURCE_PATH
         libxml2-no-http.diff
 )
 
+if(VCPKG_TARGET_IS_EMSCRIPTEN)
+    # Don't build mod_spatialite. In a static-only build libfoo.la and its loadable
+    # extension twin foo.la both archive to .libs/libfoo.a, and the last one wins.
+    # https://github.com/qgis/qgis-js/blob/0bbc1f7319c928e2720ad5250e601ddadf432de1/build/vcpkg-ports/libspatialite/portfile.cmake#L21-L30
+    vcpkg_replace_string("${SOURCE_PATH}/src/Makefile.am"
+        "lib_LTLIBRARIES = libspatialite.la mod_spatialite.la" "lib_LTLIBRARIES = libspatialite.la")
+    file(GLOB spatialite_makefiles "${SOURCE_PATH}/src/*/Makefile.am")
+    foreach(makefile IN LISTS spatialite_makefiles)
+        vcpkg_replace_string("${makefile}"
+            "noinst_LTLIBRARIES = lib([a-z0-9_]+)\\.la [a-z0-9_]+\\.la" "noinst_LTLIBRARIES = lib\\1.la"
+            REGEX IGNORE_UNCHANGED)
+    endforeach()
+endif()
+
 vcpkg_check_features(OUT_FEATURE_OPTIONS unused
     FEATURES
         gcp             ENABLE_GCP
