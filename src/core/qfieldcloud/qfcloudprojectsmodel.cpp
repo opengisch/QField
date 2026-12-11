@@ -136,11 +136,14 @@ void QfCloudProjectsModel::setCurrentProjectId( const QString &currentProjectId 
 
   if ( mCurrentProject )
   {
-    // Refresh the opened project's details. The /projects/ list endpoint no longer
-    // carries the full details (e.g. the user's team affiliation), so opening a project
-    // must fetch its detailed data to be up to date. When the refresh completes with
-    // updated teams, the userTeamsChanged connection re-injects the cloud_teams variable.
-    mCurrentProject->refreshData( QfCloudProject::ProjectRefreshReason::ProjectOpened );
+    if ( mCloudConnection && mCloudConnection->isReachable() )
+    {
+      // Refresh the opened project's details. The /projects/ list endpoint no longer
+      // carries the full details (e.g. the user's team affiliation), so opening a project
+      // must fetch its detailed data to be up to date. When the refresh completes with
+      // updated teams, the userTeamsChanged connection re-injects the cloud_teams variable.
+      mCurrentProject->refreshData( QfCloudProject::ProjectRefreshReason::ProjectOpened );
+    }
   }
 
   if ( mLayerObserver )
@@ -494,7 +497,7 @@ void QfCloudProjectsModel::projectPush( const QString &projectId, const bool sho
   {
     mCloudConnection->queueProjectPush( projectId );
     emit warning( tr( "Network is not currently active. "
-                      "We will push the changes automatically once you are back online." ) );
+                      "We will upload the changes automatically once you are back online." ) );
     return;
   }
 

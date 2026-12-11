@@ -5199,8 +5199,6 @@ ApplicationWindow {
         }
         if (cloudConnection.status === QfCloudConnection.LoggedIn) {
           projectInfo.cloudUserInformation = cloudConnection.userInformation;
-          // Refresh cloud project details
-          cloudProjectsModel.appendProject(cloudProjectId);
         } else {
           projectInfo.restoreCloudUserInformation();
         }
@@ -5515,10 +5513,13 @@ ApplicationWindow {
     }
 
     onIsReachableChanged: {
-      if (cloudConnection.isReachable && cloudConnection.status === QfCloudConnection.Disconnected) {
-        const cloudProjectId = QfCloudUtils.getProjectId(qgisProject.fileName);
-        if (cloudProjectId) {
-          cloudConnection.login();
+      if (cloudConnection.isReachable) {
+        if (cloudProjectsModel.currentProject) {
+          if (cloudConnection.status === QfCloudConnection.LoggedIn) {
+            cloudProjectsModel.currentProject.refreshData(QfCloudProject.ProjectRefreshReason.ProjectOpened);
+          } else if (cloudConnection.status === QfCloudConnection.Disconnected) {
+            cloudConnection.login();
+          }
         }
       }
     }

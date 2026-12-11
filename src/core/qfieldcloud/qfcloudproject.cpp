@@ -2230,6 +2230,7 @@ void QfCloudProject::refreshData( ProjectRefreshReason reason )
       return;
     }
 
+    setCheckout( mLocalPath.isEmpty() ? ProjectCheckout::RemoteCheckout : ProjectCheckout::LocalAndRemoteCheckout );
     setName( projectData.value( "name" ).toString() );
     setOwner( projectData.value( "owner" ).toString() );
     setDescription( projectData.value( "description" ).toString() );
