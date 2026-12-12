@@ -81,6 +81,8 @@ void initGraphics()
 void initAuthManager( QgsAuthManager *authManager )
 {
 #if !defined( Q_OS_LINUX ) && !defined( Q_OS_WASM )
+  QgsAuthManager::settingsKeyNameBaseForPasswordHelper->setValue( Qfield::appName );
+
   if ( authManager->verifyMasterPassword( QStringLiteral( "qfield" ) ) )
   {
     // migrating authentication database
@@ -101,14 +103,38 @@ void initAuthManager( QgsAuthManager *authManager )
     authManager->passwordHelperSync();
   }
 
+  authManager->setPasswordHelperEnabled( true );
   if ( !authManager->masterPasswordHashInDatabase() )
   {
+    qInfo() << "Authentication master password created and stored in the system keychain";
     // if no master password set by user yet, just generate a new one and store it in the system keychain
     authManager->createAndStoreRandomMasterPasswordInKeyChain();
   }
+  else
+  {
+    if ( authManager->verifyStoredPasswordHelperPassword() )
+    {
+      qInfo() << "Authentication database successfully accessed using the password stored in the system keychain";
+    }
+    else
+    {
+      qInfo() << "Authentication database erased due to invalid password stored in the system keychain";
+      authManager->eraseAuthenticationDatabase( false );
+      authManager->createAndStoreRandomMasterPasswordInKeyChain();
+    }
+  }
 #else
   authManager->setPasswordHelperEnabled( false );
-  authManager->setMasterPassword( QStringLiteral( "qfield" ) );
+  if ( authManager->setMasterPassword( QStringLiteral( "qfield" ), true ) )
+  {
+    qInfo() << "Authentication database successfully accessed using static password";
+  }
+  else
+  {
+    qInfo() << "Authentication database erased due to invalid password using static password";
+    authManager->eraseAuthenticationDatabase( false );
+    authManager->setMasterPassword( QStringLiteral( "qfield" ) );
+  }
 #endif
 }
 
