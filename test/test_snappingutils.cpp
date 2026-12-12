@@ -138,6 +138,18 @@ TEST_CASE( "SnappingUtils Properties" )
     REQUIRE( snappingUtils.currentLayer() == lines.get() );
     REQUIRE( snappingUtils.inputCoordinate() == QPointF( 20, 20 ) );
   }
+
+  SECTION( "EnablingWithoutMapSettings" )
+  {
+    QfSnappingUtils snappingUtils;
+    QSignalSpy snappingResultSpy( &snappingUtils, &QfSnappingUtils::snappingResultChanged );
+
+    snappingUtils.setInputCoordinate( QPointF( 53, 90 ) );
+    snappingUtils.setEnabled( true );
+
+    REQUIRE( snappingResultSpy.count() == 2 );
+    REQUIRE_FALSE( snappingUtils.snappingResult().isValid() );
+  }
 }
 
 TEST_CASE( "SnappingUtils" )
@@ -193,6 +205,12 @@ TEST_CASE( "SnappingUtils" )
     REQUIRE( result.point().asWkt() == QStringLiteral( "Point (30 10)" ) );
     REQUIRE( result.distance() == 3 );
     REQUIRE( result.vertexIndex() == 0 );
+
+    QgsPoint first;
+    QgsPoint second;
+    result.edgePoints( first, second );
+    REQUIRE( first.asWkt() == QStringLiteral( "Point (10 10)" ) );
+    REQUIRE( second.asWkt() == QStringLiteral( "Point (50 10)" ) );
   }
 
   SECTION( "ToleranceLimit" )
@@ -242,6 +260,39 @@ TEST_CASE( "SnappingUtils" )
     QSignalSpy snappingResultSpy( &snappingUtils, &QfSnappingUtils::snappingResultChanged );
     mapSettings.setLayers( {} );
 
+    REQUIRE( snappingResultSpy.count() == 1 );
+    REQUIRE_FALSE( snappingUtils.snappingResult().isValid() );
+  }
+
+  SECTION( "ReplacingMapSettingsIgnoresPrevious" )
+  {
+    snappingUtils.setEnabled( true );
+    snappingUtils.setInputCoordinate( QPointF( 53, 90 ) );
+
+    QgsQuickMapSettings otherMapSettings;
+    snappingUtils.setMapSettings( &otherMapSettings );
+
+    QSignalSpy snappingResultSpy( &snappingUtils, &QfSnappingUtils::snappingResultChanged );
+    mapSettings.setExtent( QgsRectangle( 20, 0, 120, 100 ) );
+    REQUIRE( snappingResultSpy.count() == 0 );
+
+    setupMapSettings( otherMapSettings, { lines.get() } );
+    REQUIRE( snappingResultSpy.count() == 3 );
+    REQUIRE( snappingUtils.snappingResult().point().asWkt() == QStringLiteral( "Point (50 10)" ) );
+  }
+
+  SECTION( "ClearingMapSettingsStopsSnapping" )
+  {
+    snappingUtils.setEnabled( true );
+    snappingUtils.setInputCoordinate( QPointF( 53, 90 ) );
+    REQUIRE( snappingUtils.snappingResult().isValid() );
+
+    QSignalSpy snappingResultSpy( &snappingUtils, &QfSnappingUtils::snappingResultChanged );
+    snappingUtils.setMapSettings( nullptr );
+    mapSettings.setExtent( QgsRectangle( 20, 0, 120, 100 ) );
+    REQUIRE( snappingResultSpy.count() == 0 );
+
+    snappingUtils.setInputCoordinate( QPointF( 52, 90 ) );
     REQUIRE( snappingResultSpy.count() == 1 );
     REQUIRE_FALSE( snappingUtils.snappingResult().isValid() );
   }
@@ -359,6 +410,20 @@ TEST_CASE( "SnappingUtils ZM" )
 
     REQUIRE( snappingUtils.snappingResult().type() == QfSnappingResult::Edge );
     REQUIRE( snappingUtils.snappingResult().point().asWkt() == QStringLiteral( "Point (30 10)" ) );
+  }
+
+  SECTION( "LineEndpointKeepsZAndM" )
+  {
+    snappingUtils.setConfig( snappingConfig( Qgis::SnappingMode::AllLayers, Qgis::SnappingType::LineEndpoint ) );
+    snappingUtils.setCurrentLayer( lines.get() );
+
+    snappingUtils.setInputCoordinate( QPointF( 52, 90 ) );
+    REQUIRE_FALSE( snappingUtils.snappingResult().isValid() );
+
+    snappingUtils.setInputCoordinate( QPointF( 52, 60 ) );
+    REQUIRE( snappingUtils.snappingResult().type() == QfSnappingResult::LineEndpoint );
+    REQUIRE( snappingUtils.snappingResult().point().asWkt() == QStringLiteral( "Point ZM (50 40 3 300)" ) );
+    REQUIRE( snappingUtils.snappingResult().vertexIndex() == 2 );
   }
 
   SECTION( "CurrentLayerDecidesDimensions" )

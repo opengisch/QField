@@ -59,17 +59,30 @@ TEST_CASE( "SnappingResult" )
     REQUIRE( result.vertexIndex() == 1 );
     REQUIRE( result.layer() == layer.get() );
     REQUIRE( result.featureId() == 7 );
+
+    QgsPoint first;
+    QgsPoint second;
+    result.edgePoints( first, second );
+    REQUIRE( first.isEmpty() );
+    REQUIRE( second.isEmpty() );
   }
 
   SECTION( "FromEdgeMatch" )
   {
-    const QgsPointLocator::Match match( QgsPointLocator::Edge, layer.get(), 7, 3, QgsPointXY( 30, 10 ), 0 );
+    QgsPointXY edge[2] = { QgsPointXY( 10, 10 ), QgsPointXY( 50, 10 ) };
+    const QgsPointLocator::Match match( QgsPointLocator::Edge, layer.get(), 7, 3, QgsPointXY( 30, 10 ), 0, edge );
     const QfSnappingResult result( match );
     REQUIRE( result.type() == QfSnappingResult::Edge );
     REQUIRE( result.hasEdge() );
     REQUIRE_FALSE( result.hasVertex() );
     REQUIRE( result.point().asWkt() == QStringLiteral( "Point (30 10)" ) );
     REQUIRE( result.vertexIndex() == 0 );
+
+    QgsPoint first;
+    QgsPoint second;
+    result.edgePoints( first, second );
+    REQUIRE( first.asWkt() == QStringLiteral( "Point (10 10)" ) );
+    REQUIRE( second.asWkt() == QStringLiteral( "Point (50 10)" ) );
   }
 
   SECTION( "FromAreaMatch" )
@@ -87,6 +100,15 @@ TEST_CASE( "SnappingResult" )
     const QfSnappingResult result( ( QgsPointLocator::Match() ) );
     REQUIRE( result.type() == QfSnappingResult::Invalid );
     REQUIRE_FALSE( result.isValid() );
+  }
+
+  SECTION( "TypesFollowPointLocator" )
+  {
+    const QgsPointXY point( 30, 20 );
+    REQUIRE( QfSnappingResult( QgsPointLocator::Match( QgsPointLocator::Centroid, layer.get(), 7, 0, point ) ).type() == QfSnappingResult::Centroid );
+    REQUIRE( QfSnappingResult( QgsPointLocator::Match( QgsPointLocator::MiddleOfSegment, layer.get(), 7, 0, point ) ).type() == QfSnappingResult::MiddleOfSegment );
+    REQUIRE( QfSnappingResult( QgsPointLocator::Match( QgsPointLocator::LineEndpoint, layer.get(), 7, 0, point ) ).type() == QfSnappingResult::LineEndpoint );
+    REQUIRE( QfSnappingResult( QgsPointLocator::Match( QgsPointLocator::All, layer.get(), 7, 0, point ) ).type() == QfSnappingResult::All );
   }
 
   SECTION( "SetPointKeepsMatchDetails" )
@@ -131,5 +153,9 @@ TEST_CASE( "SnappingResult" )
     REQUIRE( result != QfSnappingResult( QfSnappingResult::Vertex, layer.get(), 7, 3, QgsPoint( 50, 10 ), 1 ) );
     REQUIRE( result != QfSnappingResult( QfSnappingResult::Vertex, layer.get(), 7, 2.5, QgsPoint( 50, 11 ), 1 ) );
     REQUIRE( result != QfSnappingResult( QfSnappingResult::Vertex, layer.get(), 7, 2.5, QgsPoint( 50, 10 ), 2 ) );
+
+    const QgsPoint edge[2] = { QgsPoint( 10, 10 ), QgsPoint( 50, 10 ) };
+    REQUIRE( result != QfSnappingResult( QfSnappingResult::Vertex, layer.get(), 7, 2.5, QgsPoint( 50, 10 ), 1, edge ) );
+    REQUIRE( QfSnappingResult() == QfSnappingResult() );
   }
 }
