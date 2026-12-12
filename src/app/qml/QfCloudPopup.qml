@@ -1074,7 +1074,7 @@ Popup {
       if (hasError) {
         if (error.qfcCode === QfCloudError.ErrorCode.ObjectNotFound) {
           transferError.hasError = false;
-          displayToast(qsTr("The project was not found or could not be access remotely"), 'error');
+          displayToast(qsTr("The project was not found or could not be accessed remotely"), 'error');
           return;
         }
         transferError.hasError = true;
