@@ -21,8 +21,9 @@
 
 #include <ExternalAccessory/ExternalAccessory.h>
 
+static NSString *const sEmlidNmeaProtocol = @"com.emlid.nmea";
 static NSString *const sBadElfProtocol = @"com.bad-elf.gnss";
-static NSArray<NSString *> *const sNmeaProtocols = @[@"com.emlid.nmea", sBadElfProtocol];
+static NSArray<NSString *> *const sNmeaProtocols = @[sEmlidNmeaProtocol, sBadElfProtocol];
 
 // Bad Elf receivers wait for this message before streaming NMEA sentences, see
 // https://github.com/BadElf/gps-sdk/wiki/Integration-Guide:-iOS-&-iPadOS
@@ -184,6 +185,11 @@ void QfExternalAccessoryReceiver::openSession()
 
 void QfExternalAccessoryReceiver::closeSession()
 {
+  if ( !mSession->session )
+  {
+    return;
+  }
+
   NSStream *streams[] = { mSession->session.inputStream, mSession->outputStream };
   for ( NSStream *stream : streams )
   {
