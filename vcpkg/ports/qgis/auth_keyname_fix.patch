@@ -1,0 +1,80 @@
+From 289df99c9f8f1178d4d25b586bb9edea8110d27e Mon Sep 17 00:00:00 2001
+From: Mathieu Pellerin <nirvn.asia@gmail.com>
+Date: Thu, 10 Dec 2026 16:06:00 +0700
+Subject: [PATCH] [auth] Avoid keychain name clashes between multiple consumers
+ of the authentication manager
+
+---
+ .../PyQt6/core/auto_generated/auth/qgsauthmanager.sip.in | 3 ---
+ src/core/auth/qgsauthmanager.cpp                         | 9 ++++++++-
+ src/core/auth/qgsauthmanager.h                           | 5 ++---
+ 3 files changed, 10 insertions(+), 7 deletions(-)
+
+diff --git a/python/PyQt6/core/auto_generated/auth/qgsauthmanager.sip.in b/python/PyQt6/core/auto_generated/auth/qgsauthmanager.sip.in
+index c55391c33568..b44c6c701a7b 100644
+--- a/python/PyQt6/core/auto_generated/auth/qgsauthmanager.sip.in
++++ b/python/PyQt6/core/auto_generated/auth/qgsauthmanager.sip.in
+@@ -29,9 +29,6 @@ rather accessed through :py:func:`QgsApplication.authManager()`.
+ %End
+   public:
+ 
+-
+-
+-
+     enum MessageLevel /BaseType=IntEnum/
+     {
+       INFO,
+diff --git a/src/core/auth/qgsauthmanager.cpp b/src/core/auth/qgsauthmanager.cpp
+index 254af9564925..e07999b9cba8 100644
+--- a/src/core/auth/qgsauthmanager.cpp
++++ b/src/core/auth/qgsauthmanager.cpp
+@@ -78,6 +78,8 @@ const QString QgsAuthManager::AUTH_CFG_REGEX = u"authcfg=([a-z]|[A-Z]|[0-9]){7}"
+ const QLatin1String QgsAuthManager::AUTH_PASSWORD_HELPER_KEY_NAME_BASE( "QGIS-Master-Password" );
+ const QLatin1String QgsAuthManager::AUTH_PASSWORD_HELPER_FOLDER_NAME( "QGIS" );
+ 
++const QgsSettingsEntryString *QgsAuthManager::settingsKeyNameBaseForPasswordHelper
++  = new QgsSettingsEntryString( u"key-name-base-for-keychain"_s, QgsSettingsTree::sTreeAuthentication, QgsAuthManager::AUTH_PASSWORD_HELPER_KEY_NAME_BASE, u"The key name base used when storing password in the system keychain."_s );
+ const QgsSettingsEntryBool *QgsAuthManager::settingsGenerateRandomPasswordForPasswordHelper
+   = new QgsSettingsEntryBool( u"generate-random-password-for-keychain"_s, QgsSettingsTree::sTreeAuthentication, true, u"Whether a random password should be automatically generated for the authentication database and stored in the system keychain."_s );
+ const QgsSettingsEntryBool *QgsAuthManager::settingsUsingGeneratedRandomPassword
+@@ -4748,7 +4750,12 @@ QString QgsAuthManager::authPasswordHelperKeyName() const
+   }
+ 
+   // if not running from the default profile, ensure that a different key is used
+-  return AUTH_PASSWORD_HELPER_KEY_NAME_BASE + ( dbProfilePath.compare( "default"_L1, Qt::CaseInsensitive ) == 0 ? QString() : dbProfilePath );
++  QString keyNameBase = settingsKeyNameBaseForPasswordHelper->value().trimmed();
++  if ( keyNameBase.isEmpty() )
++  {
++    keyNameBase = AUTH_PASSWORD_HELPER_KEY_NAME_BASE;
++  }
++  return keyNameBase + ( dbProfilePath.compare( "default"_L1, Qt::CaseInsensitive ) == 0 ? QString() : dbProfilePath );
+ #else
+   return QString();
+ #endif
+diff --git a/src/core/auth/qgsauthmanager.h b/src/core/auth/qgsauthmanager.h
+index c9b8895d6a78..c0f66a89cb85 100644
+--- a/src/core/auth/qgsauthmanager.h
++++ b/src/core/auth/qgsauthmanager.h
+@@ -54,6 +54,7 @@ class QgsAuthMethodEdit;
+ class QgsAuthProvider;
+ class QgsAuthMethodMetadata;
+ class QgsSettingsEntryBool;
++class QgsSettingsEntryString;
+ class QTimer;
+ class QgsAuthConfigurationStorage;
+ class QgsAuthConfigurationStorageDb;
+@@ -72,13 +73,11 @@ class CORE_EXPORT QgsAuthManager : public QObject
+     Q_OBJECT
+ 
+   public:
++    static const QgsSettingsEntryString *settingsKeyNameBaseForPasswordHelper SIP_SKIP;
+     static const QgsSettingsEntryBool *settingsGenerateRandomPasswordForPasswordHelper SIP_SKIP;
+     static const QgsSettingsEntryBool *settingsUsingGeneratedRandomPassword SIP_SKIP;
+-
+     static const QgsSettingsEntryBool *settingsPasswordHelperInsecureFallback SIP_SKIP;
+-
+     static const QgsSettingsEntryBool *settingsUsePasswordHelper SIP_SKIP;
+-
+     static const QgsSettingsEntryBool *settingsPasswordHelperLogging SIP_SKIP;
+ 
+     //! Message log level (mirrors that of QgsMessageLog, so it can also output there)
