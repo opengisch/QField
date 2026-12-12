@@ -36,7 +36,12 @@ class QfExternalAccessoryReceiver : public QfNmeaGnssReceiver
     explicit QfExternalAccessoryReceiver( const QString &serialNumber = QString(), QObject *parent = nullptr );
     ~QfExternalAccessoryReceiver() override;
 
+    QfAbstractGnssReceiver::Capabilities capabilities() const override;
+
     static QLatin1String identifier;
+
+  public slots:
+    void onCorrectionDataReceived( const QByteArray &data ) override;
 
   private:
     void handleConnectDevice() override;
@@ -44,6 +49,7 @@ class QfExternalAccessoryReceiver : public QfNmeaGnssReceiver
 
     void openSession();
     void closeSession();
+    void writeOutputData();
 
     QString mSerialNumber;
 
