@@ -1,0 +1,227 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="classQfExternalAccessoryDeviceChooser" kind="class" language="C++" prot="public">
+    <compoundname>QfExternalAccessoryDeviceChooser</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">QtQuick::Item</basecompoundref>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classQfExternalAccessoryDeviceChooser_1aab4c463321da351a823bb677940a2d1b" prot="private" static="no" mutable="no">
+        <type>var</type>
+        <definition>var QfExternalAccessoryDeviceChooser::width</definition>
+        <argsstring></argsstring>
+        <name>width</name>
+        <qualifiedname>QfExternalAccessoryDeviceChooser::width</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/gui/qml/QfExternalAccessoryDeviceChooser.qml" line="10" column="5" bodyfile="src/gui/qml/QfExternalAccessoryDeviceChooser.qml" bodystart="10" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQfExternalAccessoryDeviceChooser_1aa9e3c08126e1601ccfc5fb35dc975564" prot="private" static="no" mutable="no">
+        <type>var</type>
+        <definition>var QfExternalAccessoryDeviceChooser::height</definition>
+        <argsstring></argsstring>
+        <name>height</name>
+        <qualifiedname>QfExternalAccessoryDeviceChooser::height</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/gui/qml/QfExternalAccessoryDeviceChooser.qml" line="11" column="5" bodyfile="src/gui/qml/QfExternalAccessoryDeviceChooser.qml" bodystart="11" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQfExternalAccessoryDeviceChooser_1ad016552f74d6b22f402930c1b207c609" prot="private" static="no" mutable="no">
+        <type>var Component</type>
+        <definition>var Component QfExternalAccessoryDeviceChooser::onCompleted</definition>
+        <argsstring></argsstring>
+        <name>onCompleted</name>
+        <qualifiedname>QfExternalAccessoryDeviceChooser::onCompleted</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/gui/qml/QfExternalAccessoryDeviceChooser.qml" line="24" column="14" bodyfile="src/gui/qml/QfExternalAccessoryDeviceChooser.qml" bodystart="24" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQfExternalAccessoryDeviceChooser_1ae7ffb84648dd5ad8b4e58a6e4912c64a" prot="private" static="no" mutable="no">
+        <type><ref refid="classQfComboBox" kindref="compound">QfComboBox</ref></type>
+        <definition>QfComboBox QfExternalAccessoryDeviceChooser::externalAccessoryComboBox</definition>
+        <argsstring></argsstring>
+        <name>externalAccessoryComboBox</name>
+        <qualifiedname>QfExternalAccessoryDeviceChooser::externalAccessoryComboBox</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/gui/qml/QfExternalAccessoryDeviceChooser.qml" line="25" column="12" bodyfile="src/gui/qml/QfExternalAccessoryDeviceChooser.qml" bodystart="25" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQfExternalAccessoryDeviceChooser_1a28b0aa32a812d8e3c5748bbcdc2f3bfe" prot="private" static="no" mutable="no">
+        <type><ref refid="classQfButton" kindref="compound">QfButton</ref></type>
+        <definition>QfButton QfExternalAccessoryDeviceChooser::refreshButton</definition>
+        <argsstring></argsstring>
+        <name>refreshButton</name>
+        <qualifiedname>QfExternalAccessoryDeviceChooser::refreshButton</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/gui/qml/QfExternalAccessoryDeviceChooser.qml" line="26" column="10" bodyfile="src/gui/qml/QfExternalAccessoryDeviceChooser.qml" bodystart="26" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQfExternalAccessoryDeviceChooser_1a46e98d87c90728f78031ee5e29a18260" prot="private" static="no" mutable="no">
+        <type>Label</type>
+        <definition>Label QfExternalAccessoryDeviceChooser::externalAccessoryName</definition>
+        <argsstring></argsstring>
+        <name>externalAccessoryName</name>
+        <qualifiedname>QfExternalAccessoryDeviceChooser::externalAccessoryName</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/gui/qml/QfExternalAccessoryDeviceChooser.qml" line="27" column="7" bodyfile="src/gui/qml/QfExternalAccessoryDeviceChooser.qml" bodystart="27" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQfExternalAccessoryDeviceChooser_1a36287fa8e8232db6386e1a8dff20646e" prot="private" static="no" mutable="no">
+        <type>Label</type>
+        <definition>Label QfExternalAccessoryDeviceChooser::externalAccessorySerialNumber</definition>
+        <argsstring></argsstring>
+        <name>externalAccessorySerialNumber</name>
+        <qualifiedname>QfExternalAccessoryDeviceChooser::externalAccessorySerialNumber</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/gui/qml/QfExternalAccessoryDeviceChooser.qml" line="28" column="7" bodyfile="src/gui/qml/QfExternalAccessoryDeviceChooser.qml" bodystart="28" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="property">
+      <memberdef kind="property" id="classQfExternalAccessoryDeviceChooser_1a956155ad50838f6a6a13d6ba854cf032" prot="public" static="no" readable="yes" writable="no" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>string</type>
+        <definition>string QfExternalAccessoryDeviceChooser::deviceName</definition>
+        <argsstring></argsstring>
+        <name>deviceName</name>
+        <qualifiedname>QfExternalAccessoryDeviceChooser::deviceName</qualifiedname>
+        <read>dummyGetter_deviceName_ignore</read>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/gui/qml/QfExternalAccessoryDeviceChooser.qml" line="14" column="1" bodyfile="src/gui/qml/QfExternalAccessoryDeviceChooser.qml" bodystart="14" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="classQfExternalAccessoryDeviceChooser_1a27faadbe679bfa105efd4cd0c02a5abf" prot="public" static="no" readable="yes" writable="no" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>string</type>
+        <definition>string QfExternalAccessoryDeviceChooser::deviceAddress</definition>
+        <argsstring></argsstring>
+        <name>deviceAddress</name>
+        <qualifiedname>QfExternalAccessoryDeviceChooser::deviceAddress</qualifiedname>
+        <read>dummyGetter_deviceAddress_ignore</read>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/gui/qml/QfExternalAccessoryDeviceChooser.qml" line="16" column="1" bodyfile="src/gui/qml/QfExternalAccessoryDeviceChooser.qml" bodystart="16" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classQfExternalAccessoryDeviceChooser_1ac7f4efbe40b7fdf0bee3a41d638c219d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QfExternalAccessoryDeviceChooser::generateName</definition>
+        <argsstring>()</argsstring>
+        <name>generateName</name>
+        <qualifiedname>QfExternalAccessoryDeviceChooser::generateName</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/gui/qml/QfExternalAccessoryDeviceChooser.qml" line="18" column="6"/>
+      </memberdef>
+      <memberdef kind="function" id="classQfExternalAccessoryDeviceChooser_1a67ee48e176153605251876a69a82c42c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QfExternalAccessoryDeviceChooser::setSettings</definition>
+        <argsstring>(settings)</argsstring>
+        <name>setSettings</name>
+        <qualifiedname>QfExternalAccessoryDeviceChooser::setSettings</qualifiedname>
+        <param>
+          <type>settings</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/gui/qml/QfExternalAccessoryDeviceChooser.qml" line="20" column="6"/>
+      </memberdef>
+      <memberdef kind="function" id="classQfExternalAccessoryDeviceChooser_1a9933729545b46d99cfc141e2ec33f3e4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QfExternalAccessoryDeviceChooser::getSettings</definition>
+        <argsstring>()</argsstring>
+        <name>getSettings</name>
+        <qualifiedname>QfExternalAccessoryDeviceChooser::getSettings</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/gui/qml/QfExternalAccessoryDeviceChooser.qml" line="22" column="6"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>QfExternalAccessoryDeviceChooser</label>
+        <link refid="classQfExternalAccessoryDeviceChooser"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>QtQuick::Item</label>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="1">
+        <label>QfExternalAccessoryDeviceChooser</label>
+        <link refid="classQfExternalAccessoryDeviceChooser"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>QtQuick::Item</label>
+      </node>
+    </collaborationgraph>
+    <location file="src/gui/qml/QfExternalAccessoryDeviceChooser.qml" line="9" column="1" bodyfile="src/gui/qml/QfExternalAccessoryDeviceChooser.qml" bodystart="9" bodyend="29"/>
+    <listofallmembers>
+      <member refid="classQfExternalAccessoryDeviceChooser_1a27faadbe679bfa105efd4cd0c02a5abf" prot="public" virt="non-virtual"><scope>QfExternalAccessoryDeviceChooser</scope><name>deviceAddress</name></member>
+      <member refid="classQfExternalAccessoryDeviceChooser_1a956155ad50838f6a6a13d6ba854cf032" prot="public" virt="non-virtual"><scope>QfExternalAccessoryDeviceChooser</scope><name>deviceName</name></member>
+      <member refid="classQfExternalAccessoryDeviceChooser_1ae7ffb84648dd5ad8b4e58a6e4912c64a" prot="private" virt="non-virtual"><scope>QfExternalAccessoryDeviceChooser</scope><name>externalAccessoryComboBox</name></member>
+      <member refid="classQfExternalAccessoryDeviceChooser_1a46e98d87c90728f78031ee5e29a18260" prot="private" virt="non-virtual"><scope>QfExternalAccessoryDeviceChooser</scope><name>externalAccessoryName</name></member>
+      <member refid="classQfExternalAccessoryDeviceChooser_1a36287fa8e8232db6386e1a8dff20646e" prot="private" virt="non-virtual"><scope>QfExternalAccessoryDeviceChooser</scope><name>externalAccessorySerialNumber</name></member>
+      <member refid="classQfExternalAccessoryDeviceChooser_1ac7f4efbe40b7fdf0bee3a41d638c219d" prot="public" virt="non-virtual"><scope>QfExternalAccessoryDeviceChooser</scope><name>generateName</name></member>
+      <member refid="classQfExternalAccessoryDeviceChooser_1a9933729545b46d99cfc141e2ec33f3e4" prot="public" virt="non-virtual"><scope>QfExternalAccessoryDeviceChooser</scope><name>getSettings</name></member>
+      <member refid="classQfExternalAccessoryDeviceChooser_1aa9e3c08126e1601ccfc5fb35dc975564" prot="private" virt="non-virtual"><scope>QfExternalAccessoryDeviceChooser</scope><name>height</name></member>
+      <member refid="classQfExternalAccessoryDeviceChooser_1ad016552f74d6b22f402930c1b207c609" prot="private" virt="non-virtual"><scope>QfExternalAccessoryDeviceChooser</scope><name>onCompleted</name></member>
+      <member refid="classQfExternalAccessoryDeviceChooser_1a28b0aa32a812d8e3c5748bbcdc2f3bfe" prot="private" virt="non-virtual"><scope>QfExternalAccessoryDeviceChooser</scope><name>refreshButton</name></member>
+      <member refid="classQfExternalAccessoryDeviceChooser_1a67ee48e176153605251876a69a82c42c" prot="public" virt="non-virtual"><scope>QfExternalAccessoryDeviceChooser</scope><name>setSettings</name></member>
+      <member refid="classQfExternalAccessoryDeviceChooser_1aab4c463321da351a823bb677940a2d1b" prot="private" virt="non-virtual"><scope>QfExternalAccessoryDeviceChooser</scope><name>width</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

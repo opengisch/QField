@@ -1,0 +1,90 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structQfExternalAccessoryModel_1_1Accessory" kind="struct" language="C++" prot="private">
+    <compoundname>QfExternalAccessoryModel::Accessory</compoundname>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structQfExternalAccessoryModel_1_1Accessory_1a57bf9bbd5d10e978c392835fc5dd84ec" prot="public" static="no" mutable="no">
+        <type>QString</type>
+        <definition>QString QfExternalAccessoryModel::Accessory::name</definition>
+        <argsstring></argsstring>
+        <name>name</name>
+        <qualifiedname>QfExternalAccessoryModel::Accessory::name</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/core/positioning/qfexternalaccessorymodel.h" line="63" column="17" bodyfile="src/core/positioning/qfexternalaccessorymodel.h" bodystart="63" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structQfExternalAccessoryModel_1_1Accessory_1abaca7a3f843b41c2a28a7300d3d7004e" prot="public" static="no" mutable="no">
+        <type>QString</type>
+        <definition>QString QfExternalAccessoryModel::Accessory::manufacturer</definition>
+        <argsstring></argsstring>
+        <name>manufacturer</name>
+        <qualifiedname>QfExternalAccessoryModel::Accessory::manufacturer</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/core/positioning/qfexternalaccessorymodel.h" line="64" column="17" bodyfile="src/core/positioning/qfexternalaccessorymodel.h" bodystart="64" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structQfExternalAccessoryModel_1_1Accessory_1a86b6f58497f571334215064f00c12b88" prot="public" static="no" mutable="no">
+        <type>QString</type>
+        <definition>QString QfExternalAccessoryModel::Accessory::modelNumber</definition>
+        <argsstring></argsstring>
+        <name>modelNumber</name>
+        <qualifiedname>QfExternalAccessoryModel::Accessory::modelNumber</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/core/positioning/qfexternalaccessorymodel.h" line="65" column="17" bodyfile="src/core/positioning/qfexternalaccessorymodel.h" bodystart="65" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structQfExternalAccessoryModel_1_1Accessory_1ac986fb3037831693e4b9885d9f5acbc0" prot="public" static="no" mutable="no">
+        <type>QString</type>
+        <definition>QString QfExternalAccessoryModel::Accessory::serialNumber</definition>
+        <argsstring></argsstring>
+        <name>serialNumber</name>
+        <qualifiedname>QfExternalAccessoryModel::Accessory::serialNumber</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/core/positioning/qfexternalaccessorymodel.h" line="66" column="17" bodyfile="src/core/positioning/qfexternalaccessorymodel.h" bodystart="66" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structQfExternalAccessoryModel_1_1Accessory_1a8c43aec40050de5b3ee8e146501050a5" prot="public" static="no" mutable="no">
+        <type>QStringList</type>
+        <definition>QStringList QfExternalAccessoryModel::Accessory::protocols</definition>
+        <argsstring></argsstring>
+        <name>protocols</name>
+        <qualifiedname>QfExternalAccessoryModel::Accessory::protocols</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/core/positioning/qfexternalaccessorymodel.h" line="67" column="21" bodyfile="src/core/positioning/qfexternalaccessorymodel.h" bodystart="67" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="src/core/positioning/qfexternalaccessorymodel.h" line="61" column="5" bodyfile="src/core/positioning/qfexternalaccessorymodel.h" bodystart="62" bodyend="68"/>
+    <listofallmembers>
+      <member refid="structQfExternalAccessoryModel_1_1Accessory_1abaca7a3f843b41c2a28a7300d3d7004e" prot="public" virt="non-virtual"><scope>QfExternalAccessoryModel::Accessory</scope><name>manufacturer</name></member>
+      <member refid="structQfExternalAccessoryModel_1_1Accessory_1a86b6f58497f571334215064f00c12b88" prot="public" virt="non-virtual"><scope>QfExternalAccessoryModel::Accessory</scope><name>modelNumber</name></member>
+      <member refid="structQfExternalAccessoryModel_1_1Accessory_1a57bf9bbd5d10e978c392835fc5dd84ec" prot="public" virt="non-virtual"><scope>QfExternalAccessoryModel::Accessory</scope><name>name</name></member>
+      <member refid="structQfExternalAccessoryModel_1_1Accessory_1a8c43aec40050de5b3ee8e146501050a5" prot="public" virt="non-virtual"><scope>QfExternalAccessoryModel::Accessory</scope><name>protocols</name></member>
+      <member refid="structQfExternalAccessoryModel_1_1Accessory_1ac986fb3037831693e4b9885d9f5acbc0" prot="public" virt="non-virtual"><scope>QfExternalAccessoryModel::Accessory</scope><name>serialNumber</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>
