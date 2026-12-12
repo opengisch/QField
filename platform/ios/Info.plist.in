@@ -74,6 +74,7 @@
     <key>UIBackgroundModes</key>
     <array>
         <string>location</string>
+        <string>external-accessory</string>
     </array>
 
     <!-- Peripherals -->
