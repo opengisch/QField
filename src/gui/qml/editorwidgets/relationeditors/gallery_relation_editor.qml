@@ -10,6 +10,7 @@ import "../ExternalResourceUtils.js" as ExternalResourceUtils
 
 QfRelationEditorBase {
   id: relationEditor
+  objectName: "galleryRelationEditor"
 
   relationEditorModel: QfReferencingFeatureListModel {
     id: referencingFeatureListModel
