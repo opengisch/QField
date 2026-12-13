@@ -168,9 +168,9 @@ jobs:
           mv "$ARTIFACT_PATHNAME" "${{ env.CMAKE_BUILD_DIR }}/QField-${{ matrix.platform_arch }}.${INSTALLER_SUFFIX}"
 
           ARTIFACT_PATHNAME="${{ env.CMAKE_BUILD_DIR }}/QField-${{ matrix.platform_arch }}.${INSTALLER_SUFFIX}"
-          ARTIFACT_NAME=$(basename $ARTIFACT_PATHNAME)
+          ARTIFACT_NAME="qfield-${CI_PACKAGE_FILE_SUFFIX}-windows-${{ matrix.platform_arch }}.${INSTALLER_SUFFIX}"
           echo "ARTIFACT_PATHNAME=${ARTIFACT_PATHNAME}" >> $GITHUB_ENV
-          echo "ARTIFACT_NAME=qfield-${{ env.CI_PACKAGE_FILE_SUFFIX }}-windows-${{ matrix.platform_arch }}.${INSTALLER_SUFFIX}" >> $GITHUB_ENV
+          echo "ARTIFACT_NAME=${ARTIFACT_NAME}" >> $GITHUB_ENV
 
           echo "artifact_name_${{ matrix.platform_arch }}=${ARTIFACT_NAME}" >> "$GITHUB_OUTPUT"
 
@@ -239,7 +239,8 @@ jobs:
           S3_ACCESS_KEY: ${{ secrets.S3_ACCESS_KEY}}
           S3_SECRET_ACCESS_KEY: ${{ secrets.S3_SECRET_ACCESS_KEY}}
         run: |
-          bundle exec fastlane windows upload_s3 exe:${{ env.ARTIFACT_PATHNAME }}
+          mv "${{ env.ARTIFACT_PATHNAME }}" "${{ env.CMAKE_BUILD_DIR }}/${{ env.ARTIFACT_NAME }}"
+          bundle exec fastlane windows upload_s3 exe:"${{ env.CMAKE_BUILD_DIR }}/${{ env.ARTIFACT_NAME }}"
 
       - name: 📮 Upload debug symbols
         if: ${{ env.SENTRY_AUTH_TOKEN != '' }}
