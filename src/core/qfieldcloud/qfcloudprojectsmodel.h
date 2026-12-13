@@ -97,6 +97,7 @@ class QfCloudProjectsModel : public QAbstractListModel
       UserRoleOriginRole,
       ProjectTypeRole
     };
+    Q_ENUM( ColumnRole )
 
     //! Attributes controlling fetching of projects
     enum class ProjectsRequestAttribute
@@ -109,8 +110,6 @@ class QfCloudProjectsModel : public QAbstractListModel
       ProjectSearchTerm = QNetworkRequest::User + 6,
       FromProjectId = QNetworkRequest::User + 7,
     };
-
-    Q_ENUM( ColumnRole )
 
     QfCloudProjectsModel();
 
@@ -235,6 +234,8 @@ class QfCloudProjectsModel : public QAbstractListModel
     void projectsAppended( const QString &owner, const QString &search, const bool hasError = false, const QfCloudError &error = QfCloudError() );
 
     void projectUploaded( const QString &projectId );
+
+    void localProjectsUpdated();
 
     void hasTemplatesChanged();
 
