@@ -80,7 +80,7 @@ void initGraphics()
 
 void initAuthManager( QgsAuthManager *authManager )
 {
-#if !defined( Q_OS_LINUX ) && !defined( Q_OS_WASM )
+#if !defined( Q_OS_WASM )
   QgsAuthManager::settingsKeyNameBaseForPasswordHelper->setValue( Qfield::appName );
 
   if ( authManager->verifyMasterPassword( QStringLiteral( "qfield" ) ) )
