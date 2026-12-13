@@ -989,6 +989,8 @@ void QfCloudProjectsModel::loadProjects( const QJsonArray &remoteProjects, bool 
     }
 
     insertProjects( userSpecificProjects );
+
+    emit localProjectsUpdated();
   }
 }
 
