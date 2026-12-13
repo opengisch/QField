@@ -118,9 +118,33 @@ void initAuthManager( QgsAuthManager *authManager )
     }
     else
     {
-      qInfo() << "Authentication database erased due to invalid password stored in the system keychain";
+      QList<QgsAuthMethodConfig> configs;
+      QgsAuthManager::settingsKeyNameBaseForPasswordHelper->setValue( QStringLiteral( "QGIS" ) );
+      if ( authManager->verifyStoredPasswordHelperPassword() )
+      {
+        qInfo() << "Authentication database migrated to udate system keychain";
+        const QStringList configIds = authManager->configIds();
+        for ( const QString &configId : configIds )
+        {
+          QgsAuthMethodConfig config;
+          if ( authManager->loadAuthenticationConfig( configId, config, true ) )
+          {
+            configs << config;
+          }
+        }
+      }
+      else
+      {
+        qInfo() << "Authentication database erased due to invalid password stored in the system keychain";
+      }
+
+      QgsAuthManager::settingsKeyNameBaseForPasswordHelper->setValue( Qfield::appName );
       authManager->eraseAuthenticationDatabase( false );
       authManager->createAndStoreRandomMasterPasswordInKeyChain();
+      for ( QgsAuthMethodConfig &config : configs ) // cppcheck-suppress knownEmptyContainer
+      {
+        authManager->storeAuthenticationConfig( config, true );
+      }
     }
   }
 #else
