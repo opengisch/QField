@@ -259,7 +259,7 @@ QVariant QfProjectListModel::data( const QModelIndex &index, int role ) const
 
 QString QfProjectListModel::getThumbnailForFilePath( const QString &filePath ) const
 {
-  const QString projectThumbnail = QStringLiteral( "%1.png" ).arg( filePath );
+  QString projectThumbnail = QStringLiteral( "%1.png" ).arg( filePath );
   if ( QFileInfo::exists( projectThumbnail ) )
   {
     return projectThumbnail;
@@ -450,7 +450,7 @@ QList<QfProjectListModel::Project> QfProjectListModel::recentProjects()
       }
     }
 
-    projects << Project( ProjectType::LocalProject, title, path, thumbnail, lastOpened );
+    projects << Project( type, title, path, thumbnail, lastOpened );
     settings.endGroup();
   }
   settings.endGroup();
