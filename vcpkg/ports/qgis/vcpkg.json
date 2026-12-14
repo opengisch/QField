@@ -93,6 +93,10 @@
           "name": "gles3",
           "platform": "ios | emscripten"
         },
+        {
+          "name": "glib",
+          "platform": "linux"
+        },
         "gui",
         "harfbuzz",
         "jpeg",
