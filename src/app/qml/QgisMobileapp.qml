@@ -5396,27 +5396,12 @@ ApplicationWindow {
       }
 
       function onShowLoginBrowser(url) {
-        if (qfieldAuthRequestHandler.isProjectLoading) {
-          browserPopup.url = url;
-          browserPopup.fullscreen = false;
-          browserPopup.clearCookiesOnOpen = true;
-          browserPopup.open();
-        } else {
-          Qt.openUrlExternally(url);
-        }
+        browserAuthenticationDialog.open();
+        Qt.openUrlExternally(url);
       }
 
       function onHideLoginBrowser() {
-        browserPopup.close();
-      }
-    }
-
-    Connections {
-      target: browserPopup
-
-      function onCancel() {
-        qfieldAuthRequestHandler.abortAuthBrowser();
-        browserPopup.close();
+        browserAuthenticationDialog.close();
       }
     }
 
@@ -6019,8 +6004,32 @@ ApplicationWindow {
       featureListForm.state = "Hidden";
       mentMode();
     }
-    onDiscarded: {
+    onRejected: {
       cancelAlgorithmDialog.visible = false;
+    }
+  }
+
+  QfDialog {
+    id: browserAuthenticationDialog
+    parent: mainWindow.contentItem
+
+    visible: false
+    modal: true
+    font: QfTheme.defaultFont
+
+    z: 10000 // 1000s are embedded feature forms, user a higher value to insure the dialog will always show above embedded feature forms
+
+    title: qsTr("Browser authentication")
+    Label {
+      width: parent.width
+      wrapMode: Text.WordWrap
+      text: qsTr("An authentication process requiring the external browser has been initiated. If you have aborted the process, hit cancel.")
+    }
+
+    standardButtons: Dialog.Cancel
+
+    onRejected: {
+      qfieldAuthRequestHandler.abortAuthBrowser();
     }
   }
 
