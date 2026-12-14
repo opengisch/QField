@@ -507,31 +507,13 @@ Page {
               delegate: QfProjectThumbnail {
                 property string path: ProjectPath
                 property var type: ProjectType
-                property int changesCount: {
-                  const cloudProjectId = QfCloudUtils.getProjectId(ProjectPath);
-                  if (cloudProjectId !== "") {
-                    const project = cloudProjectsModel.findProject(cloudProjectId);
-                    if (project) {
-                      return project.deltasCount;
-                    }
-                  }
-                  return 0;
-                }
-                property bool isOutdated: {
-                  const cloudProjectId = QfCloudUtils.getProjectId(ProjectPath);
-                  if (cloudProjectId !== "") {
-                    const project = cloudProjectsModel.findProject(cloudProjectId);
-                    if (project) {
-                      return project.isOutdated;
-                    }
-                  }
-                  return 0;
-                }
+                property int changesCount: CloudProject ? CloudProject.deltasCount : 0
+                property bool isOutdated: CloudProject ? CloudProject.isOutdated : false
                 readonly property bool showSync: isOutdated
                 readonly property bool showPush: changesCount > 0
 
                 objectName: "loadProjectItem_1" // todo, suffix with e.g. ProjectTitle
-                previewImageSource: welcomeScreen.visible ? ProjectThumbnail !== "" ? QfUrlUtils.fromString(ProjectThumbnail) : 'image://projects/' + ProjectPath : ''
+                previewImageSource: welcomeScreen.visible && ProjectThumbnail !== "" ? QfUrlUtils.fromString(ProjectThumbnail) : ''
                 showType: true
 
                 primaryBadge.badgeText.text: changesCount > 0 ? changesCount : ''
@@ -543,12 +525,13 @@ Page {
                 primaryBadge.enableGradient: showSync && showPush
 
                 projectTypeSource: switch (ProjectType) {
-                case 0:
-                  return QfTheme.getThemeVectorIcon('ic_map_param_48dp');     // local project
-                case 1:
-                  return QfTheme.getThemeVectorIcon('ic_cloud_project_param_48dp'); // cloud project
-                case 2:
-                  return QfTheme.getThemeVectorIcon('ic_file_param_48dp');    // local dataset
+                case QfProjectListModel.ProjectType.LocalProject:
+                case QfProjectListModel.ProjectType.LinkProject:
+                  return QfTheme.getThemeVectorIcon('ic_map_param_48dp');
+                case QfProjectListModel.ProjectType.CloudProject:
+                  return QfTheme.getThemeVectorIcon('ic_cloud_project_param_48dp');
+                case QfProjectListModel.ProjectType.LocalDataset:
+                  return QfTheme.getThemeVectorIcon('ic_file_param_48dp');
                 default:
                   return '';
                 }
@@ -581,15 +564,17 @@ Page {
                   var item = table.itemAt(mouse.x, mouse.y);
                   if (item) {
                     switch (item.type) {
-                    case QfRecentProjectListModel.CloudProject:
-                    case QfRecentProjectListModel.LocalProject:
-                    case QfRecentProjectListModel.LocalDataset:
-                      if (item.type === QfRecentProjectListModel.CloudProject && cloudConnection.hasToken && cloudConnection.status !== QfCloudConnection.LoggedIn && cloudConnection.isReachable) {
+                    case QfProjectListModel.ProjectType.CloudProject:
+                      if (cloudConnection.hasToken && cloudConnection.status !== QfCloudConnection.LoggedIn && cloudConnection.isReachable) {
                         cloudConnection.login();
                       }
                       iface.loadFile(item.path, item.projectTitle.text);
                       break;
-                    case QfRecentProjectListModel.LinkProject:
+                    case QfProjectListModel.ProjectType.LocalProject:
+                    case QfProjectListModel.ProjectType.LocalDataset:
+                      iface.loadFile(item.path, item.projectTitle.text);
+                      break;
+                    case QfProjectListModel.ProjectType.LinkProject:
                       iface.importUrl(item.path, item.projectTitle.text, true);
                       break;
                     }
@@ -685,8 +670,7 @@ Page {
 
                   text: qsTr("Remove from recently opened")
                   onTriggered: {
-                    model.removeRecentProject(recentProjectActions.recentProjectPath);
-                    model.reloadModel();
+                    projectListModel.removeRecentProject(recentProjectActions.recentProjectPath);
                   }
                 }
               }

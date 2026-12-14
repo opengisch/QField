@@ -37,6 +37,7 @@ QHash<int, QByteArray> QfProjectListModel::roleNames() const
   roles[ProjectTitleRole] = "ProjectTitle";
   roles[ProjectPathRole] = "ProjectPath";
   roles[ProjectThumbnailRole] = "ProjectThumbnail";
+  roles[ProjectLastOpenedRole] = "ProjectLastOpened";
   roles[CloudProjectRole] = "CloudProject";
   return roles;
 }
@@ -72,7 +73,8 @@ void QfProjectListModel::reloadModel()
   {
     QDir dir( applicationDirectory );
     QDirIterator createdProjectIt( dir.absoluteFilePath( QStringLiteral( "Created Projects" ) ), QStringList() << "*.qgz"
-                                                                                                               << "*.qgs" );
+                                                                                                               << "*.qgs",
+                                   QDir::Files | QDir::NoDotAndDotDot, QDirIterator::Subdirectories );
     while ( createdProjectIt.hasNext() )
     {
       createdProjectIt.next();
@@ -80,7 +82,8 @@ void QfProjectListModel::reloadModel()
     }
 
     QDirIterator importedProjectIt( dir.absoluteFilePath( QStringLiteral( "Imported Projects" ) ), QStringList() << "*.qgz"
-                                                                                                                 << "*.qgs" );
+                                                                                                                 << "*.qgs",
+                                    QDir::Files | QDir::NoDotAndDotDot, QDirIterator::Subdirectories );
     while ( importedProjectIt.hasNext() )
     {
       importedProjectIt.next();
@@ -92,7 +95,7 @@ void QfProjectListModel::reloadModel()
     {
       datasetFilter = QStringLiteral( "*.%1" ).arg( datasetFilter );
     }
-    QDirIterator importedDatasetIt( dir.absoluteFilePath( QStringLiteral( "Imported Datasets" ) ), datasetFilters );
+    QDirIterator importedDatasetIt( dir.absoluteFilePath( QStringLiteral( "Imported Datasets" ) ), datasetFilters, QDir::Files | QDir::NoDotAndDotDot, QDirIterator::Subdirectories );
     while ( importedDatasetIt.hasNext() )
     {
       importedDatasetIt.next();
@@ -101,53 +104,33 @@ void QfProjectListModel::reloadModel()
   }
 
   // Recent cloud projects, non-cloud projects and datasets
-  QSettings settings;
-  settings.beginGroup( "/qgis/recentProjects" );
-  const QStringList projectKeysList = settings.childGroups();
-  QList<int> projectKeys;
-  for ( const QString &key : projectKeysList )
+  const QList<Project> recents = recentProjects();
+  for ( const Project &recent : recents )
   {
-    projectKeys.append( key.toInt() );
-  }
-
-  for ( int i = 0; i < projectKeys.count(); i++ )
-  {
-    settings.beginGroup( QString::number( projectKeys.at( i ) ) );
-
-    const QString title = settings.value( QStringLiteral( "title" ) ).toString();
-    const QString path = settings.value( QStringLiteral( "path" ) ).toString();
-    const QString thumbnail = settings.value( QStringLiteral( "thumbnail" ) ).toString();
-    const bool isCloudProject = path.startsWith( localCloudDirectory );
-    if ( isCloudProject && !path.startsWith( localCloudUserDirectory ) )
-    {
-      continue;
-    }
-    else if ( path.startsWith( "http://", Qt::CaseInsensitive ) || path.startsWith( "https://", Qt::CaseInsensitive ) )
-    {
-      mProjects << Project( ProjectType::LinkProject, title, path, thumbnail );
-      continue;
-    }
-
-    const QFileInfo fi( path );
+    // Do not add non-existent projects (disconnected drive, deleted file, etc)
+    QFileInfo fi( recent.path );
     if ( !fi.exists() )
     {
-      return;
-    }
-
-    auto match = std::find_if( mProjects.begin(), mProjects.end(), [path]( const Project &project ) { return project.path == path; } );
-    if ( match != mProjects.end() )
-    {
-      match->lastOpened = QDateTime::fromSecsSinceEpoch( projectKeys.count() - i );
       continue;
     }
-    else if ( !isCloudProject )
+
+    // Do not add cloud projects not tied to the current username
+    if ( recent.type == CloudProject && ( localCloudUserDirectory.isEmpty() || !recent.path.startsWith( localCloudUserDirectory ) ) )
     {
-      mProjects << Project( ProjectType::LocalProject, title, path, thumbnail );
-      mProjects.last().lastOpened = QDateTime::fromSecsSinceEpoch( projectKeys.count() - i );
+      continue;
     }
-    settings.endGroup();
+
+    auto match = std::find_if( mProjects.begin(), mProjects.end(), [recent]( const Project &project ) { return project.path == recent.path; } );
+    if ( match != mProjects.end() )
+    {
+      qsizetype idx = std::distance( mProjects.begin(), match );
+      mProjects[idx].lastOpened = recent.lastOpened;
+    }
+    else
+    {
+      mProjects << Project( recent.type, recent.title, recent.path, recent.thumbnail, recent.lastOpened );
+    }
   }
-  settings.endGroup();
 
   // De-duplicate titles
   QStringList titles;
@@ -198,11 +181,6 @@ void QfProjectListModel::reloadModel()
     duplicateTitles.clear();
   }
 
-  for ( const Project &project : std::as_const( mProjects ) )
-  {
-    qDebug() << project.title << ">>" << project.path;
-  }
-
   endResetModel();
 }
 
@@ -245,6 +223,11 @@ QVariant QfProjectListModel::data( const QModelIndex &index, int role ) const
       return mProjects.at( index.row() ).thumbnail;
     }
 
+    case ProjectLastOpenedRole:
+    {
+      return mProjects.at( index.row() ).lastOpened;
+    }
+
     case CloudProjectRole:
     {
       if ( !mCloudProjectsModel )
@@ -253,6 +236,11 @@ QVariant QfProjectListModel::data( const QModelIndex &index, int role ) const
       }
 
       const QString cloudProjectId = QfCloudUtils::getProjectId( mProjects.at( index.row() ).path );
+      if ( cloudProjectId.isEmpty() )
+      {
+        return QVariant();
+      }
+
       if ( QfCloudProject *cloudProject = mCloudProjectsModel->findProject( cloudProjectId ) )
       {
         return QVariant::fromValue( cloudProject );
@@ -357,4 +345,252 @@ void QfProjectListModel::onCloudProjectsModelDataChanged( const QModelIndex &top
       endInsertRows();
     }
   }
+}
+
+void QfProjectListModel::addRecentProject( const QString &title, const QString &path )
+{
+  QList<Project> projects = recentProjects();
+  for ( int idx = 0; idx < projects.count(); idx++ )
+  {
+    if ( projects.at( idx ).path == path )
+    {
+      projects.removeAt( idx );
+      break;
+    }
+  }
+
+  ProjectType type = ProjectType::LocalProject;
+  if ( path.startsWith( QfCloudUtils::localCloudDirectory() ) )
+  {
+    type = ProjectType::CloudProject;
+  }
+  else
+  {
+    const QString suffix = QFileInfo( path ).suffix().toLower();
+    if ( !SUPPORTED_PROJECT_EXTENSIONS.contains( suffix ) )
+    {
+      type = ProjectType::LocalDataset;
+    }
+  }
+
+  projects.prepend( Project( type, title, path, getThumbnailForFilePath( path ), QDateTime::currentDateTime() ) );
+
+  updateRecentProjects( projects );
+  reloadModel();
+}
+
+void QfProjectListModel::removeRecentProject( const QString &path )
+{
+  QList<Project> projects = recentProjects();
+  bool removed = false;
+  for ( int idx = 0; idx < projects.count(); idx++ )
+  {
+    if ( projects.at( idx ).path == path )
+    {
+      projects.removeAt( idx );
+      removed = true;
+      break;
+    }
+  }
+  if ( removed )
+  {
+    updateRecentProjects( projects );
+    reloadModel();
+  }
+}
+
+QList<QfProjectListModel::Project> QfProjectListModel::recentProjects()
+{
+  QList<Project> projects;
+
+  const QString localCloudDirectory = QfCloudUtils::localCloudDirectory();
+
+  QSettings settings;
+  settings.beginGroup( "/qgis/recentProjects" );
+  const QStringList projectKeysList = settings.childGroups();
+  QList<int> projectKeys;
+  for ( const QString &key : projectKeysList )
+  {
+    projectKeys.append( key.toInt() );
+  }
+
+  for ( int i = 0; i < projectKeys.count(); i++ )
+  {
+    settings.beginGroup( QString::number( projectKeys.at( i ) ) );
+
+    const QString title = settings.value( QStringLiteral( "title" ) ).toString();
+    const QString path = settings.value( QStringLiteral( "path" ) ).toString();
+    const QString thumbnail = settings.value( QStringLiteral( "thumbnail" ) ).toString();
+    QDateTime lastOpened = settings.value( QStringLiteral( "lastOpened" ) ).toDateTime();
+    if ( !lastOpened.isValid() )
+    {
+      // Last opened detail was not captured until QField 4.4, create a fake value to help sorting
+      lastOpened = QDateTime::fromSecsSinceEpoch( projectKeys.count() - i );
+    }
+
+    ProjectType type = ProjectType::LocalProject;
+    if ( path.startsWith( localCloudDirectory ) )
+    {
+      type = ProjectType::CloudProject;
+    }
+    else if ( path.startsWith( "http://", Qt::CaseInsensitive ) || path.startsWith( "https://", Qt::CaseInsensitive ) )
+    {
+      type = ProjectType::LinkProject;
+    }
+    else
+    {
+      const QString suffix = QFileInfo( path ).suffix().toLower();
+      if ( !SUPPORTED_PROJECT_EXTENSIONS.contains( suffix ) )
+      {
+        type = ProjectType::LocalDataset;
+      }
+    }
+
+    projects << Project( ProjectType::LocalProject, title, path, thumbnail, lastOpened );
+    settings.endGroup();
+  }
+  settings.endGroup();
+  return projects;
+}
+
+void QfProjectListModel::updateRecentProjects( const QList<Project> &projects )
+{
+  QSettings settings;
+  settings.remove( QStringLiteral( "/qgis/recentProjects" ) );
+  for ( int idx = 0; idx < projects.count(); idx++ )
+  {
+    settings.beginGroup( QStringLiteral( "/qgis/recentProjects/%1" ).arg( idx ) );
+    settings.setValue( QStringLiteral( "title" ), projects.at( idx ).title );
+    settings.setValue( QStringLiteral( "path" ), projects.at( idx ).path );
+    settings.setValue( QStringLiteral( "thumbnail" ), projects.at( idx ).thumbnail );
+    settings.setValue( QStringLiteral( "lastOpened" ), projects.at( idx ).lastOpened );
+    settings.endGroup();
+  }
+}
+
+
+QfProjectSortFilterListModel::QfProjectSortFilterListModel( QObject *parent )
+  : QSortFilterProxyModel( parent )
+{
+  setDynamicSortFilter( true );
+  setSortLocaleAware( true );
+  sort( 0 );
+}
+
+QfProjectListModel *QfProjectSortFilterListModel::projectListModel() const
+{
+  return mProjectListModel;
+}
+
+void QfProjectSortFilterListModel::setProjectListModel( QfProjectListModel *projectListModel )
+{
+  if ( mProjectListModel == projectListModel )
+  {
+    return;
+  }
+
+  mProjectListModel = projectListModel;
+  setSourceModel( mProjectListModel );
+
+  emit projectListModelChanged();
+}
+
+int QfProjectSortFilterListModel::limit() const
+{
+  return mLimit;
+}
+
+void QfProjectSortFilterListModel::setLimit( int limit )
+{
+  if ( mLimit == limit )
+  {
+    return;
+  }
+
+  beginFilterChange();
+  mLimit = limit;
+  endFilterChange();
+
+  emit limitChanged();
+}
+
+bool QfProjectSortFilterListModel::showOpenedOnly() const
+{
+  return mShowOpenedOnly;
+}
+
+void QfProjectSortFilterListModel::setShowOpenedOnly( bool showOpenedOnly )
+{
+  if ( mShowOpenedOnly == showOpenedOnly )
+  {
+    return;
+  }
+
+  beginFilterChange();
+  mShowOpenedOnly = showOpenedOnly;
+  endFilterChange();
+
+  emit showOpenedOnlyChanged();
+}
+
+int QfProjectSortFilterListModel::rowCount( const QModelIndex &parent ) const
+{
+  if ( !mProjectListModel || parent.isValid() )
+  {
+    return 0;
+  }
+
+  const int count = QSortFilterProxyModel::rowCount( parent );
+  return mLimit > 0 ? std::min( count, mLimit ) : count;
+}
+
+void QfProjectSortFilterListModel::reloadModel()
+{
+  if ( !mProjectListModel )
+  {
+    beginResetModel();
+    endResetModel();
+    return;
+  }
+
+  mProjectListModel->reloadModel();
+}
+
+bool QfProjectSortFilterListModel::lessThan( const QModelIndex &sourceLeft, const QModelIndex &sourceRight ) const
+{
+  if ( !mProjectListModel )
+  {
+    return true;
+  }
+
+  if ( mShowOpenedOnly )
+  {
+    const QDateTime leftDateTime = mProjectListModel->data( sourceLeft, QfProjectListModel::Role::ProjectLastOpenedRole ).toDateTime();
+    const QDateTime rightDateTime = mProjectListModel->data( sourceRight, QfProjectListModel::Role::ProjectLastOpenedRole ).toDateTime();
+    if ( leftDateTime != rightDateTime )
+    {
+      return rightDateTime < leftDateTime;
+    }
+  }
+
+  const QString leftTitle = mProjectListModel->data( sourceLeft, QfProjectListModel::Role::ProjectTitleRole ).toString().toLower();
+  const QString rightTitle = mProjectListModel->data( sourceRight, QfProjectListModel::Role::ProjectTitleRole ).toString().toLower();
+  int compare = QString::localeAwareCompare( leftTitle, rightTitle );
+  return compare < 0;
+}
+
+bool QfProjectSortFilterListModel::filterAcceptsRow( int source_row, const QModelIndex &source_parent ) const
+{
+  if ( !mProjectListModel )
+  {
+    return false;
+  }
+
+  if ( mShowOpenedOnly )
+  {
+    const QDateTime lastOpened = mProjectListModel->data( mProjectListModel->index( source_row, 0 ), QfProjectListModel::Role::ProjectLastOpenedRole ).toDateTime();
+    return lastOpened.isValid();
+  }
+
+  return true;
 }

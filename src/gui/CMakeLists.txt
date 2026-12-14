@@ -19,7 +19,6 @@ set(QFIELD_GUI_SRCS
     qfprojectlistmodel.cpp
     qfprojectsimageprovider.cpp
     qfgui.cpp
-    qfrecentprojectlistmodel.cpp
     qfreferencingfeaturelistmodel.cpp
     qfsensorlistmodel.cpp
     qftheme.cpp
@@ -47,7 +46,6 @@ set(QFIELD_GUI_HDRS
     qfprojectlistmodel.cpp
     qfprojectsimageprovider.h
     qfgui.h
-    qfrecentprojectlistmodel.h
     qfreferencingfeaturelistmodel.h
     qfsensorlistmodel.h
     qftheme.h
