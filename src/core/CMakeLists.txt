@@ -284,13 +284,19 @@ if(ANDROID)
       platforms/android/qfandroidprojectsource.cpp)
 elseif(${CMAKE_SYSTEM_NAME} STREQUAL "iOS")
   set(QFIELD_CORE_HDRS
-      ${QFIELD_CORE_HDRS} platforms/ios/qfiosplatformutilities.h
-      platforms/ios/qfiosresourcesource.h platforms/ios/qfiosprojectsource.h
-      positioning/qfexternalaccessorymodel.h)
+      ${QFIELD_CORE_HDRS}
+      platforms/ios/qfiosplatformutilities.h
+      platforms/ios/qfiosresourcesource.h
+      platforms/ios/qfiosprojectsource.h
+      positioning/qfexternalaccessorymodel.h
+      positioning/qfexternalaccessoryreceiver.h)
   set(QFIELD_CORE_SRCS
-      ${QFIELD_CORE_SRCS} platforms/ios/qfiosplatformutilities.mm
-      platforms/ios/qfiosresourcesource.mm platforms/ios/qfiosprojectsource.mm
-      positioning/qfexternalaccessorymodel.mm)
+      ${QFIELD_CORE_SRCS}
+      platforms/ios/qfiosplatformutilities.mm
+      platforms/ios/qfiosresourcesource.mm
+      platforms/ios/qfiosprojectsource.mm
+      positioning/qfexternalaccessorymodel.mm
+      positioning/qfexternalaccessoryreceiver.mm)
 endif()
 
 find_package(SQLite3 REQUIRED)
