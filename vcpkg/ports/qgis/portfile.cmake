@@ -15,6 +15,7 @@ vcpkg_from_github(
         processing.patch # Needed to avoid link issue with tinygltf (ATM embedded into QGIS) and _GEOSQueryCallback defined multiple times
         mesh.patch
         wasm_network_fixes.patch # Aiming at applying upstream
+        auth_keyname_fix.patch # Remove when updating to QGIS >= 4.4.1
 )
 
 file(REMOVE ${SOURCE_PATH}/cmake/FindGDAL.cmake)
