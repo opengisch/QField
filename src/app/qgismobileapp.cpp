@@ -73,7 +73,6 @@
 #include "qfprocessingalgorithm.h"
 #include "qfprocessingalgorithmsmodel.h"
 #include "qfprojectinfo.h"
-#include "qfprojectsimageprovider.h"
 #include "qfreferencingfeaturelistmodel.h"
 #include "qfrubberbandmodel.h"
 #include "qfrubberbandshape.h"
@@ -274,7 +273,6 @@ QgisMobileapp::QgisMobileapp( QgsApplication *app, QObject *parent )
   mLegendImageProvider = new QfLegendImageProvider( mFlatLayerTree->layerTreeModel() );
   mAsyncLegendImageProvider = new QfAsyncLegendImageProvider( mFlatLayerTree->layerTreeModel() );
   mLocalFilesImageProvider = new QfLocalFilesImageProvider();
-  mProjectsImageProvider = new QfProjectsImageProvider();
   mBarcodeImageProvider = new QfBarcodeImageProvider();
 
   mBookmarkModel = new QfBookmarkModel( QgsApplication::bookmarkManager(), mProject->bookmarkManager(), this );
@@ -450,7 +448,6 @@ void QgisMobileapp::registerGlobalVariables()
   addImageProvider( QLatin1String( "legend" ), mLegendImageProvider );
   addImageProvider( QLatin1String( "asynclegend" ), mAsyncLegendImageProvider );
   addImageProvider( QLatin1String( "localfiles" ), mLocalFilesImageProvider );
-  addImageProvider( QLatin1String( "projects" ), mProjectsImageProvider );
   addImageProvider( QLatin1String( "barcode" ), mBarcodeImageProvider );
 }
 

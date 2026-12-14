@@ -53,7 +53,6 @@ class QfLayerTreeMapCanvasBridge;
 class QfLegendImageProvider;
 class QfLocalFilesImageProvider;
 class QfMarkupManager;
-class QfProjectsImageProvider;
 class QfTrackingModel;
 class QfLocatorFiltersModel;
 class QfLayerObserver;
@@ -241,7 +240,6 @@ class QFIELD_APP_EXPORT QgisMobileapp : public QQmlApplicationEngine, public QfA
     QfLegendImageProvider *mLegendImageProvider = nullptr;
     QfAsyncLegendImageProvider *mAsyncLegendImageProvider = nullptr;
     QfLocalFilesImageProvider *mLocalFilesImageProvider = nullptr;
-    QfProjectsImageProvider *mProjectsImageProvider = nullptr;
     QfBarcodeImageProvider *mBarcodeImageProvider = nullptr;
 
     QgsProject *mProject = nullptr;
