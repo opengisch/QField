@@ -104,7 +104,7 @@ class QfProjectListModel : public QAbstractListModel
   private:
     struct Project
     {
-        Project( ProjectType type = ProjectType::LocalProject, const QString &title = QString(), const QString &path = QString(), const QString &thumbnail = QString(), const QDateTime lastOpened = QDateTime() )
+        Project( ProjectType type = ProjectType::LocalProject, const QString &title = QString(), const QString &path = QString(), const QString &thumbnail = QString(), const QDateTime &lastOpened = QDateTime() )
           : type( type )
           , title( title )
           , path( path )
