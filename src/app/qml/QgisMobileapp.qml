@@ -5019,8 +5019,7 @@ ApplicationWindow {
         if (QfFileUtils.fileExists(path)) {
           // A project or dataset path is provided, load it
           iface.loadFile(path);
-          welcomeScreen.model.removeRecentProject(originalUrl);
-          welcomeScreen.model.reloadModel();
+          projectListModel.removeRecentProject(recentProjectActions.recentProjectPath);
         } else {
           // A directory path is provided, display it
           qfieldLocalDataPickerScreen.model.currentPath = path;
@@ -5162,7 +5161,6 @@ ApplicationWindow {
       gridDecoration.annotationHasOutline = gridDecorationConfiguration["annotationHasOutline"];
       gridDecoration.annotationOutlineColor = gridDecorationConfiguration["annotationOutlineColor"];
       gridDecoration.enabled = gridDecorationConfiguration["hasLines"] || gridDecorationConfiguration["hasMarkers"];
-      recentProjectListModel.reloadModel();
       const cloudProjectId = QfCloudUtils.getProjectId(qgisProject.fileName);
       cloudProjectsModel.currentProjectId = cloudProjectId;
       if (cloudProjectsModel.currentProject) {
@@ -5319,6 +5317,7 @@ ApplicationWindow {
       }
 
       dashBoard.projectLoading = false;
+      projectListModel.addRecentProject(name, path);
       mapCanvasTour.startOnFreshRun();
     }
 
@@ -5501,8 +5500,6 @@ ApplicationWindow {
           // Refresh cloud project details
           cloudProjectsModel.appendProject(cloudProjectId);
         }
-        // Reload recent projects to insure only current user projects are visible
-        recentProjectListModel.reloadModel();
       }
       previousStatus = cloudConnection.status;
     }
@@ -5605,14 +5602,25 @@ ApplicationWindow {
     url: cloudConnection.url
   }
 
+  QfProjectListModel {
+    id: projectListModel
+    objectName: "projectListModel"
+
+    cloudProjectsModel: cloudProjectsModel
+  }
+
   QfWelcomeScreen {
     id: welcomeScreen
     objectName: "welcomeScreen"
     visible: !iface.hasProjectOnLaunch()
 
     showNews: qfieldSettings.showNews
-    model: QfRecentProjectListModel {
+    model: QfProjectSortFilterListModel {
       id: recentProjectListModel
+
+      projectListModel: projectListModel
+      showOpenedOnly: true
+      limit: 5
     }
 
     anchors.fill: parent

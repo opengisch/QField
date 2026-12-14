@@ -74,7 +74,6 @@
 #include "qfprocessingalgorithmsmodel.h"
 #include "qfprojectinfo.h"
 #include "qfprojectsimageprovider.h"
-#include "qfrecentprojectlistmodel.h"
 #include "qfreferencingfeaturelistmodel.h"
 #include "qfrubberbandmodel.h"
 #include "qfrubberbandshape.h"
@@ -662,31 +661,24 @@ void QgisMobileapp::readProjectFile()
     {
       QgsMessageLog::logMessage( mProject->error() );
     }
-  }
 
-  QString title;
-  if ( mProject->fileName().startsWith( QfCloudUtils::localCloudDirectory() ) )
-  {
-    // Overwrite the title to match what is used in QFieldCloud
-    const QString projectId = fi.dir().dirName();
-    title = QSettings().value( QStringLiteral( "QFieldCloud/projects/%1/name" ).arg( projectId ), fi.fileName() ).toString();
-  }
-  else
-  {
-    title = mProject->title().isEmpty() ? mProjectFileName : mProject->title();
-  }
-
-  QList<QfRecentProjectListModel::RecentProject> projects = QfRecentProjectListModel::recentProjects();
-  for ( int idx = 0; idx < projects.count(); idx++ )
-  {
-    if ( projects.at( idx ).path == mProjectFilePath )
+    QString title;
+    if ( mProject->fileName().startsWith( QfCloudUtils::localCloudDirectory() ) )
     {
-      projects.removeAt( idx );
-      break;
+      // Overwrite the title to match what is used in QFieldCloud
+      const QString projectId = fi.dir().dirName();
+      title = QSettings().value( QStringLiteral( "QFieldCloud/projects/%1/name" ).arg( projectId ), fi.fileName() ).toString();
+    }
+    else
+    {
+      title = mProject->title().isEmpty() ? mProjectFileName : mProject->title();
+    }
+
+    if ( !title.isEmpty() && title != mProjectFileName )
+    {
+      mProjectFileName = title;
     }
   }
-  projects.insert( 0, QfRecentProjectListModel::RecentProject( QfRecentProjectListModel::LocalProject, title, mProjectFilePath ) );
-  QfRecentProjectListModel::saveRecentProjects( projects );
 
   QList<QgsMapLayer *> vectorLayers;
   QList<QgsMapLayer *> vectorTileLayers;

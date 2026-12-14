@@ -16,9 +16,11 @@
 #ifndef QFPROJECTLISTMODEL_H
 #define QFPROJECTLISTMODEL_H
 
+#include "qfcloudprojectsmodel.h"
+
 #include <QAbstractListModel>
 #include <QDateTime>
-#include <qfcloudprojectsmodel.h>
+#include <QSortFilterProxyModel>
 
 
 /**
@@ -35,8 +37,8 @@ class QfProjectListModel : public QAbstractListModel
     {
       LocalProject,
       CloudProject,
-      LinkProject,
       LocalDataset,
+      LinkProject,
     };
     Q_ENUM( ProjectType )
 
@@ -49,6 +51,7 @@ class QfProjectListModel : public QAbstractListModel
       ProjectTitleRole,               //! the project title
       ProjectPathRole,                //! the project path
       ProjectThumbnailRole,           //! the project thumbnail
+      ProjectLastOpenedRole,          //! the project last opened date/time
       CloudProjectRole,               //! a pointer to the cloud project object (or null for non-cloud projects)
     };
     Q_ENUM( Role )
@@ -61,6 +64,10 @@ class QfProjectListModel : public QAbstractListModel
     QVariant data( const QModelIndex &index, int role ) const override;
 
     Q_INVOKABLE void reloadModel();
+
+    Q_INVOKABLE void addRecentProject( const QString &title, const QString &path );
+
+    Q_INVOKABLE void removeRecentProject( const QString &path );
 
     /**
      * Returns the source cloud projects model from which the filtered list is derived.
@@ -82,11 +89,12 @@ class QfProjectListModel : public QAbstractListModel
   private:
     struct Project
     {
-        Project( ProjectType type = ProjectType::LocalProject, const QString &title = QString(), const QString &path = QString(), const QString &thumbnail = QString() )
+        Project( ProjectType type = ProjectType::LocalProject, const QString &title = QString(), const QString &path = QString(), const QString &thumbnail = QString(), const QDateTime lastOpened = QDateTime() )
           : type( type )
           , title( title )
           , path( path )
           , thumbnail( thumbnail )
+          , lastOpened( lastOpened )
         {}
 
         ProjectType type = ProjectType::LocalProject;
@@ -98,9 +106,57 @@ class QfProjectListModel : public QAbstractListModel
 
     QString getThumbnailForFilePath( const QString &filePath ) const;
 
-    QList<Project> mProjects;
+    QList<Project> recentProjects();
+    void updateRecentProjects( const QList<Project> &projects );
 
+    QList<Project> mProjects;
     QfCloudProjectsModel *mCloudProjectsModel = nullptr;
+};
+
+
+/**
+ * \ingroup gui
+ */
+class QfProjectSortFilterListModel : public QSortFilterProxyModel
+{
+    Q_OBJECT
+
+    Q_PROPERTY( QfProjectListModel *projectListModel READ projectListModel WRITE setProjectListModel NOTIFY projectListModelChanged )
+    Q_PROPERTY( int limit READ limit WRITE setLimit NOTIFY limitChanged )
+    Q_PROPERTY( bool showOpenedOnly READ showOpenedOnly WRITE setShowOpenedOnly NOTIFY showOpenedOnlyChanged )
+
+  public:
+    explicit QfProjectSortFilterListModel( QObject *parent = nullptr );
+
+    int rowCount( const QModelIndex &parent ) const override;
+
+    Q_INVOKABLE void reloadModel();
+
+    QfProjectListModel *projectListModel() const;
+
+    void setProjectListModel( QfProjectListModel *projectListModel );
+
+    int limit() const;
+
+    void setLimit( int limit );
+
+    bool showOpenedOnly() const;
+
+    void setShowOpenedOnly( bool showOpenedOnly );
+
+  protected:
+    bool lessThan( const QModelIndex &sourceLeft, const QModelIndex &sourceRight ) const override;
+    virtual bool filterAcceptsRow( int source_row, const QModelIndex &source_parent ) const override;
+
+  signals:
+    void projectListModelChanged();
+    void limitChanged();
+    void showOpenedOnlyChanged();
+
+  private:
+    QfProjectListModel *mProjectListModel = nullptr;
+    int mLimit = 0;
+    bool mShowOpenedOnly = false;
 };
 
 #endif // QFPROJECTLISTMODEL_H
