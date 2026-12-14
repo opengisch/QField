@@ -15,7 +15,7 @@ Page {
   property bool firstShown: false
   property bool showNews: false
 
-  property alias model: table.model
+  property alias model: recentProjectsList.model
 
   signal showAbout
   signal showLocalDataPicker
@@ -27,7 +27,7 @@ Page {
   focus: visible
 
   Settings {
-    id: registry
+    id: welcomeSettings
     category: 'QField'
 
     property string baseMapProject: ''
@@ -37,6 +37,7 @@ Page {
 
   Rectangle {
     id: welcomeBackground
+    objectName: "welcomeBackground"
     anchors.fill: parent
     gradient: Gradient {
       GradientStop {
@@ -51,6 +52,8 @@ Page {
   }
 
   Flickable {
+    id: welcomeFlickable
+    objectName: "welcomeFlickable"
     anchors.fill: parent
     anchors.topMargin: Math.max(mainWindow.sceneTopMargin + 58, (mainWindow.height - welcomeLayout.height) / 2 - 50)
     // Margins below are deliberately outside of the anchors for nicer content display
@@ -74,11 +77,14 @@ Page {
 
     ColumnLayout {
       id: welcomeLayout
+      objectName: "welcomeLayout"
       spacing: 4
 
       width: mainWindow.width - mainWindow.sceneLeftMargin - mainWindow.sceneRightMargin
 
       RowLayout {
+        id: welcomeScreenLogoContainer
+        objectName: "welcomeScreenLogo"
         spacing: welcomeScreenLogo.imageSize / 4
 
         Layout.margins: 6
@@ -139,251 +145,247 @@ Page {
         }
       }
 
-      QfWelcomeCard {
-        id: newsOptInView
-        visible: false
-
-        Layout.margins: 6
-        Layout.topMargin: 0
-        Layout.bottomMargin: 24
+      ColumnLayout {
+        id: welcomeCardContainer
+        objectName: "welcomeCardContainer"
         Layout.alignment: Qt.AlignVCenter | Qt.AlignHCenter
         Layout.fillWidth: true
         Layout.maximumWidth: 410
 
-        QfWelcomeCard.Panel {
-          message: qsTr("%1 can display its latest news and useful tips on launch.").arg(Qfield.name)
-
-          QfButton {
-            Layout.fillWidth: true
-            Layout.preferredHeight: 36
-            Layout.preferredWidth: 0
-            text: qsTr('I prefer not')
-            bgcolor: "transparent"
-            color: QfTheme.mainColor
-
-            onClicked: {
-              qfieldSettings.showNews = false;
-              newsOptInView.visible = false;
-            }
-          }
-
-          QfButton {
-            Layout.fillWidth: true
-            Layout.preferredHeight: 36
-            Layout.preferredWidth: 0
-            text: qsTr('I agree')
-
-            onClicked: {
-              qfieldSettings.showNews = true;
-              newsOptInView.visible = false;
-            }
-          }
-        }
-      }
-
-      QfWelcomeCard {
-        id: newsView
-        visible: newsParser.items.length > 0 && !(feedbackView.visible && !feedbackView.collapsed) && !(collectionView.visible && !collectionView.collapsed)
-        interactive: count > 1
-        uniformHeight: true
-
-        Layout.margins: 6
-        Layout.topMargin: 0
-        Layout.bottomMargin: newsPageIndicator.visible ? 0 : 24
-        Layout.alignment: Qt.AlignVCenter | Qt.AlignHCenter
-        Layout.fillWidth: true
-        Layout.maximumWidth: 410
-
-        Repeater {
-          model: newsParser.items
+        QfWelcomeCard {
+          id: newsOptInView
+          visible: false
+          Layout.fillWidth: true
+          Layout.margins: 6
+          Layout.topMargin: 0
+          Layout.bottomMargin: 24
 
           QfWelcomeCard.Panel {
-            required property var modelData
-
-            closable: true
-            collapseOnClose: false
-            title: modelData.title
-            message: QfStringUtils.snippet(modelData.description, 160)
-            messageMaximumLineCount: 3
-            imageSource: modelData.imageUrl
-
-            onCloseClicked: newsParser.dismiss(modelData.uuid)
+            message: qsTr("%1 can display its latest news and useful tips on launch.").arg(Qfield.name)
 
             QfButton {
               Layout.fillWidth: true
               Layout.preferredHeight: 36
-              text: qsTr("Read more")
+              Layout.preferredWidth: 0
+              text: qsTr('I prefer not')
               bgcolor: "transparent"
               color: QfTheme.mainColor
 
               onClicked: {
-                Qt.openUrlExternally(modelData.url);
-                newsParser.dismiss(modelData.uuid);
+                qfieldSettings.showNews = false;
+                newsOptInView.visible = false;
+              }
+            }
+
+            QfButton {
+              Layout.fillWidth: true
+              Layout.preferredHeight: 36
+              Layout.preferredWidth: 0
+              text: qsTr('I agree')
+
+              onClicked: {
+                qfieldSettings.showNews = true;
+                newsOptInView.visible = false;
               }
             }
           }
         }
-      }
 
-      PageIndicator {
-        id: newsPageIndicator
-        visible: newsView.count > 1
+        QfWelcomeCard {
+          id: newsView
+          visible: newsParser.items.length > 0 && !(feedbackView.visible && !feedbackView.collapsed) && !(collectionView.visible && !collectionView.collapsed)
+          interactive: count > 1
+          uniformHeight: true
+          Layout.fillWidth: true
+          Layout.margins: 6
+          Layout.topMargin: 0
+          Layout.bottomMargin: newsPageIndicator.visible ? 0 : 24
 
-        Layout.topMargin: 6
-        Layout.bottomMargin: 8
-        padding: 0
-        Layout.alignment: Qt.AlignHCenter
-        count: newsView.count
-        currentIndex: newsView.currentIndex
+          Repeater {
+            model: newsParser.items
 
-        delegate: Rectangle {
-          required property int index
+            QfWelcomeCard.Panel {
+              required property var modelData
 
-          implicitWidth: 6
-          implicitHeight: 6
-          radius: 3
-          color: QfTheme.mainColor
-          opacity: index === newsPageIndicator.currentIndex ? 1 : 0.3
-        }
-      }
+              closable: true
+              collapseOnClose: false
+              title: modelData.title
+              message: QfStringUtils.snippet(modelData.description, 160)
+              messageMaximumLineCount: 3
+              imageSource: modelData.imageUrl
 
-      QfWelcomeCard {
-        id: feedbackView
-        visible: false
+              onCloseClicked: newsParser.dismiss(modelData.uuid)
 
-        Layout.margins: 6
-        Layout.topMargin: 0
-        Layout.bottomMargin: 24
-        Layout.alignment: Qt.AlignVCenter | Qt.AlignHCenter
-        Layout.fillWidth: true
-        Layout.maximumWidth: 410
-        currentIndex: 1
+              QfButton {
+                Layout.fillWidth: true
+                Layout.preferredHeight: 36
+                text: qsTr("Read more")
+                bgcolor: "transparent"
+                color: QfTheme.mainColor
 
-        QfWelcomeCard.Panel {
-          id: ohno
-          closable: true
-          message: qsTr("We're sorry to hear that. Click on the button below to comment or seek support.")
-
-          QfButton {
-            Layout.fillWidth: true
-            Layout.preferredHeight: 36
-            text: qsTr("Reach out")
-            icon.source: QfTheme.getThemeVectorIcon('ic_create_white_24dp')
-
-            onClicked: {
-              Qt.openUrlExternally("https://www.qfield.org/");
-              feedbackView.collapse();
+                onClicked: {
+                  Qt.openUrlExternally(modelData.url);
+                  newsParser.dismiss(modelData.uuid);
+                }
+              }
             }
           }
         }
 
-        QfWelcomeCard.Panel {
-          id: intro
-          closable: true
-          title: qsTr("How's %1 working for you?").arg(Qfield.name)
+        PageIndicator {
+          id: newsPageIndicator
+          visible: newsView.count > 1
 
-          QfButton {
-            Layout.fillWidth: true
-            Layout.preferredHeight: 36
-            Layout.preferredWidth: 0
-            text: qsTr("Could be better")
-            icon.source: QfTheme.getThemeVectorIcon('ic_thumb_down_white_24dp')
-            display: AbstractButton.IconOnly
-            bgcolor: "transparent"
+          Layout.topMargin: 6
+          Layout.bottomMargin: 8
+          padding: 0
+          Layout.alignment: Qt.AlignHCenter
+          count: newsView.count
+          currentIndex: newsView.currentIndex
+
+          delegate: Rectangle {
+            required property int index
+
+            implicitWidth: 6
+            implicitHeight: 6
+            radius: 3
             color: QfTheme.mainColor
+            opacity: index === newsPageIndicator.currentIndex ? 1 : 0.3
+          }
+        }
 
-            onClicked: {
-              feedbackView.currentIndex = 0;
+        QfWelcomeCard {
+          id: feedbackView
+          visible: false
+          Layout.fillWidth: true
+          Layout.margins: 6
+          Layout.topMargin: 0
+          Layout.bottomMargin: 24
+          currentIndex: 1
+
+          QfWelcomeCard.Panel {
+            id: ohno
+            closable: true
+            message: qsTr("We're sorry to hear that. Click on the button below to comment or seek support.")
+
+            QfButton {
+              Layout.fillWidth: true
+              Layout.preferredHeight: 36
+              text: qsTr("Reach out")
+              icon.source: QfTheme.getThemeVectorIcon('ic_create_white_24dp')
+
+              onClicked: {
+                Qt.openUrlExternally("https://www.qfield.org/");
+                feedbackView.collapse();
+              }
             }
           }
 
-          QfButton {
-            Layout.fillWidth: true
-            Layout.preferredHeight: 36
-            Layout.preferredWidth: 0
-            text: qsTr("Loving it")
-            icon.source: QfTheme.getThemeVectorIcon('ic_thumb_up_white_24dp')
-            display: AbstractButton.IconOnly
+          QfWelcomeCard.Panel {
+            id: intro
+            closable: true
+            title: qsTr("How's %1 working for you?").arg(Qfield.name)
 
-            onClicked: {
-              if (Qt.platform.os === "android" || Qt.platform.os === "ios" || Qt.platform.os === "windows") {
-                feedbackView.currentIndex = 2;
-              } else {
+            QfButton {
+              Layout.fillWidth: true
+              Layout.preferredHeight: 36
+              Layout.preferredWidth: 0
+              text: qsTr("Could be better")
+              icon.source: QfTheme.getThemeVectorIcon('ic_thumb_down_white_24dp')
+              display: AbstractButton.IconOnly
+              bgcolor: "transparent"
+              color: QfTheme.mainColor
+
+              onClicked: {
+                feedbackView.currentIndex = 0;
+              }
+            }
+
+            QfButton {
+              Layout.fillWidth: true
+              Layout.preferredHeight: 36
+              Layout.preferredWidth: 0
+              text: qsTr("Loving it")
+              icon.source: QfTheme.getThemeVectorIcon('ic_thumb_up_white_24dp')
+              display: AbstractButton.IconOnly
+
+              onClicked: {
+                if (Qt.platform.os === "android" || Qt.platform.os === "ios" || Qt.platform.os === "windows") {
+                  feedbackView.currentIndex = 2;
+                } else {
+                  feedbackView.collapse();
+                }
+              }
+            }
+          }
+
+          QfWelcomeCard.Panel {
+            id: ohyeah
+            closable: true
+            message: qsTr("That's great! We'd love for you to click on the button below and leave a review.")
+
+            QfButton {
+              Layout.fillWidth: true
+              Layout.preferredHeight: 36
+              text: qsTr("Rate us")
+              icon.source: QfTheme.getThemeVectorIcon('ic_star_white_24dp')
+
+              onClicked: {
+                if (Qt.platform.os === "windows") {
+                  Qt.openUrlExternally("https://apps.microsoft.com/detail/xp99h3bcx4bw7f");
+                } else if (Qt.platform.os === "android") {
+                  Qt.openUrlExternally("market://details?id=ch.opengis.qfield");
+                } else if (Qt.platform.os === "ios") {
+                  Qt.openUrlExternally("itms-apps://itunes.apple.com/app/qfield-for-qgis/id1531726814");
+                }
                 feedbackView.collapse();
               }
             }
           }
         }
 
-        QfWelcomeCard.Panel {
-          id: ohyeah
-          closable: true
-          message: qsTr("That's great! We'd love for you to click on the button below and leave a review.")
+        QfWelcomeCard {
+          id: collectionView
+          visible: false
+          Layout.fillWidth: true
+          Layout.margins: 6
+          Layout.topMargin: 0
+          Layout.bottomMargin: 24
+          currentIndex: 1
 
-          QfButton {
-            Layout.fillWidth: true
-            Layout.preferredHeight: 36
-            text: qsTr("Rate us")
-            icon.source: QfTheme.getThemeVectorIcon('ic_star_white_24dp')
+          QfWelcomeCard.Panel {
+            id: collectionOhno
+            message: qsTr("Anonymized metrics collection has been disabled. You can re-enable through the settings panel.")
+          }
 
-            onClicked: {
-              if (Qt.platform.os === "windows") {
-                Qt.openUrlExternally("https://apps.microsoft.com/detail/xp99h3bcx4bw7f");
-              } else if (Qt.platform.os === "android") {
-                Qt.openUrlExternally("market://details?id=ch.opengis.qfield");
-              } else if (Qt.platform.os === "ios") {
-                Qt.openUrlExternally("itms-apps://itunes.apple.com/app/qfield-for-qgis/id1531726814");
+          QfWelcomeCard.Panel {
+            id: collectionIntro
+            message: qsTr("To improve stability for everyone, %1 collects and sends anonymized metrics.").arg(Qfield.name)
+
+            QfButton {
+              Layout.fillWidth: true
+              Layout.preferredHeight: 36
+              Layout.preferredWidth: 0
+              text: qsTr('I prefer not')
+              bgcolor: "transparent"
+              color: QfTheme.mainColor
+
+              onClicked: {
+                qfieldSettings.enableInfoCollection = false;
+                collectionView.collapse();
               }
-              feedbackView.collapse();
             }
-          }
-        }
-      }
 
-      QfWelcomeCard {
-        id: collectionView
-        visible: false
+            QfButton {
+              Layout.fillWidth: true
+              Layout.preferredHeight: 36
+              Layout.preferredWidth: 0
+              text: qsTr('I agree')
 
-        Layout.margins: 6
-        Layout.topMargin: 0
-        Layout.bottomMargin: 24
-        Layout.alignment: Qt.AlignVCenter | Qt.AlignHCenter
-        Layout.fillWidth: true
-        Layout.maximumWidth: 410
-        currentIndex: 1
-
-        QfWelcomeCard.Panel {
-          id: collectionOhno
-          message: qsTr("Anonymized metrics collection has been disabled. You can re-enable through the settings panel.")
-        }
-
-        QfWelcomeCard.Panel {
-          id: collectionIntro
-          message: qsTr("To improve stability for everyone, %1 collects and sends anonymized metrics.").arg(Qfield.name)
-
-          QfButton {
-            Layout.fillWidth: true
-            Layout.preferredHeight: 36
-            Layout.preferredWidth: 0
-            text: qsTr('I prefer not')
-            bgcolor: "transparent"
-            color: QfTheme.mainColor
-
-            onClicked: {
-              qfieldSettings.enableInfoCollection = false;
-              collectionView.collapse();
-            }
-          }
-
-          QfButton {
-            Layout.fillWidth: true
-            Layout.preferredHeight: 36
-            Layout.preferredWidth: 0
-            text: qsTr('I agree')
-
-            onClicked: {
-              qfieldSettings.enableInfoCollection = true;
-              collectionView.collapse();
+              onClicked: {
+                qfieldSettings.enableInfoCollection = true;
+                collectionView.collapse();
+              }
             }
           }
         }
@@ -391,12 +393,14 @@ Page {
 
       Text {
         id: welcomeText
+        objectName: "welcomeText"
         visible: !feedbackView.visible && text !== ""
         Layout.leftMargin: 6
         Layout.rightMargin: 6
         Layout.topMargin: 2
         Layout.bottomMargin: 10
         Layout.fillWidth: true
+        Layout.maximumWidth: 410
         Layout.alignment: Qt.AlignVCenter | Qt.AlignHCenter
         text: ""
         font: QfTheme.defaultFont
@@ -405,31 +409,33 @@ Page {
         wrapMode: Text.WordWrap
       }
 
-      Rectangle {
+      Item {
+        id: welcomeContainer
+        objectName: "welcomeContainer"
         Layout.leftMargin: 6
         Layout.rightMargin: 6
         Layout.topMargin: 8
         Layout.bottomMargin: 8
         Layout.fillWidth: true
         Layout.maximumWidth: 410
-        Layout.preferredHeight: welcomeActions.height
+        Layout.preferredHeight: welcomeContent.height
         Layout.alignment: Qt.AlignVCenter | Qt.AlignHCenter
-        color: "transparent"
 
         ColumnLayout {
-          id: welcomeActions
+          id: welcomeContent
+          objectName: "welcomeContent"
           width: parent.width
           spacing: 12
 
           Container {
             id: welcomeActionsContainer
             objectName: "welcomeActionsContainer"
-            Layout.preferredWidth: Math.min(welcomeActionsListView.contentWidth, welcomeActions.width)
+            Layout.preferredWidth: Math.min(welcomeActionsListView.contentWidth, welcomeContent.width)
             Layout.preferredHeight: Math.max(welcomeActionCloud.height, welcomeActionLocalProjects.height, welcomeActionNewProject.height)
             Layout.alignment: Qt.AlignTop | Qt.AlignHCenter
             clip: true
 
-            readonly property real itemWidth: count > 3 ? welcomeActions.width / 3.3 : welcomeActions.width / 3
+            readonly property real itemWidth: count > 3 ? welcomeContent.width / 3.3 : welcomeContent.width / 3
 
             contentItem: ListView {
               id: welcomeActionsListView
@@ -478,25 +484,28 @@ Page {
           }
 
           Text {
-            id: recentText
+            id: recentProjectsText
+            objectName: "recentProjectsText"
             Layout.fillWidth: true
             Layout.topMargin: 18
-            visible: table.count > 0
-            text: qsTr("Recently Opened")
-            font.pointSize: QfTheme.tipFont.pointSize
-            font.bold: true
+            visible: recentProjectsList.count > 0
+            font: QfTheme.strongTipFont
             color: QfTheme.mainTextColor
             horizontalAlignment: Text.AlignHCenter
             wrapMode: Text.WordWrap
+            text: qsTr("Recently Opened")
           }
 
           Rectangle {
+            id: recentProjectsContainer
+            objectName: "recentProjectsContainer"
             Layout.fillWidth: true
-            Layout.preferredHeight: table.height
+            Layout.preferredHeight: recentProjectsList.height
             color: "transparent"
 
             ListView {
-              id: table
+              id: recentProjectsList
+              objectName: "recentProjectsList"
               ScrollBar.vertical: QfScrollBar {}
               flickableDirection: Flickable.AutoFlickIfNeeded
               boundsBehavior: Flickable.StopAtBounds
@@ -543,10 +552,10 @@ Page {
                     if (!firstRun && firstShown === false)
                       notes.push(qsTr("Last session"));
                   }
-                  if (ProjectPath === registry.defaultProject) {
+                  if (ProjectPath === welcomeSettings.defaultProject) {
                     notes.push(qsTr("Default project"));
                   }
-                  if (ProjectPath === registry.baseMapProject) {
+                  if (ProjectPath === welcomeSettings.baseMapProject) {
                     notes.push(qsTr("Base map"));
                   }
                   if (notes.length > 0) {
@@ -561,7 +570,7 @@ Page {
                 property Item pressedItem
                 anchors.fill: parent
                 onClicked: mouse => {
-                  var item = table.itemAt(mouse.x, mouse.y);
+                  var item = recentProjectsList.itemAt(mouse.x, mouse.y);
                   if (item) {
                     switch (item.type) {
                     case QfProjectListModel.ProjectType.CloudProject:
@@ -581,7 +590,7 @@ Page {
                   }
                 }
                 onPressed: mouse => {
-                  var item = table.itemAt(mouse.x, mouse.y);
+                  var item = recentProjectsList.itemAt(mouse.x, mouse.y);
                   if (item) {
                     pressedItem = item;
                     pressedItem.isPressed = true;
@@ -600,7 +609,7 @@ Page {
                   }
                 }
                 onPressAndHold: mouse => {
-                  var item = table.itemAt(mouse.x, mouse.y);
+                  var item = recentProjectsList.itemAt(mouse.x, mouse.y);
                   if (item) {
                     recentProjectActions.recentProjectPath = item.path;
                     recentProjectActions.recentProjectType = item.type;
@@ -629,11 +638,11 @@ Page {
                   height: visible ? 48 : 0
                   leftPadding: QfTheme.menuItemCheckLeftPadding
                   checkable: true
-                  checked: recentProjectActions.recentProjectPath === registry.defaultProject
+                  checked: recentProjectActions.recentProjectPath === welcomeSettings.defaultProject
 
                   text: qsTr("Default project")
                   onTriggered: {
-                    registry.defaultProject = recentProjectActions.recentProjectPath === registry.defaultProject ? '' : recentProjectActions.recentProjectPath;
+                    welcomeSettings.defaultProject = recentProjectActions.recentProjectPath === welcomeSettings.defaultProject ? '' : recentProjectActions.recentProjectPath;
                   }
                 }
 
@@ -646,11 +655,11 @@ Page {
                   height: visible ? 48 : 0
                   leftPadding: QfTheme.menuItemCheckLeftPadding
                   checkable: true
-                  checked: recentProjectActions.recentProjectPath === registry.baseMapProject
+                  checked: recentProjectActions.recentProjectPath === welcomeSettings.baseMapProject
 
                   text: qsTr("Individual datasets base map")
                   onTriggered: {
-                    registry.baseMapProject = recentProjectActions.recentProjectPath === registry.baseMapProject ? '' : recentProjectActions.recentProjectPath;
+                    welcomeSettings.baseMapProject = recentProjectActions.recentProjectPath === welcomeSettings.baseMapProject ? '' : recentProjectActions.recentProjectPath;
                   }
                 }
 
@@ -678,9 +687,12 @@ Page {
           }
 
           RowLayout {
+            id: reloadOnLaunchContainer
+            objectName: "reloadOnLaunchContainer"
             Layout.leftMargin: 10
             Layout.rightMargin: 10
             Layout.bottomMargin: mainWindow.sceneBottomMargin
+
             Label {
               Layout.fillWidth: true
               Layout.alignment: Qt.AlignVCenter
@@ -690,23 +702,23 @@ Page {
               wrapMode: Text.WordWrap
               color: QfTheme.mainTextColor
 
-              text: registry.defaultProject != '' ? qsTr('Load default project on launch') : qsTr('Load last opened project on launch')
+              text: welcomeSettings.defaultProject != '' ? qsTr('Load default project on launch') : qsTr('Load last opened project on launch')
 
               MouseArea {
                 anchors.fill: parent
-                onClicked: reloadOnLaunch.checked = !reloadOnLaunch.checked
+                onClicked: reloadOnLaunchSwitch.checked = !reloadOnLaunchSwitch.checked
               }
             }
 
             QfSwitch {
-              id: reloadOnLaunch
+              id: reloadOnLaunchSwitch
               Layout.preferredWidth: implicitContentWidth
               Layout.alignment: Qt.AlignVCenter
               width: implicitContentWidth
 
-              checked: registry.loadProjectOnLaunch
+              checked: welcomeSettings.loadProjectOnLaunch
               onCheckedChanged: {
-                registry.loadProjectOnLaunch = checked;
+                welcomeSettings.loadProjectOnLaunch = checked;
               }
             }
           }
@@ -725,7 +737,8 @@ Page {
     }
 
     QfActionButton {
-      id: currentProjectButton
+      id: welcomeCurrentProjectActionButton
+      objectName: "welcomeCurrentProjectActionButton"
       toolImage: QfTheme.getThemeVectorIcon('ic_arrow_left_white_24dp')
       toolText: qsTr('Return to map')
       backgroundless: true
@@ -738,7 +751,8 @@ Page {
     }
 
     QfToolButton {
-      id: settingsButton
+      id: welcomeSettingsButton
+      objectName: "welcomeSettingsButton"
       iconSource: QfTheme.getThemeVectorIcon('ic_tune_white_24dp')
       iconColor: QfTheme.mainTextColor
       bgcolor: "transparent"
@@ -751,7 +765,8 @@ Page {
   }
 
   QfToolButton {
-    id: exitButton
+    id: welcomeExitButton
+    objectName: "welcomeExitButton"
     visible: (Qt.platform.os === "ios" || Qt.platform.os === "android" || mainWindow.sceneBorderless)
     anchors {
       top: parent.top
@@ -931,7 +946,7 @@ Page {
       } else {
         var firstRun = !settings.valueBool("/QField/FirstRunDone", false);
         if (firstRun) {
-          welcomeText.text = table.count > 0 ? qsTr("First time using this application? Try the sample projects listed below.") : "";
+          welcomeText.text = recentProjectsList.count > 0 ? qsTr("First time using this application? Try the sample projects listed below.") : "";
           settings.setValue("/QField/FirstRunDone", true);
           settings.setValue("/QField/showMapCanvasGuide", true);
         } else {
@@ -996,9 +1011,9 @@ Page {
       }
     }
     settings.setValue("/QField/RunCount", runCount + 1);
-    if (registry.defaultProject != '') {
-      if (!QfFileUtils.fileExists(registry.defaultProject)) {
-        registry.defaultProject = '';
+    if (welcomeSettings.defaultProject != '') {
+      if (!QfFileUtils.fileExists(welcomeSettings.defaultProject)) {
+        welcomeSettings.defaultProject = '';
       }
     }
   }
