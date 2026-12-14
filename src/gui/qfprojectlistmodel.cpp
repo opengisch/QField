@@ -124,6 +124,7 @@ void QfProjectListModel::reloadModel()
     if ( match != mProjects.end() )
     {
       qsizetype idx = std::distance( mProjects.begin(), match );
+      mProjects[idx].title = recent.title;
       mProjects[idx].lastOpened = recent.lastOpened;
     }
     else
@@ -144,13 +145,13 @@ void QfProjectListModel::reloadModel()
         continue;
       }
 
-      if ( !titles.contains( project.title ) )
+      if ( !titles.contains( project.title, Qt::CaseInsensitive ) )
       {
         titles << project.title;
       }
       else
       {
-        if ( !duplicateTitles.contains( project.title ) )
+        if ( !duplicateTitles.contains( project.title, Qt::CaseInsensitive ) )
         {
           duplicateTitles << project.title;
         }
@@ -167,11 +168,14 @@ void QfProjectListModel::reloadModel()
       if ( duplicateTitles.contains( project.title ) )
       {
         QFileInfo fi( project.path );
-        QString prefixedTitle = fi.completeBaseName();
+        QString prefixedTitle = project.title;
         for ( int j = 0; j < i + 1; j++ )
         {
           fi = QFileInfo( fi.absolutePath() );
-          prefixedTitle = QStringLiteral( "%1/" ).arg( fi.fileName() ) + prefixedTitle;
+          if ( j >= i )
+          {
+            prefixedTitle = QStringLiteral( "%1/" ).arg( fi.fileName() ) + prefixedTitle;
+          }
         }
         project.title = prefixedTitle;
       }
