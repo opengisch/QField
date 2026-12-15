@@ -373,7 +373,7 @@ void QfProjectListModel::onCloudProjectsModelDataChanged( const QModelIndex &top
     return;
   }
 
-  if ( !roles.contains( QfCloudProjectsModel::ColumnRole::CheckoutRole ) || !roles.contains( QfCloudProjectsModel::ColumnRole::LocalPathRole ) )
+  if ( !roles.contains( QfCloudProjectsModel::ColumnRole::LocalPathRole ) )
   {
     return;
   }
@@ -388,7 +388,7 @@ void QfProjectListModel::onCloudProjectsModelDataChanged( const QModelIndex &top
   QString localCloudProjectDirectory = QStringLiteral( "%1%2%3%2%4" ).arg( QfCloudUtils::localCloudDirectory(), QDir::separator(), mCloudProjectsModel->cloudConnection()->username(), cloudProjectId );
   auto match = std::find_if( mProjects.begin(), mProjects.end(), [localCloudProjectDirectory]( const Project &project ) { return project.path.startsWith( localCloudProjectDirectory ); } );
 
-  if ( cloudProject->checkout() == QfCloudProject::ProjectCheckout::RemoteCheckout )
+  if ( cloudProject->localPath().isEmpty() )
   {
     if ( match != mProjects.end() )
     {
