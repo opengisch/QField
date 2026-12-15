@@ -21,12 +21,79 @@
 
 #include <QDir>
 #include <QDirIterator>
+#include <QJsonArray>
 #include <QSettings>
 
 
 QfProjectListModel::QfProjectListModel( QObject *parent )
   : QAbstractListModel( parent )
 {
+  QSettings settings;
+  const bool sampleProjectsAdded = settings.value( QStringLiteral( "QField/recentProjectsAdded" ), false ).toBool();
+  if ( !sampleProjectsAdded )
+  {
+    QList<Project> recents = recentProjects();
+    const QString sampleProjectsDirectory = QfPlatformUtilities::instance()->systemLocalDataLocation( QLatin1String( "sample_projects" ) );
+    const QString sampleProjectsJson = QStringLiteral( "%1/sample_projects.json" ).arg( sampleProjectsDirectory );
+    if ( QFileInfo::exists( sampleProjectsJson ) )
+    {
+      bool sampleProjectsJsonIsValid = true;
+      QFile sampleProjectsFile( sampleProjectsJson );
+      QJsonDocument doc;
+      if ( sampleProjectsFile.open( QIODevice::ReadOnly ) )
+      {
+        QJsonParseError error;
+        doc = QJsonDocument::fromJson( sampleProjectsFile.readAll(), &error );
+        if ( doc.isNull() || !doc.isArray() )
+        {
+          sampleProjectsJsonIsValid = false;
+        }
+      }
+      else
+      {
+        sampleProjectsJsonIsValid = false;
+      }
+
+      if ( sampleProjectsJsonIsValid )
+      {
+        QDir applicationDir( QStringLiteral( "%1%2%3" ).arg( QfPlatformUtilities::instance()->applicationDirectory(), QDir::separator(), QStringLiteral( "Imported Projects" ) ) );
+
+        const QJsonArray values = doc.array();
+        for ( const QJsonValueConstRef &value : values )
+        {
+          if ( !value.isObject() )
+          {
+            continue;
+          }
+
+          const QJsonObject valueObject = value.toObject();
+          const QString sampleProjectDirectory = QFileInfo( QUrl( valueObject.value( QStringLiteral( "link" ) ).toString() ).fileName() ).completeBaseName();
+          QDirIterator sampleProjectIt = QDirIterator( applicationDir.absoluteFilePath( sampleProjectDirectory ), QStringList() << "*.qgz"
+                                                                                                                                << "*.qgs",
+                                                       QDir::Files | QDir::NoDotAndDotDot );
+          if ( sampleProjectIt.hasNext() )
+          {
+            // Sample project already imported from a previous installation, use that
+            sampleProjectIt.next();
+            recents.append( Project( ProjectType::LocalProject,
+                                     valueObject.value( QStringLiteral( "title" ) ).toString(),
+                                     sampleProjectIt.fileInfo().absoluteFilePath(),
+                                     getThumbnailForFilePath( sampleProjectIt.fileInfo().absoluteFilePath() ) ) );
+          }
+          else
+          {
+            recents.append( Project( ProjectType::LinkProject,
+                                     valueObject.value( QStringLiteral( "title" ) ).toString(),
+                                     valueObject.value( QStringLiteral( "link" ) ).toString(),
+                                     QStringLiteral( "%1/%2" ).arg( sampleProjectsDirectory, valueObject.value( QStringLiteral( "thumbnail" ) ).toString() ) ) );
+          }
+        }
+      }
+    }
+    updateRecentProjects( recents );
+    settings.setValue( QStringLiteral( "QField/recentProjectsAdded" ), true );
+  }
+
   reloadModel();
 }
 
@@ -109,7 +176,7 @@ void QfProjectListModel::reloadModel()
   {
     // Do not add non-existent projects (disconnected drive, deleted file, etc)
     QFileInfo fi( recent.path );
-    if ( !fi.exists() )
+    if ( recent.type != ProjectType::LinkProject && !fi.exists() )
     {
       continue;
     }
