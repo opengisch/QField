@@ -18,6 +18,7 @@
 #include "qfield.h"
 #include "qfplatformutilities.h"
 #include "qfprojectlistmodel.h"
+#include "qgsquickmapcanvasmap.h"
 
 #include <QDir>
 #include <QDirIterator>
@@ -539,6 +540,40 @@ void QfProjectListModel::updateRecentProjects( const QList<Project> &projects )
   }
 }
 
+void QfProjectListModel::saveProjectThumbnail( QgsProject *project, QgsQuickMapCanvasMap *mapCanvas )
+{
+  if ( !project || !mapCanvas || mapCanvas->isRendering() )
+  {
+    return;
+  }
+
+  const bool isDataset = project->readBoolEntry( QStringLiteral( "QField" ), QStringLiteral( "isDataset" ) );
+  const QString filePath = isDataset ? project->readEntry( QStringLiteral( "QField" ), QStringLiteral( "datasetPath" ) ) : project->absoluteFilePath();
+  if ( filePath.isEmpty() )
+  {
+    return;
+  }
+
+  const QImage grab = mapCanvas->image();
+  if ( grab.isNull() )
+  {
+    return;
+  }
+
+  const int pixels = std::min( grab.width(), grab.height() );
+  const QRect rect( ( grab.width() - pixels ) / 2, ( grab.height() - pixels ) / 2, pixels, pixels );
+  const QImage image = grab.copy( rect );
+  const QString imagePath = QStringLiteral( "%1.png" ).arg( filePath );
+  image.save( imagePath );
+
+  auto match = std::find_if( mProjects.begin(), mProjects.end(), [filePath]( const Project &project ) { return project.path == filePath; } );
+  if ( match != mProjects.end() )
+  {
+    qsizetype idx = std::distance( mProjects.begin(), match );
+    mProjects[idx].thumbnail = imagePath;
+    emit dataChanged( index( idx, 0 ), index( idx, 0 ), QList<int>() << QfProjectListModel::Role::ProjectThumbnailRole );
+  }
+}
 
 QfProjectSortFilterListModel::QfProjectSortFilterListModel( QObject *parent )
   : QSortFilterProxyModel( parent )

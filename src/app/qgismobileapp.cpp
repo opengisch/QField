@@ -508,18 +508,6 @@ void QgisMobileapp::onAfterFirstRendering()
   }
 }
 
-void QgisMobileapp::onMapCanvasRefreshed()
-{
-  disconnect( mMapCanvas, &QgsQuickMapCanvasMap::mapCanvasRefreshed, this, &QgisMobileapp::onMapCanvasRefreshed );
-  if ( !mProjectFilePath.isEmpty() )
-  {
-    if ( !QFileInfo::exists( QStringLiteral( "%1.png" ).arg( mProjectFilePath ) ) )
-    {
-      saveProjectPreviewImage();
-    }
-  }
-}
-
 bool QgisMobileapp::loadProjectFile( const QString &path, const QString &name )
 {
   QFileInfo fi( path );
@@ -532,8 +520,6 @@ bool QgisMobileapp::loadProjectFile( const QString &path, const QString &name )
   const QString suffix = fi.suffix().toLower();
   if ( SUPPORTED_PROJECT_EXTENSIONS.contains( suffix ) || SUPPORTED_VECTOR_EXTENSIONS.contains( suffix ) || SUPPORTED_RASTER_EXTENSIONS.contains( suffix ) )
   {
-    saveProjectPreviewImage();
-
     if ( !mProjectFilePath.isEmpty() )
     {
       mPluginManager->unloadPlugin( QfPluginManager::findProjectPlugin( mProjectFilePath ) );
@@ -647,6 +633,8 @@ void QgisMobileapp::readProjectFile()
   if ( projectLoaded )
   {
     mProject->writeEntry( QStringLiteral( "QField" ), QStringLiteral( "isDataset" ), false );
+    mProject->writeEntry( QStringLiteral( "QField" ), QStringLiteral( "datasetPath" ), QString() );
+
     if ( !QFileInfo::exists( mProject->homePath() ) )
     {
       // When a custom home path is not available, revert to the project file path
@@ -865,6 +853,7 @@ void QgisMobileapp::readProjectFile()
     mProject->setTitle( mProjectFileName );
     mProject->setPresetHomePath( fi.absolutePath() );
     mProject->writeEntry( QStringLiteral( "QField" ), QStringLiteral( "isDataset" ), true );
+    mProject->writeEntry( QStringLiteral( "QField" ), QStringLiteral( "datasetPath" ), mProjectFileName );
 
     for ( QgsMapLayer *l : std::as_const( vectorTileLayers ) )
     {
@@ -1007,8 +996,6 @@ void QgisMobileapp::readProjectFile()
   QfProjectInfo::restoreSettings( mProjectFilePath, mProject, mMapCanvas, mFlatLayerTree );
   emit loadProjectEnded( mProjectFilePath, mProjectFileName );
   mTrackingModel->createProjectTrackers( mProject );
-
-  connect( mMapCanvas, &QgsQuickMapCanvasMap::mapCanvasRefreshed, this, &QgisMobileapp::onMapCanvasRefreshed );
 
   const QString projectPluginPath = QfPluginManager::findProjectPlugin( mProjectFilePath );
   if ( !projectPluginPath.isEmpty() )
@@ -1347,26 +1334,9 @@ void QgisMobileapp::clearProject()
   mProjectFilePath = QString();
 }
 
-void QgisMobileapp::saveProjectPreviewImage()
-{
-  if ( !mProjectFilePath.isEmpty() && mMapCanvas && !mMapCanvas->isRendering() )
-  {
-    const QImage grab = mMapCanvas->image();
-    if ( !grab.isNull() )
-    {
-      const int pixels = std::min( grab.width(), grab.height() );
-      const QRect rect( ( grab.width() - pixels ) / 2, ( grab.height() - pixels ) / 2, pixels, pixels );
-      const QImage img = grab.copy( rect );
-      img.save( QStringLiteral( "%1.png" ).arg( mProjectFilePath ) );
-    }
-  }
-}
-
 QgisMobileapp::~QgisMobileapp()
 {
   QfPlatformUtilities::instance()->stopPositioningService();
-
-  saveProjectPreviewImage();
 
   mPluginManager->unloadPlugins();
 
