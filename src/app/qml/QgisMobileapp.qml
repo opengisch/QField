@@ -5318,11 +5318,25 @@ ApplicationWindow {
 
       dashBoard.projectLoading = false;
       projectListModel.addRecentProject(name, path);
+      mapCanvasThumbnailConnection.enabled = true;
       mapCanvasTour.startOnFreshRun();
     }
 
     function onSetMapExtent(extent) {
       mapCanvas.mapSettings.extent = extent;
+    }
+  }
+
+  Connections {
+    id: mapCanvasThumbnailConnection
+    enabled: false
+    target: mapCanvasMap
+
+    function onIsRenderingChanged() {
+      if (!mapCanvasMap.isRendering) {
+        projectListModel.saveProjectThumbnail(qgisProject, mapCanvasMap.mapCanvasWrapper);
+        mapCanvasThumbnailConnection.enabled = false;
+      }
     }
   }
 

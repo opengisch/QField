@@ -22,6 +22,7 @@
 #include <QDateTime>
 #include <QSortFilterProxyModel>
 
+class QgsQuickMapCanvasMap;
 
 /**
  * \ingroup gui
@@ -80,6 +81,8 @@ class QfProjectListModel : public QAbstractListModel
      * \param path the project path
      */
     Q_INVOKABLE void removeRecentProject( const QString &path );
+
+    Q_INVOKABLE void saveProjectThumbnail( QgsProject *project, QgsQuickMapCanvasMap *mapCanvas );
 
     /**
      * Returns the source cloud projects model from which the filtered list is derived.
