@@ -5019,7 +5019,7 @@ ApplicationWindow {
         if (QfFileUtils.fileExists(path)) {
           // A project or dataset path is provided, load it
           iface.loadFile(path);
-          projectListModel.removeRecentProject(recentProjectActions.recentProjectPath);
+          projectListModel.removeRecentProject(originalUrl);
         } else {
           // A directory path is provided, display it
           qfieldLocalDataPickerScreen.model.currentPath = path;
