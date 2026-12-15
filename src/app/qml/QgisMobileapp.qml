@@ -5943,6 +5943,7 @@ ApplicationWindow {
 
   QfDialog {
     id: importPermissionDialog
+    objectName: "importPermissionDialog"
     parent: mainWindow.contentItem
     z: 10000 // 1000s are embedded feature forms, user a higher value to insure the dialog will always show above embedded feature forms
 
