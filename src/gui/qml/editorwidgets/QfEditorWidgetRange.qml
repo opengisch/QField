@@ -65,7 +65,7 @@ QfEditorWidgetBase {
             return qsTr("NULL");
           }
           const parsedValue = parseValueToNumber(value);
-          const displayValue = parseNumberToLocaleString(parsedValue, rangeItem.precision);
+          const displayValue = parseNumberToLocaleString(parsedValue, rangeItem.precision, false);
           return rangeItem.suffix ? displayValue + " " + rangeItem.suffix : displayValue;
         }
       }
@@ -142,7 +142,7 @@ QfEditorWidgetBase {
           }
 
           const parsedValue = parseValueToNumber(value);
-          return parseNumberToLocaleString(parsedValue, activeFocus ? -1 : rangeItem.precision);
+          return parseNumberToLocaleString(parsedValue, activeFocus ? -1 : rangeItem.precision, activeFocus);
         }
       }
 
@@ -238,7 +238,7 @@ QfEditorWidgetBase {
         height: Math.max(QfTheme.toolButtonSize, fontMetrics.height + 20)
         elide: Text.ElideRight
         text: {
-          const formattedValue = parseNumberToLocaleString(slider.value, rangeItem.precision) + ' ' + rangeItem.suffix;
+          const formattedValue = parseNumberToLocaleString(slider.value, rangeItem.precision, false) + ' ' + rangeItem.suffix;
           if (isEmpty) {
             return qsTr("Empty");
           } else if (isNull) {

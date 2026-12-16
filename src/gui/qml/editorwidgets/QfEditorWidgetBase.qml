@@ -65,7 +65,7 @@ Item {
     return parsedValue;
   }
 
-  function parseNumberToLocaleString(number, precision) {
+  function parseNumberToLocaleString(number, precision, omitGroupSeparator) {
     const parsedNumber = parseFloat(number);
     if (isNaN(parsedNumber)) {
       return '';
@@ -73,6 +73,10 @@ Item {
 
     const numberParts = parsedNumber.toString().split(".");
     const numberPrecision = numberParts.length > 1 ? numberParts[1].length : 0;
-    return Number(parsedNumber).toLocaleString(Qt.locale(), 'f', precision > -1 ? precision : numberPrecision);
+    let loc = Qt.locale();
+    if (omitGroupSeparator) {
+      loc.numberOptions = Locale.OmitGroupSeparator;
+    }
+    return Number(parsedNumber).toLocaleString(loc, 'f', precision > -1 ? precision : numberPrecision);
   }
 }
