@@ -92,7 +92,7 @@ QfEditorWidgetBase {
 
       if (validator !== null) {
         const parsedValue = parseValueToNumber(value);
-        return parseNumberToLocaleString(parsedValue, -1);
+        return parseNumberToLocaleString(parsedValue, -1, activeFocus);
       } else {
         return value;
       }

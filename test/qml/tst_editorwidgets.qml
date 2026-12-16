@@ -249,7 +249,7 @@ TestCase {
   function test_01_range() {
     const widgetStyleLoader = range.children[0];
     const textField = widgetStyleLoader.item.children[0];
-    compare(textField.text, range.parseNumberToLocaleString(range.default_value, range.precision) + "");
+    compare(textField.text, range.parseNumberToLocaleString(range.default_value, range.precision, false) + "");
     range.config = {
       "Style": undefined,
       "Precision": undefined,
@@ -272,7 +272,7 @@ TestCase {
     compare(range.min, -Infinity);
     compare(range.max, Infinity);
 
-    compare(textField.text, range.parseNumberToLocaleString(3, range.precision));
+    compare(textField.text, range.parseNumberToLocaleString(3, range.precision, false));
     range.config = {
       "Style": "Slider",
       "Precision": 4,
