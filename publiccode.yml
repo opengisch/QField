@@ -7,6 +7,7 @@ publiccodeYmlVersion: '1'
 name: QField
 url: 'https://github.com/opengisch/QField'
 logo: https://raw.githubusercontent.com/opengisch/QField/master/images/icons/qfield_logo.svg
+softwareVersion: "latest"
 
 categories:
   - collaboration
