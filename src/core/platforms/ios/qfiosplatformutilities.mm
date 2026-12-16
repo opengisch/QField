@@ -931,7 +931,7 @@ void QfIosPlatformUtilities::sendDatasetTo( const QString &path ) const
     }
     QString tempZipPath = QStandardPaths::writableLocation( QStandardPaths::CacheLocation ) + QStringLiteral( "/" ) + QFileInfo( path ).fileName() + QStringLiteral( ".zip" );
     QFile::remove( tempZipPath );
-    if ( QgsZipUtils::zip( tempZipPath, paths ) )
+    if ( QfFileUtils::zip( tempZipPath, paths, QString(), false ) )
     {
       items = [NSMutableArray array];
       [items addObject:[NSURL fileURLWithPath:tempZipPath.toNSString()]];
@@ -967,7 +967,7 @@ void QfIosPlatformUtilities::sendCompressedFolderTo(
     files << it.next();
   }
 
-  if ( files.isEmpty() || !QgsZipUtils::zip( tempZipPath, files ) )
+  if ( files.isEmpty() || !QfFileUtils::zip( tempZipPath, files, path, false ) )
   {
     return;
   }
