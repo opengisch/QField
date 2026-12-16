@@ -408,7 +408,7 @@ void QfPlatformUtilities::sendCompressedFolderTo( const QString &path, const QSt
     files << it.next();
   }
 
-  if ( files.isEmpty() || !QgsZipUtils::zip( tempZipPath, files ) )
+  if ( files.isEmpty() || !QfFileUtils::zip( tempZipPath, files, path, false ) )
   {
     return;
   }
@@ -431,7 +431,7 @@ void QfPlatformUtilities::sendCompressedFilesTo( const QStringList &paths ) cons
     }
   }
 
-  if ( files.isEmpty() || !QgsZipUtils::zip( tempZipPath, files ) )
+  if ( files.isEmpty() || !QfFileUtils::zip( tempZipPath, files, QString(), false ) )
   {
     return;
   }
