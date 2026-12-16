@@ -179,11 +179,8 @@ ListView {
             iconSource: !Visible ? QfTheme.getThemeVectorIcon('ic_hide_green_48dp') : QfTheme.getThemeVectorIcon('ic_show_green_48dp')
             iconColor: isSelectedLayer ? QfTheme.mainOverlayColor : QfTheme.mainTextColor
             bgcolor: "transparent"
-            enabled: legend.isInteractive && allowActiveLayerChange
+            enabled: legend.isInteractive
             onClicked: {
-              if (projectInfo.activeLayer === VectorLayerPointer) {
-                return;
-              }
               layerTree.setData(legend.model.index(index, 0), !Visible, QfFlatLayerTreeModel.Visible);
               if (flatLayerTree.mapTheme === '') {
                 projectInfo.saveLayerTreeState();
