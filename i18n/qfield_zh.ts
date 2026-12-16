@@ -3121,75 +3121,103 @@ Cancel to make a minimal device scan instead.</source>
     </message>
     <message>
         <source>A network error has occurred, please try again.</source>
-        <translation type="unfinished"/>
+        <translation>网络出现错误，请重试。</translation>
     </message>
     <message>
         <source>The request took too long to finish, please retry</source>
-        <translation type="unfinished"/>
+        <translation>请求完成时间过长，请重试</translation>
     </message>
     <message>
         <source>The request has been aborted</source>
-        <translation type="unfinished"/>
+        <translation>请求已中止</translation>
     </message>
     <message>
         <source>The request has failed due to network error</source>
-        <translation type="unfinished"/>
+        <translation>由于网络错误，请求失败</translation>
     </message>
     <message>
         <source>A server error has occurred, please try again.</source>
-        <translation type="unfinished"/>
+        <translation>服务器出现错误，请重试。</translation>
     </message>
     <message>
         <source>No server details provided</source>
-        <translation type="unfinished"/>
+        <translation>未提供服务器详细信息</translation>
     </message>
     <message>
         <source>Server Error (%1)</source>
-        <translation type="unfinished"/>
+        <translation>服务器错误 (%1)</translation>
     </message>
     <message>
         <source>Network Error (%1)</source>
-        <translation type="unfinished"/>
+        <translation>网络错误 (%1)</translation>
     </message>
     <message>
         <source>Server Error (%1) </source>
-        <translation type="unfinished"/>
+        <translation>服务器错误 (%1) </translation>
     </message>
     <message>
         <source>Network Error (%1) </source>
-        <translation type="unfinished"/>
+        <translation>网络错误 (%1)</translation>
     </message>
     <message>
         <source>Unknown QFieldCloud error</source>
-        <translation type="unfinished"/>
+        <translation>未知QFieldCloud错误</translation>
     </message>
     <message>
         <source>Validation error</source>
-        <translation type="unfinished"/>
+        <translation>验证错误</translation>
     </message>
     <message>
         <source>Multiple projects</source>
-        <translation type="unfinished"/>
+        <translation>工程集</translation>
     </message>
     <message>
         <source>Project does not contain a valid QGIS project file</source>
-        <translation type="unfinished"/>
+        <translation>工程不包含有效的QGIS工程文件</translation>
     </message>
     <message>
         <source>QGIS is unabled to export the project</source>
-        <translation type="unfinished"/>
+        <translation>QGIS无法导出工程</translation>
     </message>
     <message>
         <source>QGIS is unable to open the project</source>
-        <translation type="unfinished"/>
+        <translation>QGIS无法打开工程</translation>
     </message>
     <message>
         <source>The project owner&apos;s available storage is full</source>
-        <translation type="unfinished"/>
+        <translation>工程所有者的可用存储空间已满</translation>
     </message>
     <message>
         <source>The project owner&apos;s subscription plan is insufficient</source>
-        <translation type="unfinished"/>
+        <translation>工程所有者的订阅计划不足</translation>
+    </message>
+    <message>
+        <source>Not authenticated</source>
+        <translation>未认证</translation>
+    </message>
+    <message>
+        <source>Authentication failed</source>
+        <translation>认证失败</translation>
+    </message>
+    <message>
+        <source>Token authentication failed</source>
+        <translation>令牌认证失败</translation>
+    </message>
+    <message>
+        <source>Too many failed login attempts</source>
+        <translation>登录尝试失败次数过多</translation>
+    </message>
+    <message>
+        <source>Permission denied</source>
+        <translation>权限不足</translation>
+    </message>
+    <message>
+        <source>Multiple contents</source>
+        <translation>多项内容</translation>
+    </message>
+    <message>
+        <source>Restricted project modification</source>
+        <translation>受限工程修改</translation>
     </message>
 </context>
 <context>
@@ -5055,6 +5083,10 @@ While you can still view and use the project, it is strongly recommended to rese
         <source>Failed to discard change</source>
         <translation>无法放弃更改</translation>
     </message>
+    <message>
+        <source>The project was not found or could not be accessed remotely</source>
+        <translation>未找到或无法远程访问该工程</translation>
+    </message>
 </context>
 <context>
     <name>QfCloudProject</name>
@@ -5282,10 +5314,6 @@ While you can still view and use the project, it is strongly recommended to rese
         <translation type="unfinished"/>
     </message>
     <message>
-        <source>Network is not currently active. We will push the changes automatically once you are back online.</source>
-        <translation>网络当前处于非活动状态。一旦您恢复网络连接，我们将自动推送更改。</translation>
-    </message>
-    <message>
         <source>Project creation requires a name</source>
         <translation>工程创建需要一个名称</translation>
     </message>
@@ -5299,11 +5327,15 @@ While you can still view and use the project, it is strongly recommended to rese
     </message>
     <message>
         <source>Project is currently busy.</source>
-        <translation type="unfinished"/>
+        <translation>工程当前正忙。</translation>
     </message>
     <message>
         <source>Project is invalid, currently failing.</source>
-        <translation type="unfinished"/>
+        <translation>工程无效，当前失败。</translation>
+    </message>
+    <message>
+        <source>Network is not currently active. We will upload the changes automatically once you are back online.</source>
+        <translation>网络当前处于非活动状态。一旦您恢复网络连接，我们将自动上传更改。</translation>
     </message>
 </context>
 <context>
@@ -10056,7 +10088,7 @@ to show actions</source>
     </message>
     <message>
         <source>Changes successfully uploaded to QFieldCloud</source>
-        <translation type="unfinished"/>
+        <translation>更改已成功上传至QFieldCloud</translation>
     </message>
 </context>
 <context>

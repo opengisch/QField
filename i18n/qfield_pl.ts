@@ -3197,6 +3197,34 @@ Anuluj, aby wykonać zamiast tego minimalne skanowanie urządzeń.</translation>
         <source>The project owner&apos;s subscription plan is insufficient</source>
         <translation>Plan subskrypcyjny dla właściciela projektu jest niewystarczający</translation>
     </message>
+    <message>
+        <source>Not authenticated</source>
+        <translation>Nieautoryzowany</translation>
+    </message>
+    <message>
+        <source>Authentication failed</source>
+        <translation>Uwierzytelnianie nie powiodło się</translation>
+    </message>
+    <message>
+        <source>Token authentication failed</source>
+        <translation>Uwierzytelnianie za pomocą tokenu nie powiodło się</translation>
+    </message>
+    <message>
+        <source>Too many failed login attempts</source>
+        <translation>Zbyt wiele nieudanych prób logowania</translation>
+    </message>
+    <message>
+        <source>Permission denied</source>
+        <translation>Odmowa dostępu</translation>
+    </message>
+    <message>
+        <source>Multiple contents</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Restricted project modification</source>
+        <translation>Ograniczona modyfikacja projektu</translation>
+    </message>
 </context>
 <context>
     <name>QfAbout</name>
@@ -5061,6 +5089,10 @@ Chociaż nadal możesz wyświetlać i używać projektu, zdecydowanie zaleca si�
         <source>Failed to discard change</source>
         <translation>Nie udało się odrzucić zmiany</translation>
     </message>
+    <message>
+        <source>The project was not found or could not be accessed remotely</source>
+        <translation type="unfinished"/>
+    </message>
 </context>
 <context>
     <name>QfCloudProject</name>
@@ -5288,10 +5320,6 @@ Chociaż nadal możesz wyświetlać i używać projektu, zdecydowanie zaleca si�
         <translation type="unfinished"/>
     </message>
     <message>
-        <source>Network is not currently active. We will push the changes automatically once you are back online.</source>
-        <translation>Sieć nie jest obecnie aktywna. Zmiany zostaną wprowadzone automatycznie, gdy wrócisz do trybu online.</translation>
-    </message>
-    <message>
         <source>Project creation requires a name</source>
         <translation>Utworzenie projektu wymaga podania jego nazwy</translation>
     </message>
@@ -5310,6 +5338,10 @@ Chociaż nadal możesz wyświetlać i używać projektu, zdecydowanie zaleca si�
     <message>
         <source>Project is invalid, currently failing.</source>
         <translation>Projekt jest nieprawidłowy, obecnie nie działa.</translation>
+    </message>
+    <message>
+        <source>Network is not currently active. We will upload the changes automatically once you are back online.</source>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>

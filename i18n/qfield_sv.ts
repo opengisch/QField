@@ -3193,6 +3193,34 @@ Välj Avbryt för att i stället göra en begränsad enhetssökning.</translatio
         <source>The project owner&apos;s subscription plan is insufficient</source>
         <translation type="unfinished"/>
     </message>
+    <message>
+        <source>Not authenticated</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Authentication failed</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Token authentication failed</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Too many failed login attempts</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Permission denied</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Multiple contents</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Restricted project modification</source>
+        <translation type="unfinished"/>
+    </message>
 </context>
 <context>
     <name>QfAbout</name>
@@ -5056,6 +5084,10 @@ Du kan fortfarande visa och använda projektet, men vi rekommenderar starkt att 
         <source>Failed to discard change</source>
         <translation type="unfinished"/>
     </message>
+    <message>
+        <source>The project was not found or could not be accessed remotely</source>
+        <translation type="unfinished"/>
+    </message>
 </context>
 <context>
     <name>QfCloudProject</name>
@@ -5283,10 +5315,6 @@ Du kan fortfarande visa och använda projektet, men vi rekommenderar starkt att 
         <translation type="unfinished"/>
     </message>
     <message>
-        <source>Network is not currently active. We will push the changes automatically once you are back online.</source>
-        <translation>Nätverket är för närvarande inte aktivt. Vi kommer att skicka ändringarna automatiskt när du är online igen.</translation>
-    </message>
-    <message>
         <source>Project creation requires a name</source>
         <translation>Projektet måste ha ett namn</translation>
     </message>
@@ -5304,6 +5332,10 @@ Du kan fortfarande visa och använda projektet, men vi rekommenderar starkt att 
     </message>
     <message>
         <source>Project is invalid, currently failing.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Network is not currently active. We will upload the changes automatically once you are back online.</source>
         <translation type="unfinished"/>
     </message>
 </context>

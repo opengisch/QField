@@ -3194,6 +3194,34 @@ Cancel·leu per fer una anàlisi mínima del dispositiu.</translation>
         <source>The project owner&apos;s subscription plan is insufficient</source>
         <translation type="unfinished"/>
     </message>
+    <message>
+        <source>Not authenticated</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Authentication failed</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Token authentication failed</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Too many failed login attempts</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Permission denied</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Multiple contents</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Restricted project modification</source>
+        <translation type="unfinished"/>
+    </message>
 </context>
 <context>
     <name>QfAbout</name>
@@ -5059,6 +5087,10 @@ Tot i que encara podeu veure i utilitzar el projecte, es recomana vivament resta
         <source>Failed to discard change</source>
         <translation type="unfinished"/>
     </message>
+    <message>
+        <source>The project was not found or could not be accessed remotely</source>
+        <translation type="unfinished"/>
+    </message>
 </context>
 <context>
     <name>QfCloudProject</name>
@@ -5286,10 +5318,6 @@ Tot i que encara podeu veure i utilitzar el projecte, es recomana vivament resta
         <translation type="unfinished"/>
     </message>
     <message>
-        <source>Network is not currently active. We will push the changes automatically once you are back online.</source>
-        <translation>La xarxa no està activa actualment. Enviarem els canvis automàticament quan torneu a estar en línia.</translation>
-    </message>
-    <message>
         <source>Project creation requires a name</source>
         <translation>La creació d&apos;un projecte requereix un nom</translation>
     </message>
@@ -5307,6 +5335,10 @@ Tot i que encara podeu veure i utilitzar el projecte, es recomana vivament resta
     </message>
     <message>
         <source>Project is invalid, currently failing.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Network is not currently active. We will upload the changes automatically once you are back online.</source>
         <translation type="unfinished"/>
     </message>
 </context>

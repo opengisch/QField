@@ -3190,6 +3190,34 @@ Abbrechen um einen verkürzten Scan durchzuführen. </translation>
         <source>The project owner&apos;s subscription plan is insufficient</source>
         <translation type="unfinished"/>
     </message>
+    <message>
+        <source>Not authenticated</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Authentication failed</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Token authentication failed</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Too many failed login attempts</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Permission denied</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Multiple contents</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Restricted project modification</source>
+        <translation type="unfinished"/>
+    </message>
 </context>
 <context>
     <name>QfAbout</name>
@@ -5052,6 +5080,10 @@ Du kannst das Projekt zwar weiterhin anzeigen und nutzen, aber es wird dringend 
         <source>Failed to discard change</source>
         <translation type="unfinished"/>
     </message>
+    <message>
+        <source>The project was not found or could not be accessed remotely</source>
+        <translation type="unfinished"/>
+    </message>
 </context>
 <context>
     <name>QfCloudProject</name>
@@ -5279,10 +5311,6 @@ Du kannst das Projekt zwar weiterhin anzeigen und nutzen, aber es wird dringend 
         <translation type="unfinished"/>
     </message>
     <message>
-        <source>Network is not currently active. We will push the changes automatically once you are back online.</source>
-        <translation>Netzwerkverbindung ist zur Zeit nicht aktiv. Wir werden die Änderungen hochladen, sobald du wieder online bist.</translation>
-    </message>
-    <message>
         <source>Project creation requires a name</source>
         <translation>Für die Erstellung des Projektes ist ein Name erforderlich</translation>
     </message>
@@ -5300,6 +5328,10 @@ Du kannst das Projekt zwar weiterhin anzeigen und nutzen, aber es wird dringend 
     </message>
     <message>
         <source>Project is invalid, currently failing.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Network is not currently active. We will upload the changes automatically once you are back online.</source>
         <translation type="unfinished"/>
     </message>
 </context>

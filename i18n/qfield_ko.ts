@@ -3191,6 +3191,34 @@ Cancel to make a minimal device scan instead.</source>
         <source>The project owner&apos;s subscription plan is insufficient</source>
         <translation type="unfinished"/>
     </message>
+    <message>
+        <source>Not authenticated</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Authentication failed</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Token authentication failed</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Too many failed login attempts</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Permission denied</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Multiple contents</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Restricted project modification</source>
+        <translation type="unfinished"/>
+    </message>
 </context>
 <context>
     <name>QfAbout</name>
@@ -5054,6 +5082,10 @@ While you can still view and use the project, it is strongly recommended to rese
         <source>Failed to discard change</source>
         <translation type="unfinished"/>
     </message>
+    <message>
+        <source>The project was not found or could not be accessed remotely</source>
+        <translation type="unfinished"/>
+    </message>
 </context>
 <context>
     <name>QfCloudProject</name>
@@ -5281,10 +5313,6 @@ While you can still view and use the project, it is strongly recommended to rese
         <translation type="unfinished"/>
     </message>
     <message>
-        <source>Network is not currently active. We will push the changes automatically once you are back online.</source>
-        <translation>현재 네트워크에 연결되어 있지 않습니다. 온라인 상태가 되면 변경 사항을 자동으로 전송합니다.</translation>
-    </message>
-    <message>
         <source>Project creation requires a name</source>
         <translation>프로젝트를 생성하려면 이름이 필요합니다</translation>
     </message>
@@ -5302,6 +5330,10 @@ While you can still view and use the project, it is strongly recommended to rese
     </message>
     <message>
         <source>Project is invalid, currently failing.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <source>Network is not currently active. We will upload the changes automatically once you are back online.</source>
         <translation type="unfinished"/>
     </message>
 </context>
