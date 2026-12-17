@@ -205,15 +205,15 @@ void QfSnappingUtils::setMapSettings( QgsQuickMapSettings *settings )
     disconnect( mSettings, &QgsQuickMapSettings::layersChanged, this, &QfSnappingUtils::onMapSettingsUpdated );
   }
 
-  if ( settings )
-  {
-    connect( settings, &QgsQuickMapSettings::extentChanged, this, &QfSnappingUtils::onMapSettingsUpdated );
-    connect( settings, &QgsQuickMapSettings::destinationCrsChanged, this, &QfSnappingUtils::onMapSettingsUpdated );
-    connect( settings, &QgsQuickMapSettings::layersChanged, this, &QfSnappingUtils::onMapSettingsUpdated );
-  }
-
   mSettings = settings;
   emit mapSettingsChanged();
+
+  if ( mSettings )
+  {
+    connect( mSettings, &QgsQuickMapSettings::extentChanged, this, &QfSnappingUtils::onMapSettingsUpdated );
+    connect( mSettings, &QgsQuickMapSettings::destinationCrsChanged, this, &QfSnappingUtils::onMapSettingsUpdated );
+    connect( mSettings, &QgsQuickMapSettings::layersChanged, this, &QfSnappingUtils::onMapSettingsUpdated );
+  }
 }
 
 bool QfSnappingUtils::enabled() const
