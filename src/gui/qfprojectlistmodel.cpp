@@ -547,10 +547,26 @@ void QfProjectListModel::addRecentProject( const QString &title, const QString &
     }
   }
 
-  projects.prepend( Project( type, title, path, getThumbnailForFilePath( path ), QDateTime::currentDateTime() ) );
-
+  Project project( type, title, path, getThumbnailForFilePath( path ), QDateTime::currentDateTime() );
+  projects.prepend( project );
   updateRecentProjects( projects );
-  reloadModel();
+
+  auto match = std::find_if( mProjects.begin(), mProjects.end(), [path]( const Project &project ) { return project.path == path; } );
+  if ( match != mProjects.end() )
+  {
+    qsizetype idx = std::distance( mProjects.begin(), match );
+    mProjects[idx].title = project.title;
+    mProjects[idx].lastOpened = project.lastOpened;
+    emit dataChanged( index( idx, 0 ), index( idx, 0 ), QList<int>() << QfProjectListModel::Role::ProjectTitleRole << QfProjectListModel::Role::ProjectLastOpenedRole );
+  }
+  else
+  {
+    beginInsertRows( QModelIndex(), mProjects.size(), mProjects.size() );
+    mProjects << project;
+    endInsertRows();
+
+    generateUniqueTitles( true );
+  }
 }
 
 void QfProjectListModel::removeRecentProject( const QString &path )
@@ -566,10 +582,21 @@ void QfProjectListModel::removeRecentProject( const QString &path )
       break;
     }
   }
+
   if ( removed )
   {
     updateRecentProjects( projects );
-    reloadModel();
+  }
+
+  auto match = std::find_if( mProjects.begin(), mProjects.end(), [path]( const Project &project ) { return project.path == path; } );
+  if ( match != mProjects.end() )
+  {
+    qsizetype idx = std::distance( mProjects.begin(), match );
+    beginRemoveRows( QModelIndex(), idx, idx );
+    mProjects.removeAt( idx );
+    endRemoveRows();
+
+    generateUniqueTitles( true );
   }
 }
 
