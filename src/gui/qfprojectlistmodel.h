@@ -122,6 +122,7 @@ class QfProjectListModel : public QAbstractListModel
         QDateTime lastOpened;
     };
 
+    QfCloudProject *getCloudProject( const Project &project ) const;
     QString getThumbnailForFilePath( const QString &filePath ) const;
 
     QList<Project> recentProjects();
