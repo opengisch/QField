@@ -60,7 +60,12 @@ void QfExternalStorage::fetch( const QString &url, const QString &authentication
       mFetchedContent->deleteLater();
     }
 
+#if _QGIS_VERSION_INT >= 40500
+    mFetchedContent = mStorage->fetch( url, authenticationConfigurationId, Qgis::ActionStart::Immediate );
+#else
     mFetchedContent.reset( mStorage->fetch( url, authenticationConfigurationId, Qgis::ActionStart::Immediate ) );
+#endif
+
     emit statusChanged();
     emit fetchedContentChanged();
 
