@@ -176,6 +176,12 @@ void QfCloudConnection::setUrl( const QString &url )
     return;
   }
 
+  if ( mStatus != ConnectionStatus::Disconnected )
+  {
+    // Disconnect from the previously used endpoint
+    logout();
+  }
+
   mUrl = url;
   QSettings().setValue( QStringLiteral( "/QFieldCloud/url" ), url );
 
@@ -184,12 +190,6 @@ void QfCloudConnection::setUrl( const QString &url )
     mServerInformation = QfCloudServerInformation();
     QSettings().remove( QStringLiteral( "/QFieldCloud/serverInformation" ) );
     emit serverInformationChanged();
-  }
-
-  if ( mStatus != ConnectionStatus::Disconnected )
-  {
-    // Disconnect from the previously used endpoint
-    logout();
   }
 
   emit urlChanged();
