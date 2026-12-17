@@ -84,7 +84,7 @@ Page {
 
       RowLayout {
         id: welcomeScreenLogoContainer
-        objectName: "welcomeScreenLogo"
+        objectName: "welcomeScreenLogoContainer"
         spacing: welcomeScreenLogo.imageSize / 4
 
         Layout.margins: 6
@@ -622,7 +622,7 @@ Page {
                 id: recentProjectActions
 
                 property string recentProjectPath: ''
-                property int recentProjectType: 0
+                property var recentProjectType: undefined
 
                 title: qsTr('Recent Project Actions')
 
@@ -631,7 +631,7 @@ Page {
 
                 MenuItem {
                   id: defaultProject
-                  visible: recentProjectActions.recentProjectType != 2
+                  visible: recentProjectActions.recentProjectType != QfProjectListModel.ProjectType.LinkProject
 
                   font: QfTheme.defaultFont
                   width: parent.width
@@ -648,7 +648,7 @@ Page {
 
                 MenuItem {
                   id: baseMapProject
-                  visible: recentProjectActions.recentProjectType != 2
+                  visible: recentProjectActions.recentProjectType != QfProjectListModel.ProjectType.LinkProject
 
                   font: QfTheme.defaultFont
                   width: parent.width

@@ -853,7 +853,7 @@ void QgisMobileapp::readProjectFile()
     mProject->setTitle( mProjectFileName );
     mProject->setPresetHomePath( fi.absolutePath() );
     mProject->writeEntry( QStringLiteral( "QField" ), QStringLiteral( "isDataset" ), true );
-    mProject->writeEntry( QStringLiteral( "QField" ), QStringLiteral( "datasetPath" ), mProjectFileName );
+    mProject->writeEntry( QStringLiteral( "QField" ), QStringLiteral( "datasetPath" ), mProjectFilePath );
 
     for ( QgsMapLayer *l : std::as_const( vectorTileLayers ) )
     {

@@ -208,7 +208,7 @@ void QfProjectListModel::reloadModel()
   {
     for ( const Project &project : std::as_const( mProjects ) )
     {
-      if ( project.type == ProjectType::CloudProject || project.type == ProjectType::LinkProject )
+      if ( project.type == ProjectType::LinkProject )
       {
         continue;
       }
@@ -233,19 +233,51 @@ void QfProjectListModel::reloadModel()
 
     for ( Project &project : mProjects )
     {
-      if ( duplicateTitles.contains( project.title ) )
+      if ( project.type == ProjectType::LinkProject )
       {
-        QFileInfo fi( project.path );
-        QString prefixedTitle = project.title;
-        for ( int j = 0; j < i + 1; j++ )
+        continue;
+      }
+
+      if ( duplicateTitles.contains( project.title, Qt::CaseInsensitive ) )
+      {
+        switch ( project.type )
         {
-          fi = QFileInfo( fi.absolutePath() );
-          if ( j >= i )
+          case ProjectType::CloudProject:
           {
-            prefixedTitle = QStringLiteral( "%1/" ).arg( fi.fileName() ) + prefixedTitle;
+            if ( !mCloudProjectsModel )
+            {
+              break;
+            }
+
+            if ( QfCloudProject *cloudProject = getCloudProject( project ) )
+            {
+              project.title = QStringLiteral( "%1 / %2" ).arg( cloudProject->owner(), cloudProject->name() );
+            }
+            break;
+          }
+
+          case ProjectType::LocalProject:
+          case ProjectType::LocalDataset:
+          {
+            QFileInfo fi( project.path );
+            QString prefixedTitle = project.title;
+            for ( int j = 0; j < i + 1; j++ )
+            {
+              fi = QFileInfo( fi.absolutePath() );
+              if ( j >= i )
+              {
+                prefixedTitle = QStringLiteral( "%1/" ).arg( fi.fileName() ) + prefixedTitle;
+              }
+            }
+            project.title = prefixedTitle;
+            break;
+          }
+
+          case ProjectType::LinkProject:
+          {
+            break;
           }
         }
-        project.title = prefixedTitle;
       }
     }
 
@@ -302,18 +334,7 @@ QVariant QfProjectListModel::data( const QModelIndex &index, int role ) const
 
     case CloudProjectRole:
     {
-      if ( !mCloudProjectsModel )
-      {
-        return QVariant();
-      }
-
-      const QString cloudProjectId = QfCloudUtils::getProjectId( mProjects.at( index.row() ).path );
-      if ( cloudProjectId.isEmpty() )
-      {
-        return QVariant();
-      }
-
-      if ( QfCloudProject *cloudProject = mCloudProjectsModel->findProject( cloudProjectId ) )
+      if ( QfCloudProject *cloudProject = getCloudProject( mProjects.at( index.row() ) ) )
       {
         return QVariant::fromValue( cloudProject );
       }
@@ -323,6 +344,22 @@ QVariant QfProjectListModel::data( const QModelIndex &index, int role ) const
   }
 
   return QVariant();
+}
+
+QfCloudProject *QfProjectListModel::getCloudProject( const Project &project ) const
+{
+  if ( !mCloudProjectsModel )
+  {
+    return nullptr;
+  }
+
+  const QString cloudProjectId = QfCloudUtils::getProjectId( project.path );
+  if ( cloudProjectId.isEmpty() )
+  {
+    return nullptr;
+  }
+
+  return mCloudProjectsModel->findProject( cloudProjectId );
 }
 
 QString QfProjectListModel::getThumbnailForFilePath( const QString &filePath ) const
