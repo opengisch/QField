@@ -564,9 +564,9 @@ void QfProjectListModel::addRecentProject( const QString &title, const QString &
     beginInsertRows( QModelIndex(), mProjects.size(), mProjects.size() );
     mProjects << project;
     endInsertRows();
-
-    generateUniqueTitles( true );
   }
+
+  generateUniqueTitles( true );
 }
 
 void QfProjectListModel::removeRecentProject( const QString &path )
@@ -591,12 +591,33 @@ void QfProjectListModel::removeRecentProject( const QString &path )
   auto match = std::find_if( mProjects.begin(), mProjects.end(), [path]( const Project &project ) { return project.path == path; } );
   if ( match != mProjects.end() )
   {
-    qsizetype idx = std::distance( mProjects.begin(), match );
-    beginRemoveRows( QModelIndex(), idx, idx );
-    mProjects.removeAt( idx );
-    endRemoveRows();
+    bool removeRow = false;
+    if ( QFileInfo::exists( path ) )
+    {
+      QStringList applicationDirectories( QfPlatformUtilities::instance()->applicationDirectory() );
+      applicationDirectories.append( QfPlatformUtilities::instance()->additionalApplicationDirectories() );
+      removeRow = std::none_of( applicationDirectories.begin(), applicationDirectories.end(), [path]( const QString &applicationDirectory ) { return path.startsWith( applicationDirectory, Qt::CaseInsensitive ); } );
+    }
+    else
+    {
+      removeRow = true;
+    }
 
-    generateUniqueTitles( true );
+    if ( removeRow )
+    {
+      qsizetype idx = std::distance( mProjects.begin(), match );
+      beginRemoveRows( QModelIndex(), idx, idx );
+      mProjects.removeAt( idx );
+      endRemoveRows();
+
+      generateUniqueTitles( true );
+    }
+    else
+    {
+      qsizetype idx = std::distance( mProjects.begin(), match );
+      mProjects[idx].lastOpened = QDateTime();
+      emit dataChanged( index( idx, 0 ), index( idx, 0 ), QList<int>() << QfProjectListModel::Role::ProjectLastOpenedRole );
+    }
   }
 }
 
@@ -621,7 +642,7 @@ QList<QfProjectListModel::Project> QfProjectListModel::recentProjects()
 
     const QString title = settings.value( QStringLiteral( "title" ) ).toString();
     const QString path = settings.value( QStringLiteral( "path" ) ).toString();
-    const QString thumbnail = settings.value( QStringLiteral( "thumbnail" ) ).toString();
+
     QDateTime lastOpened = settings.value( QStringLiteral( "lastOpened" ) ).toDateTime();
     if ( !lastOpened.isValid() )
     {
@@ -630,13 +651,13 @@ QList<QfProjectListModel::Project> QfProjectListModel::recentProjects()
     }
 
     ProjectType type = ProjectType::LocalProject;
-    if ( path.startsWith( localCloudDirectory ) )
-    {
-      type = ProjectType::CloudProject;
-    }
-    else if ( path.startsWith( "http://", Qt::CaseInsensitive ) || path.startsWith( "https://", Qt::CaseInsensitive ) )
+    if ( path.startsWith( "http://", Qt::CaseInsensitive ) || path.startsWith( "https://", Qt::CaseInsensitive ) )
     {
       type = ProjectType::LinkProject;
+    }
+    else if ( path.startsWith( localCloudDirectory ) )
+    {
+      type = ProjectType::CloudProject;
     }
     else
     {
@@ -646,6 +667,8 @@ QList<QfProjectListModel::Project> QfProjectListModel::recentProjects()
         type = ProjectType::LocalDataset;
       }
     }
+
+    const QString thumbnail = type == ProjectType::LinkProject ? settings.value( QStringLiteral( "thumbnail" ) ).toString() : getThumbnailForFilePath( path );
 
     projects << Project( type, title, path, thumbnail, lastOpened );
     settings.endGroup();
