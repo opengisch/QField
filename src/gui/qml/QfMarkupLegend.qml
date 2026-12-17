@@ -97,7 +97,6 @@ ListView {
             iconSource: isVisibleCollection ? QfTheme.getThemeVectorIcon('ic_show_green_48dp') : QfTheme.getThemeVectorIcon('ic_hide_green_48dp')
             iconColor: isSelectedCollection ? QfTheme.mainOverlayColor : QfTheme.mainTextColor
             bgcolor: "transparent"
-            enabled: markupLegend.isInteractive
             onClicked: {
               let hiddenCollectionUuids = markupManager.hiddenCollectionUuids;
               const idx = hiddenCollectionUuids.indexOf(collectionUuid);
