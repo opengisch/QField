@@ -532,7 +532,11 @@ void QfAppInterface::importUrl( const QString &url, const QString &title, bool l
         QRegularExpressionMatch match = rx.match( contentDisposition );
         if ( match.hasMatch() )
         {
-          fileName = match.captured( 1 );
+          const QString contentDispositionFileName = QFileInfo( match.captured( 1 ) ).fileName().trimmed();
+          if ( !contentDispositionFileName.isEmpty() )
+          {
+            fileName = contentDispositionFileName;
+          }
         }
       }
 
