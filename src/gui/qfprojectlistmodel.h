@@ -117,6 +117,7 @@ class QfProjectListModel : public QAbstractListModel
 
         ProjectType type = ProjectType::LocalProject;
         QString title;
+        QString uniqueTitle;
         QString path;
         QString thumbnail;
         QDateTime lastOpened;
@@ -124,6 +125,8 @@ class QfProjectListModel : public QAbstractListModel
 
     QfCloudProject *getCloudProject( const Project &project ) const;
     QString getThumbnailForFilePath( const QString &filePath ) const;
+
+    void generateUniqueTitles( bool resetTitles = false );
 
     QList<Project> recentProjects();
     void updateRecentProjects( const QList<Project> &projects );
