@@ -416,7 +416,7 @@ QVariant QfFeatureModel::data( const QModelIndex &index, int role ) const
       return mLayer ? mLayer->fields().at( index.row() ) : mFeature.fields().at( index.row() );
 
     case RememberAttribute:
-      return sRememberings->value( mLayer ).rememberedAttributes.at( index.row() );
+      return mLayer ? sRememberings->value( mLayer ).rememberedAttributes.at( index.row() ) : false;
 
     case LinkedAttribute:
       return mLinkedAttributeIndexes.contains( index.row() );
@@ -985,7 +985,7 @@ bool QfFeatureModel::updateAttributesFromFeature( const QgsFeature &feature )
 
 void QfFeatureModel::applyGeometry( bool fromVertexModel, bool skipTopologicalEditing )
 {
-  if ( ( !fromVertexModel && !mGeometry ) || ( fromVertexModel && !mVertexModel ) )
+  if ( !mLayer || ( !fromVertexModel && !mGeometry ) || ( fromVertexModel && !mVertexModel ) )
   {
     return;
   }
@@ -1526,7 +1526,7 @@ QgsFeatureIds QfFeatureModel::applyVertexModelTopography()
 
 QVector<bool> QfFeatureModel::rememberedAttributes() const
 {
-  return sRememberings->value( mLayer ).rememberedAttributes;
+  return mLayer ? sRememberings->value( mLayer ).rememberedAttributes : QVector<bool>();
 }
 
 void QfFeatureModel::updateRubberband() const
