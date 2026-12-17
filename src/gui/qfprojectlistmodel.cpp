@@ -129,7 +129,10 @@ void QfProjectListModel::reloadModel()
       const QString cloudProjectId = cloudProjectIt.fileName();
       if ( QfCloudProject *cloudProject = mCloudProjectsModel->findProject( cloudProjectId ) )
       {
-        mProjects << Project( ProjectType::CloudProject, cloudProject->name(), cloudProject->localPath(), getThumbnailForFilePath( cloudProject->localPath() ) );
+        if ( !cloudProject->localPath().isEmpty() )
+        {
+          mProjects << Project( ProjectType::CloudProject, cloudProject->name(), cloudProject->localPath(), getThumbnailForFilePath( cloudProject->localPath() ) );
+        }
       }
     }
   }
@@ -201,7 +204,54 @@ void QfProjectListModel::reloadModel()
     }
   }
 
-  // De-duplicate titles
+  generateUniqueTitles();
+
+  endResetModel();
+}
+
+void QfProjectListModel::generateUniqueTitles( bool resetTitles )
+{
+  QMap<QString, QString> originalTitles;
+  if ( resetTitles )
+  {
+    QList<Project> recents = recentProjects();
+    for ( Project &project : mProjects )
+    {
+      originalTitles[project.path] = project.title;
+
+      switch ( project.type )
+      {
+        case ProjectType::CloudProject:
+        {
+          if ( QfCloudProject *cloudProject = getCloudProject( project ) )
+          {
+            project.title = cloudProject->name();
+          }
+          break;
+        }
+
+        case ProjectType::LocalProject:
+        case ProjectType::LocalDataset:
+        {
+          auto match = std::find_if( recents.begin(), recents.end(), [project]( const Project &recent ) { return recent.path == project.path; } );
+          if ( match != recents.end() )
+          {
+            project.title = match->title;
+          }
+          else
+          {
+            project.title = QFileInfo( project.path ).completeBaseName();
+          }
+        }
+
+        case ProjectType::LinkProject:
+        {
+          break;
+        }
+      }
+    }
+  }
+
   QStringList titles;
   QStringList duplicateTitles;
   for ( int i = 0; i < 4; i++ )
@@ -285,7 +335,18 @@ void QfProjectListModel::reloadModel()
     duplicateTitles.clear();
   }
 
-  endResetModel();
+  if ( !originalTitles.isEmpty() )
+  {
+    for ( const auto &[path, title] : std::as_const( originalTitles ).asKeyValueRange() )
+    {
+      auto match = std::find_if( mProjects.begin(), mProjects.end(), [path, title]( const Project &project ) { return project.path == path && project.title != title; } );
+      if ( match != mProjects.end() )
+      {
+        qsizetype idx = std::distance( mProjects.begin(), match );
+        emit dataChanged( index( idx, 0 ), index( idx, 0 ), QList<int>() << Role::ProjectTitleRole );
+      }
+    }
+  }
 }
 
 int QfProjectListModel::rowCount( const QModelIndex &parent ) const
@@ -433,6 +494,8 @@ void QfProjectListModel::onCloudProjectsModelDataChanged( const QModelIndex &top
       beginRemoveRows( QModelIndex(), idx, idx );
       mProjects.removeAt( idx );
       endRemoveRows();
+
+      generateUniqueTitles( true );
     }
   }
   else
@@ -452,6 +515,8 @@ void QfProjectListModel::onCloudProjectsModelDataChanged( const QModelIndex &top
       beginInsertRows( QModelIndex(), mProjects.size(), mProjects.size() );
       mProjects << Project( ProjectType::CloudProject, cloudProject->name(), cloudProject->localPath(), getThumbnailForFilePath( cloudProject->localPath() ) );
       endInsertRows();
+
+      generateUniqueTitles( true );
     }
   }
 }
