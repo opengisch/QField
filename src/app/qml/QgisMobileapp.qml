@@ -5019,8 +5019,7 @@ ApplicationWindow {
         if (QfFileUtils.fileExists(path)) {
           // A project or dataset path is provided, load it
           iface.loadFile(path);
-          welcomeScreen.model.removeRecentProject(originalUrl);
-          welcomeScreen.model.reloadModel();
+          projectListModel.removeRecentProject(originalUrl);
         } else {
           // A directory path is provided, display it
           qfieldLocalDataPickerScreen.model.currentPath = path;
@@ -5162,7 +5161,6 @@ ApplicationWindow {
       gridDecoration.annotationHasOutline = gridDecorationConfiguration["annotationHasOutline"];
       gridDecoration.annotationOutlineColor = gridDecorationConfiguration["annotationOutlineColor"];
       gridDecoration.enabled = gridDecorationConfiguration["hasLines"] || gridDecorationConfiguration["hasMarkers"];
-      recentProjectListModel.reloadModel();
       const cloudProjectId = QfCloudUtils.getProjectId(qgisProject.fileName);
       cloudProjectsModel.currentProjectId = cloudProjectId;
       if (cloudProjectsModel.currentProject) {
@@ -5319,11 +5317,26 @@ ApplicationWindow {
       }
 
       dashBoard.projectLoading = false;
+      projectListModel.addRecentProject(name, path);
+      mapCanvasThumbnailConnection.enabled = true;
       mapCanvasTour.startOnFreshRun();
     }
 
     function onSetMapExtent(extent) {
       mapCanvas.mapSettings.extent = extent;
+    }
+  }
+
+  Connections {
+    id: mapCanvasThumbnailConnection
+    enabled: false
+    target: mapCanvasMap
+
+    function onIsRenderingChanged() {
+      if (!mapCanvasMap.isRendering) {
+        projectListModel.saveProjectThumbnail(qgisProject, mapCanvasMap.mapCanvasWrapper);
+        mapCanvasThumbnailConnection.enabled = false;
+      }
     }
   }
 
@@ -5501,8 +5514,6 @@ ApplicationWindow {
           // Refresh cloud project details
           cloudProjectsModel.appendProject(cloudProjectId);
         }
-        // Reload recent projects to insure only current user projects are visible
-        recentProjectListModel.reloadModel();
       }
       previousStatus = cloudConnection.status;
     }
@@ -5605,14 +5616,25 @@ ApplicationWindow {
     url: cloudConnection.url
   }
 
+  QfProjectListModel {
+    id: projectListModel
+    objectName: "projectListModel"
+
+    cloudProjectsModel: cloudProjectsModel
+  }
+
   QfWelcomeScreen {
     id: welcomeScreen
     objectName: "welcomeScreen"
     visible: !iface.hasProjectOnLaunch()
 
     showNews: qfieldSettings.showNews
-    model: QfRecentProjectListModel {
+    model: QfProjectSortFilterListModel {
       id: recentProjectListModel
+
+      projectListModel: projectListModel
+      showOpenedOnly: true
+      limit: 5
     }
 
     anchors.fill: parent
@@ -5921,6 +5943,7 @@ ApplicationWindow {
 
   QfDialog {
     id: importPermissionDialog
+    objectName: "importPermissionDialog"
     parent: mainWindow.contentItem
     z: 10000 // 1000s are embedded feature forms, user a higher value to insure the dialog will always show above embedded feature forms
 
