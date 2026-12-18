@@ -16,9 +16,8 @@ set(QFIELD_GUI_SRCS
     qfparameterizedimage.cpp
     qfpermissions.cpp
     qfprintlayoutlistmodel.cpp
-    qfprojectsimageprovider.cpp
+    qfprojectlistmodel.cpp
     qfgui.cpp
-    qfrecentprojectlistmodel.cpp
     qfreferencingfeaturelistmodel.cpp
     qfsensorlistmodel.cpp
     qftheme.cpp
@@ -43,9 +42,8 @@ set(QFIELD_GUI_HDRS
     qfparameterizedimage.h
     qfpermissions.h
     qfprintlayoutlistmodel.h
-    qfprojectsimageprovider.h
+    qfprojectlistmodel.cpp
     qfgui.h
-    qfrecentprojectlistmodel.h
     qfreferencingfeaturelistmodel.h
     qfsensorlistmodel.h
     qftheme.h

@@ -188,7 +188,7 @@ QStringList QfAndroidPlatformUtilities::additionalApplicationDirectories() const
     QJniObject rootDirs = mActivity.callObjectMethod<jstring>( "getAdditionalApplicationDirectories" );
     if ( rootDirs.isValid() )
     {
-      return rootDirs.toString().split( "--;--" );
+      return rootDirs.toString().split( "--;--", Qt::SkipEmptyParts );
     }
   }
 

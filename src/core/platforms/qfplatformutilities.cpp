@@ -267,7 +267,7 @@ QString QfPlatformUtilities::applicationDirectory() const
 
 QStringList QfPlatformUtilities::additionalApplicationDirectories() const
 {
-  return QStringList() << QString();
+  return QStringList();
 }
 
 QStringList QfPlatformUtilities::rootDirectories() const

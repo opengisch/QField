@@ -27,7 +27,7 @@
 #include "qfpermissions.h"
 #include "qfplatformutilities.h"
 #include "qfprintlayoutlistmodel.h"
-#include "qfrecentprojectlistmodel.h"
+#include "qfprojectlistmodel.h"
 #include "qfreferencingfeaturelistmodel.h"
 #include "qfsensorlistmodel.h"
 #include "qftheme.h"
@@ -56,7 +56,8 @@ namespace QfGui
     qmlRegisterType<QfOrderedRelationModel>( "org.qfield.gui", 1, 0, "QfOrderedRelationModel" );
     qmlRegisterType<QfParameterizedImage>( "org.qfield.gui", 1, 0, "QfParameterizedImage" );
     qmlRegisterType<QfPrintLayoutListModel>( "org.qfield.gui", 1, 0, "QfPrintLayoutListModel" );
-    qmlRegisterType<QfRecentProjectListModel>( "org.qfield.gui", 1, 0, "QfRecentProjectListModel" );
+    qmlRegisterType<QfProjectListModel>( "org.qfield.gui", 1, 0, "QfProjectListModel" );
+    qmlRegisterType<QfProjectSortFilterListModel>( "org.qfield.gui", 1, 0, "QfProjectSortFilterListModel" );
     qmlRegisterType<QfReferencingFeatureListModel>( "org.qfield.gui", 1, 0, "QfReferencingFeatureListModel" );
     qmlRegisterType<QfSensorListModel>( "org.qfield.gui", 1, 0, "QfSensorListModel" );
     qmlRegisterType<QfValueMapModel>( "org.qfield.gui", 1, 0, "QfValueMapModel" );
@@ -92,7 +93,6 @@ namespace QfGui
     qmlRegisterType<QfOrderedRelationModel>( "org.qfield.gui", 1, 0, "OrderedRelationModel" );
     qmlRegisterType<QfParameterizedImage>( "org.qfield.gui", 1, 0, "ParameterizedImage" );
     qmlRegisterType<QfPrintLayoutListModel>( "org.qfield.gui", 1, 0, "PrintLayoutListModel" );
-    qmlRegisterType<QfRecentProjectListModel>( "org.qfield.gui", 1, 0, "RecentProjectListModel" );
     qmlRegisterType<QfReferencingFeatureListModel>( "org.qfield.gui", 1, 0, "ReferencingFeatureListModel" );
     qmlRegisterType<QfSensorListModel>( "org.qfield.gui", 1, 0, "SensorListModel" );
     qmlRegisterType<QfValueMapModel>( "org.qfield.gui", 1, 0, "ValueMapModel" );

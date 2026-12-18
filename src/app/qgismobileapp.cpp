@@ -73,8 +73,6 @@
 #include "qfprocessingalgorithm.h"
 #include "qfprocessingalgorithmsmodel.h"
 #include "qfprojectinfo.h"
-#include "qfprojectsimageprovider.h"
-#include "qfrecentprojectlistmodel.h"
 #include "qfreferencingfeaturelistmodel.h"
 #include "qfrubberbandmodel.h"
 #include "qfrubberbandshape.h"
@@ -275,7 +273,6 @@ QgisMobileapp::QgisMobileapp( QgsApplication *app, QObject *parent )
   mLegendImageProvider = new QfLegendImageProvider( mFlatLayerTree->layerTreeModel() );
   mAsyncLegendImageProvider = new QfAsyncLegendImageProvider( mFlatLayerTree->layerTreeModel() );
   mLocalFilesImageProvider = new QfLocalFilesImageProvider();
-  mProjectsImageProvider = new QfProjectsImageProvider();
   mBarcodeImageProvider = new QfBarcodeImageProvider();
 
   mBookmarkModel = new QfBookmarkModel( QgsApplication::bookmarkManager(), mProject->bookmarkManager(), this );
@@ -451,7 +448,6 @@ void QgisMobileapp::registerGlobalVariables()
   addImageProvider( QLatin1String( "legend" ), mLegendImageProvider );
   addImageProvider( QLatin1String( "asynclegend" ), mAsyncLegendImageProvider );
   addImageProvider( QLatin1String( "localfiles" ), mLocalFilesImageProvider );
-  addImageProvider( QLatin1String( "projects" ), mProjectsImageProvider );
   addImageProvider( QLatin1String( "barcode" ), mBarcodeImageProvider );
 }
 
@@ -512,18 +508,6 @@ void QgisMobileapp::onAfterFirstRendering()
   }
 }
 
-void QgisMobileapp::onMapCanvasRefreshed()
-{
-  disconnect( mMapCanvas, &QgsQuickMapCanvasMap::mapCanvasRefreshed, this, &QgisMobileapp::onMapCanvasRefreshed );
-  if ( !mProjectFilePath.isEmpty() )
-  {
-    if ( !QFileInfo::exists( QStringLiteral( "%1.png" ).arg( mProjectFilePath ) ) )
-    {
-      saveProjectPreviewImage();
-    }
-  }
-}
-
 bool QgisMobileapp::loadProjectFile( const QString &path, const QString &name )
 {
   QFileInfo fi( path );
@@ -536,8 +520,6 @@ bool QgisMobileapp::loadProjectFile( const QString &path, const QString &name )
   const QString suffix = fi.suffix().toLower();
   if ( SUPPORTED_PROJECT_EXTENSIONS.contains( suffix ) || SUPPORTED_VECTOR_EXTENSIONS.contains( suffix ) || SUPPORTED_RASTER_EXTENSIONS.contains( suffix ) )
   {
-    saveProjectPreviewImage();
-
     if ( !mProjectFilePath.isEmpty() )
     {
       mPluginManager->unloadPlugin( QfPluginManager::findProjectPlugin( mProjectFilePath ) );
@@ -651,6 +633,8 @@ void QgisMobileapp::readProjectFile()
   if ( projectLoaded )
   {
     mProject->writeEntry( QStringLiteral( "QField" ), QStringLiteral( "isDataset" ), false );
+    mProject->writeEntry( QStringLiteral( "QField" ), QStringLiteral( "datasetPath" ), QString() );
+
     if ( !QFileInfo::exists( mProject->homePath() ) )
     {
       // When a custom home path is not available, revert to the project file path
@@ -662,31 +646,24 @@ void QgisMobileapp::readProjectFile()
     {
       QgsMessageLog::logMessage( mProject->error() );
     }
-  }
 
-  QString title;
-  if ( mProject->fileName().startsWith( QfCloudUtils::localCloudDirectory() ) )
-  {
-    // Overwrite the title to match what is used in QFieldCloud
-    const QString projectId = fi.dir().dirName();
-    title = QSettings().value( QStringLiteral( "QFieldCloud/projects/%1/name" ).arg( projectId ), fi.fileName() ).toString();
-  }
-  else
-  {
-    title = mProject->title().isEmpty() ? mProjectFileName : mProject->title();
-  }
-
-  QList<QfRecentProjectListModel::RecentProject> projects = QfRecentProjectListModel::recentProjects();
-  for ( int idx = 0; idx < projects.count(); idx++ )
-  {
-    if ( projects.at( idx ).path == mProjectFilePath )
+    QString title;
+    if ( mProject->fileName().startsWith( QfCloudUtils::localCloudDirectory() ) )
     {
-      projects.removeAt( idx );
-      break;
+      // Overwrite the title to match what is used in QFieldCloud
+      const QString projectId = fi.dir().dirName();
+      title = QSettings().value( QStringLiteral( "QFieldCloud/projects/%1/name" ).arg( projectId ), fi.fileName() ).toString();
+    }
+    else
+    {
+      title = mProject->title().isEmpty() ? mProjectFileName : mProject->title();
+    }
+
+    if ( !title.isEmpty() && title != mProjectFileName )
+    {
+      mProjectFileName = title;
     }
   }
-  projects.insert( 0, QfRecentProjectListModel::RecentProject( QfRecentProjectListModel::LocalProject, title, mProjectFilePath ) );
-  QfRecentProjectListModel::saveRecentProjects( projects );
 
   QList<QgsMapLayer *> vectorLayers;
   QList<QgsMapLayer *> vectorTileLayers;
@@ -876,6 +853,7 @@ void QgisMobileapp::readProjectFile()
     mProject->setTitle( mProjectFileName );
     mProject->setPresetHomePath( fi.absolutePath() );
     mProject->writeEntry( QStringLiteral( "QField" ), QStringLiteral( "isDataset" ), true );
+    mProject->writeEntry( QStringLiteral( "QField" ), QStringLiteral( "datasetPath" ), mProjectFilePath );
 
     for ( QgsMapLayer *l : std::as_const( vectorTileLayers ) )
     {
@@ -1018,8 +996,6 @@ void QgisMobileapp::readProjectFile()
   QfProjectInfo::restoreSettings( mProjectFilePath, mProject, mMapCanvas, mFlatLayerTree );
   emit loadProjectEnded( mProjectFilePath, mProjectFileName );
   mTrackingModel->createProjectTrackers( mProject );
-
-  connect( mMapCanvas, &QgsQuickMapCanvasMap::mapCanvasRefreshed, this, &QgisMobileapp::onMapCanvasRefreshed );
 
   const QString projectPluginPath = QfPluginManager::findProjectPlugin( mProjectFilePath );
   if ( !projectPluginPath.isEmpty() )
@@ -1358,26 +1334,9 @@ void QgisMobileapp::clearProject()
   mProjectFilePath = QString();
 }
 
-void QgisMobileapp::saveProjectPreviewImage()
-{
-  if ( !mProjectFilePath.isEmpty() && mMapCanvas && !mMapCanvas->isRendering() )
-  {
-    const QImage grab = mMapCanvas->image();
-    if ( !grab.isNull() )
-    {
-      const int pixels = std::min( grab.width(), grab.height() );
-      const QRect rect( ( grab.width() - pixels ) / 2, ( grab.height() - pixels ) / 2, pixels, pixels );
-      const QImage img = grab.copy( rect );
-      img.save( QStringLiteral( "%1.png" ).arg( mProjectFilePath ) );
-    }
-  }
-}
-
 QgisMobileapp::~QgisMobileapp()
 {
   QfPlatformUtilities::instance()->stopPositioningService();
-
-  saveProjectPreviewImage();
 
   mPluginManager->unloadPlugins();
 
