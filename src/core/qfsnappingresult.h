@@ -32,14 +32,18 @@ class QfSnappingResult
   public:
     /**
      * The type of a snap result or the filter type for a snap request.
+     * \note Must be kept in sync with QgsPointLocator::Type
      */
     enum Type
     {
-      Invalid = 0,               //!< Invalid
-      Vertex = 1,                //!< Snapped to a vertex. Can be a vertex of the geometry or an intersection.
-      Edge = 2,                  //!< Snapped to an edge
-      Area = 4,                  //!< Snapped to an area
-      All = Vertex | Edge | Area //!< Combination of vertex, edge and area
+      Invalid = 0,                                            //!< Invalid
+      Vertex = 1 << 0,                                        //!< Snapped to a vertex. Can be a vertex of the geometry or an intersection.
+      Edge = 1 << 1,                                          //!< Snapped to an edge
+      Area = 1 << 2,                                          //!< Snapped to an area
+      Centroid = 1 << 3,                                      //!< Snapped to a centroid
+      MiddleOfSegment = 1 << 4,                               //!< Snapped to the middle of a segment
+      LineEndpoint = 1 << 5,                                  //!< Start or end points of lines only
+      All = Vertex | Edge | Area | Centroid | MiddleOfSegment //!< Combination of all types. Note LineEndpoint is not included as endpoints made redundant by the presence of the Vertex flag.
     };
 
     Q_DECLARE_FLAGS( Types, Type )
