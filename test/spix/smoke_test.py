@@ -551,6 +551,16 @@ def test_gallery_editor(app, screenshot_path, screenshot_check, extra, process_a
     extra.append(extras.html('<img src="images/test_gallery_editor_list.png"/>'))
     assert screenshot_check("test_gallery_editor", "test_gallery_editor_list", 0.075)
 
+    # Click the view switch again to restore the default grid view
+    bounds = app.getBoundingBox(
+        "mainWindow/featureForm/attributeEditorLoaderAttachments"
+    )
+    move_x = bounds[0] + bounds[2] - 40
+    move_y = bounds[1] + bounds[3] - 22
+    pyautogui.moveTo(move_x, move_y, duration=0.5)
+    pyautogui.click(interval=0.5)
+    time.sleep(2)
+
 
 @pytest.mark.project_file("test_canvas_click_handler.gpkg")
 def test_canvas_click_handler_blocks_feature_form(
