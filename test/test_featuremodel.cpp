@@ -41,12 +41,19 @@ TEST_CASE( "FeatureModel" )
   featureModel->resetFeature();
   featureModel->resetAttributes();
   featureModel->setData( featureModel->index( 0, 0 ), QStringLiteral( "created" ), QfFeatureModel::AttributeValue );
+
+  // The position changes while the new feature's form is open: creating it must evaluate
+  // the defaults applied on update at save time, not keep the values from when the form opened
+  QfGnssPositionInformation positionAtCreation( 1.1, 2.2, 50.0, 50.0, 0.0, QList<QgsSatelliteInfo>(), 0, 0, 0, 6.5, 11.5, QDateTime(), QChar(), 0, 100 );
+  featureModel->appExpressionContextScopesGenerator()->setPositionInformation( positionAtCreation );
   featureModel->create();
 
   QgsFeature feature = featureModel->feature();
   REQUIRE( feature.attribute( 0 ).toString() == QStringLiteral( "created" ) );
-  REQUIRE( feature.attribute( 1 ).toDouble() == 5.5 );
-  REQUIRE( feature.attribute( 2 ).toDouble() == 10.5 );
+  REQUIRE( feature.attribute( 1 ).toDouble() == 6.5 );
+  REQUIRE( feature.attribute( 2 ).toDouble() == 11.5 );
+
+  featureModel->appExpressionContextScopesGenerator()->setPositionInformation( position );
 
   featureModel->setData( featureModel->index( 0, 0 ), QStringLiteral( "updated" ), QfFeatureModel::AttributeValue );
   featureModel->save();
