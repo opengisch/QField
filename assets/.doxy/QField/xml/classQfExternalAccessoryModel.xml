@@ -1,0 +1,230 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="classQfExternalAccessoryModel" kind="class" language="C++" prot="public">
+    <compoundname>QfExternalAccessoryModel</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">QAbstractListModel</basecompoundref>
+    <includes refid="qfexternalaccessorymodel_8h" local="no">qfexternalaccessorymodel.h</includes>
+    <innerclass refid="structQfExternalAccessoryModel_1_1Accessory" prot="private">QfExternalAccessoryModel::Accessory</innerclass>
+    <sectiondef kind="public-type">
+      <memberdef kind="enum" id="classQfExternalAccessoryModel_1a918befae244bdbc8ce7858a811f0c10d" prot="public" static="no" strong="no">
+        <type></type>
+        <name>Roles</name>
+        <qualifiedname>QfExternalAccessoryModel::Roles</qualifiedname>
+        <enumvalue id="classQfExternalAccessoryModel_1a918befae244bdbc8ce7858a811f0c10da99a60c57e686b6fb265f298d20c77bea" prot="public">
+          <name>AccessoryNameRole</name>
+          <initializer>= Qt::UserRole + 1</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classQfExternalAccessoryModel_1a918befae244bdbc8ce7858a811f0c10da89cf747c1971da2101da1f2d2a8bd606" prot="public">
+          <name>AccessoryManufacturerRole</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classQfExternalAccessoryModel_1a918befae244bdbc8ce7858a811f0c10da7f9e71597025115e31c2da6142593457" prot="public">
+          <name>AccessoryModelNumberRole</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classQfExternalAccessoryModel_1a918befae244bdbc8ce7858a811f0c10da4e2bdfd2f0c60f21b4b46b8b91a8ec97" prot="public">
+          <name>AccessorySerialNumberRole</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classQfExternalAccessoryModel_1a918befae244bdbc8ce7858a811f0c10da727b5d754f07c6825f71a81877c5ff12" prot="public">
+          <name>AccessoryProtocolsRole</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>The roles provided by this model. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/core/positioning/qfexternalaccessorymodel.h" line="32" column="5" bodyfile="src/core/positioning/qfexternalaccessorymodel.h" bodystart="33" bodyend="39"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classQfExternalAccessoryModel_1ab6012969a203f51782bc9f0c0bf224d2" prot="private" static="no" mutable="no">
+        <type>QList&lt; Accessory &gt;</type>
+        <definition>QList&lt;Accessory&gt; QfExternalAccessoryModel::mAccessories</definition>
+        <argsstring></argsstring>
+        <name>mAccessories</name>
+        <qualifiedname>QfExternalAccessoryModel::mAccessories</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/core/positioning/qfexternalaccessorymodel.h" line="70" column="11" bodyfile="src/core/positioning/qfexternalaccessorymodel.h" bodystart="70" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classQfExternalAccessoryModel_1ab49f89294ede0c367ed9e303a19122d9" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>QfExternalAccessoryModel::QfExternalAccessoryModel</definition>
+        <argsstring>(QObject *parent=nullptr)</argsstring>
+        <name>QfExternalAccessoryModel</name>
+        <qualifiedname>QfExternalAccessoryModel::QfExternalAccessoryModel</qualifiedname>
+        <param>
+          <type>QObject *</type>
+          <declname>parent</declname>
+          <defval>nullptr</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/core/positioning/qfexternalaccessorymodel.h" line="42" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classQfExternalAccessoryModel_1a431d598fd34ee8b3042f66446e052c99" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int QfExternalAccessoryModel::rowCount</definition>
+        <argsstring>(const QModelIndex &amp;parent=QModelIndex()) const override</argsstring>
+        <name>rowCount</name>
+        <qualifiedname>QfExternalAccessoryModel::rowCount</qualifiedname>
+        <param>
+          <type>const QModelIndex &amp;</type>
+          <declname>parent</declname>
+          <defval>QModelIndex()</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/core/positioning/qfexternalaccessorymodel.h" line="44" column="9"/>
+      </memberdef>
+      <memberdef kind="function" id="classQfExternalAccessoryModel_1a85138855191edfece16fed38df55fc8d" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>QVariant</type>
+        <definition>QVariant QfExternalAccessoryModel::data</definition>
+        <argsstring>(const QModelIndex &amp;index, int role=Qt::DisplayRole) const override</argsstring>
+        <name>data</name>
+        <qualifiedname>QfExternalAccessoryModel::data</qualifiedname>
+        <param>
+          <type>const QModelIndex &amp;</type>
+          <declname>index</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>role</declname>
+          <defval>Qt::DisplayRole</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/core/positioning/qfexternalaccessorymodel.h" line="46" column="14"/>
+      </memberdef>
+      <memberdef kind="function" id="classQfExternalAccessoryModel_1a859c6c3fa66e51170475b9f7efb26939" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>QHash&lt; int, QByteArray &gt;</type>
+        <definition>QHash&lt; int, QByteArray &gt; QfExternalAccessoryModel::roleNames</definition>
+        <argsstring>() const override</argsstring>
+        <name>roleNames</name>
+        <qualifiedname>QfExternalAccessoryModel::roleNames</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/core/positioning/qfexternalaccessorymodel.h" line="48" column="11"/>
+      </memberdef>
+      <memberdef kind="function" id="classQfExternalAccessoryModel_1a552c1b728ae22efe6ccab5cef2c79d6f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>Q_INVOKABLE void</type>
+        <definition>Q_INVOKABLE void QfExternalAccessoryModel::refresh</definition>
+        <argsstring>()</argsstring>
+        <name>refresh</name>
+        <qualifiedname>QfExternalAccessoryModel::refresh</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Refresh the list of connected accessories. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/core/positioning/qfexternalaccessorymodel.h" line="53" column="22"/>
+      </memberdef>
+      <memberdef kind="function" id="classQfExternalAccessoryModel_1a848a3858d0d1770afd8e3665b12d7542" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>Q_INVOKABLE int</type>
+        <definition>Q_INVOKABLE int QfExternalAccessoryModel::findIndexFromSerialNumber</definition>
+        <argsstring>(const QString &amp;serialNumber) const</argsstring>
+        <name>findIndexFromSerialNumber</name>
+        <qualifiedname>QfExternalAccessoryModel::findIndexFromSerialNumber</qualifiedname>
+        <param>
+          <type>const QString &amp;</type>
+          <declname>serialNumber</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Returns the row index for a given accessory <emphasis>serialNumber</emphasis>. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/core/positioning/qfexternalaccessorymodel.h" line="58" column="21"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para>A model that provides the external accessories connected to an iOS device. </para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>QAbstractListModel</label>
+      </node>
+      <node id="1">
+        <label>QfExternalAccessoryModel</label>
+        <link refid="classQfExternalAccessoryModel"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>QAbstractListModel</label>
+      </node>
+      <node id="1">
+        <label>QfExternalAccessoryModel</label>
+        <link refid="classQfExternalAccessoryModel"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="src/core/positioning/qfexternalaccessorymodel.h" line="26" column="1" bodyfile="src/core/positioning/qfexternalaccessorymodel.h" bodystart="27" bodyend="71"/>
+    <listofallmembers>
+      <member refid="classQfExternalAccessoryModel_1a918befae244bdbc8ce7858a811f0c10da89cf747c1971da2101da1f2d2a8bd606" prot="public" virt="non-virtual"><scope>QfExternalAccessoryModel</scope><name>AccessoryManufacturerRole</name></member>
+      <member refid="classQfExternalAccessoryModel_1a918befae244bdbc8ce7858a811f0c10da7f9e71597025115e31c2da6142593457" prot="public" virt="non-virtual"><scope>QfExternalAccessoryModel</scope><name>AccessoryModelNumberRole</name></member>
+      <member refid="classQfExternalAccessoryModel_1a918befae244bdbc8ce7858a811f0c10da99a60c57e686b6fb265f298d20c77bea" prot="public" virt="non-virtual"><scope>QfExternalAccessoryModel</scope><name>AccessoryNameRole</name></member>
+      <member refid="classQfExternalAccessoryModel_1a918befae244bdbc8ce7858a811f0c10da727b5d754f07c6825f71a81877c5ff12" prot="public" virt="non-virtual"><scope>QfExternalAccessoryModel</scope><name>AccessoryProtocolsRole</name></member>
+      <member refid="classQfExternalAccessoryModel_1a918befae244bdbc8ce7858a811f0c10da4e2bdfd2f0c60f21b4b46b8b91a8ec97" prot="public" virt="non-virtual"><scope>QfExternalAccessoryModel</scope><name>AccessorySerialNumberRole</name></member>
+      <member refid="classQfExternalAccessoryModel_1a85138855191edfece16fed38df55fc8d" prot="public" virt="non-virtual"><scope>QfExternalAccessoryModel</scope><name>data</name></member>
+      <member refid="classQfExternalAccessoryModel_1a848a3858d0d1770afd8e3665b12d7542" prot="public" virt="non-virtual"><scope>QfExternalAccessoryModel</scope><name>findIndexFromSerialNumber</name></member>
+      <member refid="classQfExternalAccessoryModel_1ab6012969a203f51782bc9f0c0bf224d2" prot="private" virt="non-virtual"><scope>QfExternalAccessoryModel</scope><name>mAccessories</name></member>
+      <member refid="classQfExternalAccessoryModel_1ab49f89294ede0c367ed9e303a19122d9" prot="public" virt="non-virtual"><scope>QfExternalAccessoryModel</scope><name>QfExternalAccessoryModel</name></member>
+      <member refid="classQfExternalAccessoryModel_1a552c1b728ae22efe6ccab5cef2c79d6f" prot="public" virt="non-virtual"><scope>QfExternalAccessoryModel</scope><name>refresh</name></member>
+      <member refid="classQfExternalAccessoryModel_1a859c6c3fa66e51170475b9f7efb26939" prot="public" virt="non-virtual"><scope>QfExternalAccessoryModel</scope><name>roleNames</name></member>
+      <member refid="classQfExternalAccessoryModel_1a918befae244bdbc8ce7858a811f0c10d" prot="public" virt="non-virtual"><scope>QfExternalAccessoryModel</scope><name>Roles</name></member>
+      <member refid="classQfExternalAccessoryModel_1a431d598fd34ee8b3042f66446e052c99" prot="public" virt="non-virtual"><scope>QfExternalAccessoryModel</scope><name>rowCount</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,578 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="classQfProjectListModel" kind="class" language="C++" prot="public">
+    <compoundname>QfProjectListModel</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">QAbstractListModel</basecompoundref>
+    <innerclass refid="structQfProjectListModel_1_1Project" prot="private">QfProjectListModel::Project</innerclass>
+    <sectiondef kind="public-type">
+      <memberdef kind="enum" id="classQfProjectListModel_1a19bdc1dd491d12fcfa5ffee5b72f0024" prot="public" static="no" strong="no">
+        <type></type>
+        <name>ProjectType</name>
+        <qualifiedname>QfProjectListModel::ProjectType</qualifiedname>
+        <enumvalue id="classQfProjectListModel_1a19bdc1dd491d12fcfa5ffee5b72f0024a5763cd75360c500ca639a8e5fa2f49f1" prot="public">
+          <name>LocalProject</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classQfProjectListModel_1a19bdc1dd491d12fcfa5ffee5b72f0024a80bb11867be156700604980a6af88012" prot="public">
+          <name>CloudProject</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classQfProjectListModel_1a19bdc1dd491d12fcfa5ffee5b72f0024a41c42d7270ac05fc8c989f7cfb0c4c5e" prot="public">
+          <name>LocalDataset</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classQfProjectListModel_1a19bdc1dd491d12fcfa5ffee5b72f0024a21c186002284f4fbf4495c0ffdd685cf" prot="public">
+          <name>LinkProject</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/gui/qfprojectlistmodel.h" line="37" column="5" bodyfile="src/gui/qfprojectlistmodel.h" bodystart="38" bodyend="43"/>
+      </memberdef>
+      <memberdef kind="enum" id="classQfProjectListModel_1af1fb15b3b31a29212c7ad55473978c75" prot="public" static="no" strong="no">
+        <type></type>
+        <name>Role</name>
+        <qualifiedname>QfProjectListModel::Role</qualifiedname>
+        <enumvalue id="classQfProjectListModel_1af1fb15b3b31a29212c7ad55473978c75ad9eea8b2d795e34dbc670a3d43c41852" prot="public">
+          <name>ProjectTypeRole</name>
+          <initializer>= Qt::UserRole</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classQfProjectListModel_1af1fb15b3b31a29212c7ad55473978c75a28542aad09157e207d9f52129b4a4715" prot="public">
+          <name>ProjectTitleRole</name>
+          <briefdescription>
+<para>the project type (e.g., local, cloud, etc.) </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classQfProjectListModel_1af1fb15b3b31a29212c7ad55473978c75a999a2e3a69a4ba8a26701faffa346c49" prot="public">
+          <name>ProjectPathRole</name>
+          <briefdescription>
+<para>the project title </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classQfProjectListModel_1af1fb15b3b31a29212c7ad55473978c75ae2d75cb4e77f55c1abd4998f008efc68" prot="public">
+          <name>ProjectThumbnailRole</name>
+          <briefdescription>
+<para>the project path </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classQfProjectListModel_1af1fb15b3b31a29212c7ad55473978c75a6bcda7efbd06df113214dd19d6b4484c" prot="public">
+          <name>ProjectLastOpenedRole</name>
+          <briefdescription>
+<para>the project thumbnail </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classQfProjectListModel_1af1fb15b3b31a29212c7ad55473978c75ab7e26f7b8aba981ddf32214edb9352ac" prot="public">
+          <name>CloudProjectRole</name>
+          <briefdescription>
+<para>the project last opened date/time </para>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Roles to get the data of the model. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/gui/qfprojectlistmodel.h" line="49" column="5" bodyfile="src/gui/qfprojectlistmodel.h" bodystart="50" bodyend="57"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="property">
+      <memberdef kind="property" id="classQfProjectListModel_1afe955543b39ab7cffd48ac4a466ba25e" prot="public" static="no" readable="yes" writable="yes" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type><ref refid="classQfCloudProjectsModel" kindref="compound">QfCloudProjectsModel</ref> *</type>
+        <definition>QfCloudProjectsModel * QfProjectListModel::cloudProjectsModel</definition>
+        <argsstring></argsstring>
+        <name>cloudProjectsModel</name>
+        <qualifiedname>QfProjectListModel::cloudProjectsModel</qualifiedname>
+        <read>cloudProjectsModel</read>
+        <write>setCloudProjectsModel</write>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/gui/qfprojectlistmodel.h" line="34" column="5" bodyfile="src/gui/qfprojectlistmodel.h" bodystart="34" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classQfProjectListModel_1ad22bbec5df02991b2bb285f2a11b4aae" prot="private" static="no" mutable="no">
+        <type>QList&lt; Project &gt;</type>
+        <definition>QList&lt;Project&gt; QfProjectListModel::mProjects</definition>
+        <argsstring></argsstring>
+        <name>mProjects</name>
+        <qualifiedname>QfProjectListModel::mProjects</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/gui/qfprojectlistmodel.h" line="134" column="11" bodyfile="src/gui/qfprojectlistmodel.h" bodystart="134" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQfProjectListModel_1aea17f40c467ae5e81653f7b9e24d9206" prot="private" static="no" mutable="no">
+        <type><ref refid="classQfCloudProjectsModel" kindref="compound">QfCloudProjectsModel</ref> *</type>
+        <definition>QfCloudProjectsModel* QfProjectListModel::mCloudProjectsModel</definition>
+        <argsstring></argsstring>
+        <name>mCloudProjectsModel</name>
+        <qualifiedname>QfProjectListModel::mCloudProjectsModel</qualifiedname>
+        <initializer>= nullptr</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/gui/qfprojectlistmodel.h" line="135" column="26" bodyfile="src/gui/qfprojectlistmodel.h" bodystart="135" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classQfProjectListModel_1a8b3b1e024d1b7e1241980fa27b2979fa" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>QfProjectListModel::QfProjectListModel</definition>
+        <argsstring>(QObject *parent=nullptr)</argsstring>
+        <name>QfProjectListModel</name>
+        <qualifiedname>QfProjectListModel::QfProjectListModel</qualifiedname>
+        <param>
+          <type>QObject *</type>
+          <declname>parent</declname>
+          <defval>nullptr</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/gui/qfprojectlistmodel.h" line="60" column="14" bodyfile="src/gui/qfprojectlistmodel.cpp" bodystart="29" bodyend="99"/>
+      </memberdef>
+      <memberdef kind="function" id="classQfProjectListModel_1a905b66f2f694e3bdd1e6b4463a4655c7" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>QHash&lt; int, QByteArray &gt;</type>
+        <definition>QHash&lt; int, QByteArray &gt; QfProjectListModel::roleNames</definition>
+        <argsstring>() const override</argsstring>
+        <name>roleNames</name>
+        <qualifiedname>QfProjectListModel::roleNames</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/gui/qfprojectlistmodel.h" line="62" column="11" bodyfile="src/gui/qfprojectlistmodel.cpp" bodystart="101" bodyend="111"/>
+      </memberdef>
+      <memberdef kind="function" id="classQfProjectListModel_1a03ea101e15dd38bfddfd9790c589b657" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int QfProjectListModel::rowCount</definition>
+        <argsstring>(const QModelIndex &amp;parent) const override</argsstring>
+        <name>rowCount</name>
+        <qualifiedname>QfProjectListModel::rowCount</qualifiedname>
+        <param>
+          <type>const QModelIndex &amp;</type>
+          <declname>parent</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/gui/qfprojectlistmodel.h" line="64" column="9" bodyfile="src/gui/qfprojectlistmodel.cpp" bodystart="352" bodyend="360"/>
+      </memberdef>
+      <memberdef kind="function" id="classQfProjectListModel_1a8b180f4240b173dbf19bbc312b4892e1" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>QVariant</type>
+        <definition>QVariant QfProjectListModel::data</definition>
+        <argsstring>(const QModelIndex &amp;index, int role) const override</argsstring>
+        <name>data</name>
+        <qualifiedname>QfProjectListModel::data</qualifiedname>
+        <param>
+          <type>const QModelIndex &amp;</type>
+          <declname>index</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>role</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/gui/qfprojectlistmodel.h" line="65" column="14" bodyfile="src/gui/qfprojectlistmodel.cpp" bodystart="362" bodyend="408"/>
+      </memberdef>
+      <memberdef kind="function" id="classQfProjectListModel_1ad44d7e5f109586584dedd3ee9482f0bf" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>Q_INVOKABLE void</type>
+        <definition>void QfProjectListModel::reloadModel</definition>
+        <argsstring>()</argsstring>
+        <name>reloadModel</name>
+        <qualifiedname>QfProjectListModel::reloadModel</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Reloads the model. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/gui/qfprojectlistmodel.h" line="70" column="22" bodyfile="src/gui/qfprojectlistmodel.cpp" bodystart="113" bodyend="210"/>
+      </memberdef>
+      <memberdef kind="function" id="classQfProjectListModel_1a0d66f7d9174e197b2d364f89463f7749" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>Q_INVOKABLE void</type>
+        <definition>void QfProjectListModel::addRecentProject</definition>
+        <argsstring>(const QString &amp;title, const QString &amp;path)</argsstring>
+        <name>addRecentProject</name>
+        <qualifiedname>QfProjectListModel::addRecentProject</qualifiedname>
+        <param>
+          <type>const QString &amp;</type>
+          <declname>title</declname>
+        </param>
+        <param>
+          <type>const QString &amp;</type>
+          <declname>path</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Adds a project to the recent project list. <parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>title</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>the project title </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>path</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>the project path </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/gui/qfprojectlistmodel.h" line="77" column="22" bodyfile="src/gui/qfprojectlistmodel.cpp" bodystart="524" bodyend="570"/>
+      </memberdef>
+      <memberdef kind="function" id="classQfProjectListModel_1a242f49b09b2cdef4645e040fd540b4a4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>Q_INVOKABLE void</type>
+        <definition>void QfProjectListModel::removeRecentProject</definition>
+        <argsstring>(const QString &amp;path)</argsstring>
+        <name>removeRecentProject</name>
+        <qualifiedname>QfProjectListModel::removeRecentProject</qualifiedname>
+        <param>
+          <type>const QString &amp;</type>
+          <declname>path</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Removes a project from recent project list. <parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>path</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>the project path </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/gui/qfprojectlistmodel.h" line="83" column="22" bodyfile="src/gui/qfprojectlistmodel.cpp" bodystart="572" bodyend="622"/>
+      </memberdef>
+      <memberdef kind="function" id="classQfProjectListModel_1a42e3413aa6eb6b319d13b1c4eb182349" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>Q_INVOKABLE void</type>
+        <definition>void QfProjectListModel::saveProjectThumbnail</definition>
+        <argsstring>(QgsProject *project, QgsQuickMapCanvasMap *mapCanvas)</argsstring>
+        <name>saveProjectThumbnail</name>
+        <qualifiedname>QfProjectListModel::saveProjectThumbnail</qualifiedname>
+        <param>
+          <type>QgsProject *</type>
+          <declname>project</declname>
+        </param>
+        <param>
+          <type><ref refid="classQgsQuickMapCanvasMap" kindref="compound">QgsQuickMapCanvasMap</ref> *</type>
+          <declname>mapCanvas</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/gui/qfprojectlistmodel.h" line="85" column="22" bodyfile="src/gui/qfprojectlistmodel.cpp" bodystart="695" bodyend="728"/>
+      </memberdef>
+      <memberdef kind="function" id="classQfProjectListModel_1a56110db811cc280dc395241b0bd47c68" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classQfCloudProjectsModel" kindref="compound">QfCloudProjectsModel</ref> *</type>
+        <definition>QfCloudProjectsModel * QfProjectListModel::cloudProjectsModel</definition>
+        <argsstring>() const</argsstring>
+        <name>cloudProjectsModel</name>
+        <qualifiedname>QfProjectListModel::cloudProjectsModel</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Returns the source cloud projects model from which the filtered list is derived. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/gui/qfprojectlistmodel.h" line="90" column="26" bodyfile="src/gui/qfprojectlistmodel.cpp" bodystart="437" bodyend="440"/>
+      </memberdef>
+      <memberdef kind="function" id="classQfProjectListModel_1add150aafe7639455c3b5787273d16521" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QfProjectListModel::setCloudProjectsModel</definition>
+        <argsstring>(QfCloudProjectsModel *cloudProjectsModel)</argsstring>
+        <name>setCloudProjectsModel</name>
+        <qualifiedname>QfProjectListModel::setCloudProjectsModel</qualifiedname>
+        <param>
+          <type><ref refid="classQfCloudProjectsModel" kindref="compound">QfCloudProjectsModel</ref> *</type>
+          <declname>cloudProjectsModel</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Sets the source cloud projects model from which the filtered list is derived. <parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>projectsModel</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>the source cloud project model </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/gui/qfprojectlistmodel.h" line="96" column="10" bodyfile="src/gui/qfprojectlistmodel.cpp" bodystart="442" bodyend="465"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="signal">
+      <memberdef kind="signal" id="classQfProjectListModel_1a89ae32cb595bdafcad0b92f5168e1cf6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QfProjectListModel::cloudProjectsModelChanged</definition>
+        <argsstring>()</argsstring>
+        <name>cloudProjectsModelChanged</name>
+        <qualifiedname>QfProjectListModel::cloudProjectsModelChanged</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Emitted when the cloud projects model has changed. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/gui/qfprojectlistmodel.h" line="102" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-slot">
+      <memberdef kind="slot" id="classQfProjectListModel_1a670bf2bd03c7d2170c6fbb5db1e65ee5" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QfProjectListModel::onCloudProjectsModelDataChanged</definition>
+        <argsstring>(const QModelIndex &amp;topLeft, const QModelIndex &amp;bottomRight, const QVector&lt; int &gt; &amp;roles)</argsstring>
+        <name>onCloudProjectsModelDataChanged</name>
+        <qualifiedname>QfProjectListModel::onCloudProjectsModelDataChanged</qualifiedname>
+        <param>
+          <type>const QModelIndex &amp;</type>
+          <declname>topLeft</declname>
+        </param>
+        <param>
+          <type>const QModelIndex &amp;</type>
+          <declname>bottomRight</declname>
+        </param>
+        <param>
+          <type>const QVector&lt; int &gt; &amp;</type>
+          <declname>roles</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/gui/qfprojectlistmodel.h" line="105" column="10" bodyfile="src/gui/qfprojectlistmodel.cpp" bodystart="467" bodyend="522"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="classQfProjectListModel_1a6cd7f04efaec5415e607d0e341cbf023" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classQfCloudProject" kindref="compound">QfCloudProject</ref> *</type>
+        <definition>QfCloudProject * QfProjectListModel::getCloudProject</definition>
+        <argsstring>(const Project &amp;project) const</argsstring>
+        <name>getCloudProject</name>
+        <qualifiedname>QfProjectListModel::getCloudProject</qualifiedname>
+        <param>
+          <type>const Project &amp;</type>
+          <declname>project</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/gui/qfprojectlistmodel.h" line="126" column="20" bodyfile="src/gui/qfprojectlistmodel.cpp" bodystart="410" bodyend="424"/>
+      </memberdef>
+      <memberdef kind="function" id="classQfProjectListModel_1a60aa91fbb242e3e3a9dcda3a10a62ab1" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>QString</type>
+        <definition>QString QfProjectListModel::getThumbnailForFilePath</definition>
+        <argsstring>(const QString &amp;filePath) const</argsstring>
+        <name>getThumbnailForFilePath</name>
+        <qualifiedname>QfProjectListModel::getThumbnailForFilePath</qualifiedname>
+        <param>
+          <type>const QString &amp;</type>
+          <declname>filePath</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/gui/qfprojectlistmodel.h" line="127" column="13" bodyfile="src/gui/qfprojectlistmodel.cpp" bodystart="426" bodyend="435"/>
+      </memberdef>
+      <memberdef kind="function" id="classQfProjectListModel_1ae3fa426a36ad368b7a1ab20576062643" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QfProjectListModel::generateUniqueTitles</definition>
+        <argsstring>(bool resetTitles=false)</argsstring>
+        <name>generateUniqueTitles</name>
+        <qualifiedname>QfProjectListModel::generateUniqueTitles</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>resetTitles</declname>
+          <defval>false</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/gui/qfprojectlistmodel.h" line="129" column="10" bodyfile="src/gui/qfprojectlistmodel.cpp" bodystart="212" bodyend="350"/>
+      </memberdef>
+      <memberdef kind="function" id="classQfProjectListModel_1aeec7a19c307cb384dbbdc8c6f466bb82" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>QList&lt; Project &gt;</type>
+        <definition>QList&lt; QfProjectListModel::Project &gt; QfProjectListModel::recentProjects</definition>
+        <argsstring>()</argsstring>
+        <name>recentProjects</name>
+        <qualifiedname>QfProjectListModel::recentProjects</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/gui/qfprojectlistmodel.h" line="131" column="11" bodyfile="src/gui/qfprojectlistmodel.cpp" bodystart="624" bodyend="678"/>
+      </memberdef>
+      <memberdef kind="function" id="classQfProjectListModel_1aba78e4c906ce1b33930a4fff9f4323f8" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QfProjectListModel::updateRecentProjects</definition>
+        <argsstring>(const QList&lt; Project &gt; &amp;projects)</argsstring>
+        <name>updateRecentProjects</name>
+        <qualifiedname>QfProjectListModel::updateRecentProjects</qualifiedname>
+        <param>
+          <type>const QList&lt; Project &gt; &amp;</type>
+          <declname>projects</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/gui/qfprojectlistmodel.h" line="132" column="10" bodyfile="src/gui/qfprojectlistmodel.cpp" bodystart="680" bodyend="693"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>QAbstractListModel</label>
+      </node>
+      <node id="1">
+        <label>QfProjectListModel</label>
+        <link refid="classQfProjectListModel"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>QAbstractListModel</label>
+      </node>
+      <node id="1">
+        <label>QfProjectListModel</label>
+        <link refid="classQfProjectListModel"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="src/gui/qfprojectlistmodel.h" line="30" column="1" bodyfile="src/gui/qfprojectlistmodel.h" bodystart="31" bodyend="136"/>
+    <listofallmembers>
+      <member refid="classQfProjectListModel_1a0d66f7d9174e197b2d364f89463f7749" prot="public" virt="non-virtual"><scope>QfProjectListModel</scope><name>addRecentProject</name></member>
+      <member refid="classQfProjectListModel_1a19bdc1dd491d12fcfa5ffee5b72f0024a80bb11867be156700604980a6af88012" prot="public" virt="non-virtual"><scope>QfProjectListModel</scope><name>CloudProject</name></member>
+      <member refid="classQfProjectListModel_1af1fb15b3b31a29212c7ad55473978c75ab7e26f7b8aba981ddf32214edb9352ac" prot="public" virt="non-virtual"><scope>QfProjectListModel</scope><name>CloudProjectRole</name></member>
+      <member refid="classQfProjectListModel_1afe955543b39ab7cffd48ac4a466ba25e" prot="public" virt="non-virtual"><scope>QfProjectListModel</scope><name>cloudProjectsModel</name></member>
+      <member refid="classQfProjectListModel_1a56110db811cc280dc395241b0bd47c68" prot="public" virt="non-virtual"><scope>QfProjectListModel</scope><name>cloudProjectsModel</name></member>
+      <member refid="classQfProjectListModel_1a89ae32cb595bdafcad0b92f5168e1cf6" prot="public" virt="non-virtual"><scope>QfProjectListModel</scope><name>cloudProjectsModelChanged</name></member>
+      <member refid="classQfProjectListModel_1a8b180f4240b173dbf19bbc312b4892e1" prot="public" virt="non-virtual"><scope>QfProjectListModel</scope><name>data</name></member>
+      <member refid="classQfProjectListModel_1ae3fa426a36ad368b7a1ab20576062643" prot="private" virt="non-virtual"><scope>QfProjectListModel</scope><name>generateUniqueTitles</name></member>
+      <member refid="classQfProjectListModel_1a6cd7f04efaec5415e607d0e341cbf023" prot="private" virt="non-virtual"><scope>QfProjectListModel</scope><name>getCloudProject</name></member>
+      <member refid="classQfProjectListModel_1a60aa91fbb242e3e3a9dcda3a10a62ab1" prot="private" virt="non-virtual"><scope>QfProjectListModel</scope><name>getThumbnailForFilePath</name></member>
+      <member refid="classQfProjectListModel_1a19bdc1dd491d12fcfa5ffee5b72f0024a21c186002284f4fbf4495c0ffdd685cf" prot="public" virt="non-virtual"><scope>QfProjectListModel</scope><name>LinkProject</name></member>
+      <member refid="classQfProjectListModel_1a19bdc1dd491d12fcfa5ffee5b72f0024a41c42d7270ac05fc8c989f7cfb0c4c5e" prot="public" virt="non-virtual"><scope>QfProjectListModel</scope><name>LocalDataset</name></member>
+      <member refid="classQfProjectListModel_1a19bdc1dd491d12fcfa5ffee5b72f0024a5763cd75360c500ca639a8e5fa2f49f1" prot="public" virt="non-virtual"><scope>QfProjectListModel</scope><name>LocalProject</name></member>
+      <member refid="classQfProjectListModel_1aea17f40c467ae5e81653f7b9e24d9206" prot="private" virt="non-virtual"><scope>QfProjectListModel</scope><name>mCloudProjectsModel</name></member>
+      <member refid="classQfProjectListModel_1ad22bbec5df02991b2bb285f2a11b4aae" prot="private" virt="non-virtual"><scope>QfProjectListModel</scope><name>mProjects</name></member>
+      <member refid="classQfProjectListModel_1a670bf2bd03c7d2170c6fbb5db1e65ee5" prot="private" virt="non-virtual"><scope>QfProjectListModel</scope><name>onCloudProjectsModelDataChanged</name></member>
+      <member refid="classQfProjectListModel_1af1fb15b3b31a29212c7ad55473978c75a6bcda7efbd06df113214dd19d6b4484c" prot="public" virt="non-virtual"><scope>QfProjectListModel</scope><name>ProjectLastOpenedRole</name></member>
+      <member refid="classQfProjectListModel_1af1fb15b3b31a29212c7ad55473978c75a999a2e3a69a4ba8a26701faffa346c49" prot="public" virt="non-virtual"><scope>QfProjectListModel</scope><name>ProjectPathRole</name></member>
+      <member refid="classQfProjectListModel_1af1fb15b3b31a29212c7ad55473978c75ae2d75cb4e77f55c1abd4998f008efc68" prot="public" virt="non-virtual"><scope>QfProjectListModel</scope><name>ProjectThumbnailRole</name></member>
+      <member refid="classQfProjectListModel_1af1fb15b3b31a29212c7ad55473978c75a28542aad09157e207d9f52129b4a4715" prot="public" virt="non-virtual"><scope>QfProjectListModel</scope><name>ProjectTitleRole</name></member>
+      <member refid="classQfProjectListModel_1a19bdc1dd491d12fcfa5ffee5b72f0024" prot="public" virt="non-virtual"><scope>QfProjectListModel</scope><name>ProjectType</name></member>
+      <member refid="classQfProjectListModel_1af1fb15b3b31a29212c7ad55473978c75ad9eea8b2d795e34dbc670a3d43c41852" prot="public" virt="non-virtual"><scope>QfProjectListModel</scope><name>ProjectTypeRole</name></member>
+      <member refid="classQfProjectListModel_1a8b3b1e024d1b7e1241980fa27b2979fa" prot="public" virt="non-virtual"><scope>QfProjectListModel</scope><name>QfProjectListModel</name></member>
+      <member refid="classQfProjectListModel_1aeec7a19c307cb384dbbdc8c6f466bb82" prot="private" virt="non-virtual"><scope>QfProjectListModel</scope><name>recentProjects</name></member>
+      <member refid="classQfProjectListModel_1ad44d7e5f109586584dedd3ee9482f0bf" prot="public" virt="non-virtual"><scope>QfProjectListModel</scope><name>reloadModel</name></member>
+      <member refid="classQfProjectListModel_1a242f49b09b2cdef4645e040fd540b4a4" prot="public" virt="non-virtual"><scope>QfProjectListModel</scope><name>removeRecentProject</name></member>
+      <member refid="classQfProjectListModel_1af1fb15b3b31a29212c7ad55473978c75" prot="public" virt="non-virtual"><scope>QfProjectListModel</scope><name>Role</name></member>
+      <member refid="classQfProjectListModel_1a905b66f2f694e3bdd1e6b4463a4655c7" prot="public" virt="non-virtual"><scope>QfProjectListModel</scope><name>roleNames</name></member>
+      <member refid="classQfProjectListModel_1a03ea101e15dd38bfddfd9790c589b657" prot="public" virt="non-virtual"><scope>QfProjectListModel</scope><name>rowCount</name></member>
+      <member refid="classQfProjectListModel_1a42e3413aa6eb6b319d13b1c4eb182349" prot="public" virt="non-virtual"><scope>QfProjectListModel</scope><name>saveProjectThumbnail</name></member>
+      <member refid="classQfProjectListModel_1add150aafe7639455c3b5787273d16521" prot="public" virt="non-virtual"><scope>QfProjectListModel</scope><name>setCloudProjectsModel</name></member>
+      <member refid="classQfProjectListModel_1aba78e4c906ce1b33930a4fff9f4323f8" prot="private" virt="non-virtual"><scope>QfProjectListModel</scope><name>updateRecentProjects</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>
