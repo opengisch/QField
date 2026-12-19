@@ -22,6 +22,7 @@
 #include <ExternalAccessory/ExternalAccessory.h>
 
 static NSString *const sEmlidNmeaProtocol = @"com.emlid.nmea";
+static NSString *const sEmlidCorrectionsProtocol = @"com.emlid.corrections";
 static NSString *const sBadElfProtocol = @"com.bad-elf.gnss";
 static NSArray<NSString *> *const sNmeaProtocols = @[sEmlidNmeaProtocol, sBadElfProtocol];
 
@@ -55,9 +56,10 @@ class QfExternalAccessoryReceiver::SessionContainer
 {
   public:
     EASession *session = nil;
+    EASession *correctionsSession = nil;
     NSOutputStream *outputStream = nil;
     ExternalAccessoryStreamDelegate *streamDelegate = nil;
-    QByteArray startMessage;
+    QByteArray outputData;
 };
 
 QLatin1String QfExternalAccessoryReceiver::identifier = QLatin1String( "externalaccessory" );
@@ -88,14 +90,7 @@ QfExternalAccessoryReceiver::QfExternalAccessoryReceiver( const QString &serialN
         }
 
         case NSStreamEventHasSpaceAvailable:
-          if ( !mSession->startMessage.isEmpty() )
-          {
-            const NSInteger bytesWritten = [( NSOutputStream * ) stream write:reinterpret_cast<const uint8_t *>( mSession->startMessage.constData() ) maxLength:mSession->startMessage.size()];
-            if ( bytesWritten > 0 )
-            {
-              mSession->startMessage.remove( 0, bytesWritten );
-            }
-          }
+          writeOutputData();
           break;
 
         case NSStreamEventErrorOccurred:
@@ -123,6 +118,11 @@ QfExternalAccessoryReceiver::~QfExternalAccessoryReceiver()
 {
   disconnectDevice();
   delete mSession;
+}
+
+QfAbstractGnssReceiver::Capabilities QfExternalAccessoryReceiver::capabilities() const
+{
+  return QfAbstractGnssReceiver::Capabilities() | QfAbstractGnssReceiver::OrthometricAltitude | QfAbstractGnssReceiver::Logging | QfAbstractGnssReceiver::NtripCorrection;
 }
 
 void QfExternalAccessoryReceiver::handleConnectDevice()
@@ -166,8 +166,13 @@ void QfExternalAccessoryReceiver::openSession()
 
   if ( [mSession->session.protocolString isEqualToString:sBadElfProtocol] )
   {
-    mSession->startMessage = badElfSessionMessage();
+    mSession->outputData = badElfSessionMessage();
     mSession->outputStream = mSession->session.outputStream;
+  }
+  else if ( [mSession->session.protocolString isEqualToString:sEmlidNmeaProtocol] )
+  {
+    mSession->correctionsSession = [[EASession alloc] initWithAccessory:mSession->session.accessory forProtocol:sEmlidCorrectionsProtocol];
+    mSession->outputStream = mSession->correctionsSession.outputStream;
   }
 
   NSStream *streams[] = { mSession->session.inputStream, mSession->outputStream };
@@ -198,7 +203,34 @@ void QfExternalAccessoryReceiver::closeSession()
     [stream removeFromRunLoop:[NSRunLoop mainRunLoop] forMode:NSRunLoopCommonModes];
   }
   mSession->session = nil;
+  mSession->correctionsSession = nil;
   mSession->outputStream = nil;
+  mSession->outputData.clear();
 
   mLastGnssPositionValid = false;
+}
+
+void QfExternalAccessoryReceiver::writeOutputData()
+{
+  if ( mSession->outputData.isEmpty() || !mSession->outputStream.hasSpaceAvailable )
+  {
+    return;
+  }
+
+  const NSInteger bytesWritten = [mSession->outputStream write:reinterpret_cast<const uint8_t *>( mSession->outputData.constData() ) maxLength:mSession->outputData.size()];
+  if ( bytesWritten > 0 )
+  {
+    mSession->outputData.remove( 0, bytesWritten );
+  }
+}
+
+void QfExternalAccessoryReceiver::onCorrectionDataReceived( const QByteArray &data )
+{
+  if ( !mSession->outputStream )
+  {
+    return;
+  }
+
+  mSession->outputData.append( data );
+  writeOutputData();
 }
