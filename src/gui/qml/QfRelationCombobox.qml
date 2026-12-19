@@ -37,7 +37,9 @@ Item {
   onCurrentKeyValueChanged: {
     if (featureListModel && !featureListModel.allowMulti) {
       comboBox._cachedCurrentValue = currentKeyValue;
+      comboBox._syncingCurrentIndex = true;
       comboBox.currentIndex = featureListModel.findKey(currentKeyValue);
+      comboBox._syncingCurrentIndex = false;
     }
   }
 
@@ -243,12 +245,16 @@ Item {
       Layout.fillWidth: true
 
       property var _cachedCurrentValue
+      property bool _syncingCurrentIndex: false
 
       model: featureListModel
       textRole: 'display'
       valueRole: 'keyFieldValue'
 
       onCurrentIndexChanged: {
+        if (_syncingCurrentIndex) {
+          return;
+        }
         if (searchFeaturePopup.opened) {
           return;
         }
