@@ -868,6 +868,7 @@ void QfCloudProject::download()
     }
 
     const QJsonArray files = payload.value( QStringLiteral( "files" ) ).toArray();
+    const QString projectBaseDirectory = QDir::cleanPath( QFileInfo( QStringLiteral( "%1/%2/%3" ).arg( QfCloudUtils::localCloudDirectory(), mUsername, mId ) ).absoluteFilePath() ) + QStringLiteral( "/" );
     for ( const QJsonValue fileValue : files )
     {
       const QJsonObject fileObject = fileValue.toObject();
@@ -881,6 +882,12 @@ void QfCloudProject::download()
       const QString localEtag = QfFileUtils::fileEtag( projectFileName );
 
       QFileInfo fileInfo( projectFileName );
+      if ( !QString( QDir::cleanPath( fileInfo.absolutePath() ) + QStringLiteral( "/" ) ).startsWith( projectBaseDirectory ) )
+      {
+        QgsLogger::debug( QStringLiteral( "Project %1: package in \"files\" list does contains a prohibited path due to security reasons" ).arg( mId ) );
+        continue;
+      }
+
       if ( fileInfo.suffix().toLower() == QStringLiteral( "qgs" ) || fileInfo.suffix().toLower() == QStringLiteral( "qgz" ) )
       {
         // Clear up all pre-exsting project files to insure the presence of a single, up-to-date project file
@@ -982,6 +989,7 @@ void QfCloudProject::download()
         if ( localizedDatasetsRawReply->error() == QNetworkReply::NoError )
         {
           const QJsonArray files = QJsonDocument::fromJson( localizedDatasetsRawReply->readAll() ).array();
+          const QString localizedDatasetsBaseDirectory = QDir::cleanPath( QFileInfo( QStringLiteral( "%1/%2/%3" ).arg( QfCloudUtils::localCloudDirectory(), mUsername, mSharedDatasetsProjectId ) ).absoluteFilePath() ) + QStringLiteral( "/" );
           for ( const QJsonValue fileValue : files )
           {
             const QJsonObject fileObject = fileValue.toObject();
@@ -989,11 +997,18 @@ void QfCloudProject::download()
             if ( localizedDatasetsFileNames.contains( fileName ) )
             {
               const qint64 fileSize = fileObject.value( QStringLiteral( "size" ) ).toInteger();
-              const QString absoluteFileName = QStringLiteral( "%1/%2/%3/%4" ).arg( QfCloudUtils::localCloudDirectory(), mUsername, mSharedDatasetsProjectId, fileName );
+              const QString localizedDatasetFileName = QStringLiteral( "%1/%2/%3/%4" ).arg( QfCloudUtils::localCloudDirectory(), mUsername, mSharedDatasetsProjectId, fileName );
               // NOTE the cloud API is giving the false impression that the file keys `md5sum` is having a MD5 or another checksum.
               // This actually is an Object Storage (S3) implementation specific ETag.
               const QString cloudEtag = fileObject.value( QStringLiteral( "md5sum" ) ).toString();
-              const QString localEtag = QfFileUtils::fileEtag( absoluteFileName );
+              const QString localEtag = QfFileUtils::fileEtag( localizedDatasetFileName );
+
+              QFileInfo fileInfo( localizedDatasetFileName );
+              if ( !QString( QDir::cleanPath( fileInfo.absoluteFilePath() ) + QStringLiteral( "/" ) ).startsWith( localizedDatasetsBaseDirectory ) )
+              {
+                QgsLogger::debug( QStringLiteral( "Project %1: package in \"files\" list does contains a prohibited path due to security reasons" ).arg( mSharedDatasetsProjectId ) );
+                continue;
+              }
 
               if (
                 !fileObject.value( QStringLiteral( "size" ) ).isDouble()
