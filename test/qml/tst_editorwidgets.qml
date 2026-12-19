@@ -1187,6 +1187,43 @@ TestCase {
     }
   }
 
+  function test_13_ValueRelation() {
+    valueRelation.config = {
+      "AllowMulti": false,
+      "AllowNull": false,
+      "CompleterMatchFlags": 2,
+      "DisplayGroupName": false,
+      "FilterExpression": "\"team\" = current_value('team')",
+      "Key": "id",
+      "LayerName": "TestRelationValues",
+      "LayerProviderName": "ogr",
+      "NofColumns": 1,
+      "OrderByDescending": false,
+      "OrderByField": false,
+      "OrderByFieldName": "id",
+      "OrderByKey": true,
+      "OrderByValue": false,
+      "UseCompleter": false,
+      "Value": "name"
+    };
+    setupValueRelationInReadonlyMode();
+    const relationComboBoxParent = valueRelation.children[1];
+    const comboBoxItem = Utils.findChildren(relationComboBoxParent, "relationComboBox");
+    const testLayer = qgisProject.mapLayersByName('TestRelationValues')[0];
+
+    valueRelation.currentFeature = testLayer.getFeature("2");
+    valueRelation.value = 3;
+    tryCompare(comboBoxItem, "count", 3);
+    compare(comboBoxItem.displayText, "Olivia");
+
+    valueRelation.currentFeature = testLayer.getFeature("3");
+    valueRelation.value = 2;
+    compare(valueRelation.value, 2);
+    tryCompare(comboBoxItem, "count", 2);
+    compare(valueRelation.value, 2);
+    compare(comboBoxItem.displayText, "Liam");
+  }
+
   /**
    * Tests QfEditorWidgetUniqueValues lists each value of the edited field once,
    * and that picking one of them changes the value.
