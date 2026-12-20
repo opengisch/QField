@@ -1,0 +1,13 @@
+diff --git a/src/core/gps/qgsnmeaconnection.cpp b/src/core/gps/qgsnmeaconnection.cpp
+index 2709213..c461f63 100644
+--- a/src/core/gps/qgsnmeaconnection.cpp
++++ b/src/core/gps/qgsnmeaconnection.cpp
+@@ -92,7 +92,7 @@ void QgsNmeaConnection::processStringBuffer()
+   int endSentenceIndex = 0;
+   int dollarIndex;
+ 
+-  while ( ( endSentenceIndex = mStringBuffer.indexOf( "\r\n"_L1 ) ) && endSentenceIndex != -1 )
++  while ( ( endSentenceIndex = mStringBuffer.indexOf( "\r\n"_L1 ) ) != -1 )
+   {
+     endSentenceIndex = mStringBuffer.indexOf( "\r\n"_L1 );
+ 
