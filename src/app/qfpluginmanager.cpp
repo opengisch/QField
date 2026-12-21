@@ -125,34 +125,42 @@ void QfPluginManager::loadPlugin( const QString &pluginPath, const QString &plug
 
 void QfPluginManager::unloadPlugin( const QString &pluginPath )
 {
+  QString pluginUuid;
+  bool clearComponentCache = false;
+
   if ( mLoadedPlugins.contains( pluginPath ) )
   {
     QSettings settings;
     QString pluginKey = pluginPath;
     pluginKey.replace( QChar( '/' ), QChar( '_' ) );
     settings.beginGroup( QStringLiteral( "/qfield/plugins/%1" ).arg( pluginKey ) );
-    const QString pluginUuid = settings.value( QStringLiteral( "uuid" ) ).toString();
+    pluginUuid = settings.value( QStringLiteral( "uuid" ) ).toString();
     settings.endGroup();
 
     if ( mLoadedPlugins[pluginPath] )
     {
-      mLoadedPlugins[pluginPath]->deleteLater();
+      mLoadedPlugins.take( pluginPath )->deleteLater();
+      clearComponentCache = true;
     }
-    mLoadedPlugins.remove( pluginPath );
-
-    if ( !pluginUuid.isEmpty() )
-    {
-      emit appPluginDisabled( pluginUuid );
-    }
-
-    // Clear QML components cache of dynamically loaded items
-    mEngine->clearComponentCache();
   }
+
   if ( mLoadedPluginTranslators.contains( pluginPath ) )
   {
     QCoreApplication::removeTranslator( mLoadedPluginTranslators[pluginPath] );
-    mLoadedPluginTranslators[pluginPath]->deleteLater();
-    mLoadedPluginTranslators.remove( pluginPath );
+    mLoadedPluginTranslators.take( pluginPath )->deleteLater();
+    clearComponentCache = true;
+  }
+
+  if ( clearComponentCache )
+  {
+    // Clear QML components cache of dynamically loaded items
+    mEngine->clearComponentCache();
+    QCoreApplication::sendPostedEvents( nullptr, QEvent::DeferredDelete );
+  }
+
+  if ( !pluginUuid.isEmpty() )
+  {
+    emit appPluginDisabled( pluginUuid );
   }
 }
 
