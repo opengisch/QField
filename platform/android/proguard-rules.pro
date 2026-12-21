@@ -2,6 +2,9 @@
 -keep class org.qtproject.qt.android.** { *; }
 -keep class ch.opengis.** {*; }
 
+# QtQuickAutofill calls this class and its methods by name through JNI.
+-keep class io.github.deivadder.qtquickautofill.AutofillOverlay { *; }
+
 # Prevent native methods and JNI callback methods from being obfuscated or removed
 -keepclasseswithmembernames class * {
     native <methods>;
