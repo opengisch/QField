@@ -18,6 +18,10 @@ git clone git@github.com:opengisch/QField.git
 #   https://github.com/opengisch/QField.git
 ```
 
+Application builds require CMake 3.21 or newer and fetch a pinned version of
+QtQuickAutofill during configuration. For an offline build, provide a checkout
+of that revision with `-DFETCHCONTENT_SOURCE_DIR_QTQUICKAUTOFILL=/path/to/checkout`.
+
 ## Linux
 
 You need to have cmake installed.

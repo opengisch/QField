@@ -43,6 +43,8 @@ qt_add_qml_module(
   1.0
   NO_PLUGIN
   NO_GENERATE_QMLTYPES
+  DEPENDENCIES
+  QtQuickAutofill
   RESOURCE_PREFIX
   "/qt/qml"
   QML_FILES
