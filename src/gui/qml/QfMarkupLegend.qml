@@ -92,6 +92,7 @@ ListView {
           QfToolButton {
             height: 32
             width: height
+            padding: 0
             opacity: isVisibleCollection ? 1 : 0.25
             anchors.centerIn: parent
             iconSource: isVisibleCollection ? QfTheme.getThemeVectorIcon('ic_show_green_48dp') : QfTheme.getThemeVectorIcon('ic_hide_green_48dp')
