@@ -1,6 +1,6 @@
 #############################################################
 # CMake settings
-cmake_minimum_required(VERSION 3.21)
+cmake_minimum_required(VERSION 3.19)
 
 set(VCPKG_TAG 54b1f76973ca73e8b31297734f19bb90ae58374a)
 
@@ -305,6 +305,8 @@ if (WITH_GUI)
   add_subdirectory(src/gui)
 endif()
 if (WITH_APP)
+  find_package(QtQuickAutofill CONFIG REQUIRED)
+  add_library(QtQuickAutofillplugin ALIAS QtQuickAutofill::QtQuickAutofillplugin)
   if (ANDROID)
     add_subdirectory(src/service)
   endif()
@@ -499,7 +501,7 @@ endif()
 if(WITH_APP)
   include(Package)
   if(ANDROID)
-    file(COPY "${QFIELD_QTQUICKAUTOFILL_SOURCE_DIR}/src/android/"
+    file(COPY "${QtQuickAutofill_ANDROID_JAVA_DIR}/"
          DESTINATION "${ANDROID_PACKAGE_SOURCE_DIR}/src")
   endif()
 endif()
