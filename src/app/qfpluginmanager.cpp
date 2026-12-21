@@ -420,7 +420,11 @@ void QfPluginManager::installFromUrl( const QString &url )
         QRegularExpressionMatch match = rx.match( contentDisposition );
         if ( match.hasMatch() )
         {
-          fileName = match.captured( 1 );
+          const QString contentDispositionFileName = QFileInfo( match.captured( 1 ) ).fileName().trimmed();
+          if ( !contentDispositionFileName.isEmpty() )
+          {
+            fileName = contentDispositionFileName;
+          }
         }
       }
 
@@ -486,6 +490,10 @@ void QfPluginManager::installFromZip( const QString &filePath, const QString &ur
   if ( !zipFiles.isEmpty() && !zipFiles.contains( "main.qml" ) && zipFiles.at( 0 ).indexOf( '/' ) >= 0 )
   {
     pluginDirectoryName = zipFiles.at( 0 ).mid( 0, zipFiles.at( 0 ).indexOf( '/' ) );
+    if ( pluginDirectoryName == QStringLiteral( ".." ) || pluginDirectoryName == QStringLiteral( "." ) )
+    {
+      pluginDirectoryName.clear();
+    }
     pluginDirectoryWithinZip = true;
   }
   if ( zipFiles.contains( QStringLiteral( "%1main.qml" ).arg( !pluginDirectoryName.isEmpty() ? pluginDirectoryName + "/" : QString() ) ) )
