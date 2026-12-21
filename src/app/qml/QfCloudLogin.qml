@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
+import QtQuickAutofill
 import org.qfield.core
 import org.qfield.app
 import org.qfield.gui
@@ -18,6 +19,9 @@ Item {
   property real availableHeight: 0
   property bool isPasswordResetVisible: false
   property QfCloudStatus cloudServiceStatus: null
+  property var autofillService: AutofillService
+  property bool autofillLoginPending: false
+  readonly property bool defaultServerSelected: (prefixUrlWithProtocol(serverUrlField.text) || cloudConnection.defaultUrl) === cloudConnection.defaultUrl
 
   width: parent.width
   height: connectionSettings.childrenRect.height
@@ -173,10 +177,11 @@ Item {
     TextField {
       id: usernameField
       objectName: "usernameField"
+      Autofill.role: qfieldCloudLogin.defaultServerSelected ? Autofill.Username : Autofill.None
       inputMethodHints: Qt.ImhNoPredictiveText | Qt.ImhNoAutoUppercase | Qt.ImhPreferLowercase
       Layout.fillWidth: true
-      visible: cloudConnection.status === QfCloudConnection.Disconnected && qfieldCloudLogin.hasCredentialsAuthentication
-      enabled: visible
+      visible: (cloudConnection.status === QfCloudConnection.Disconnected || qfieldCloudLogin.autofillLoginPending) && qfieldCloudLogin.hasCredentialsAuthentication
+      enabled: visible && cloudConnection.status === QfCloudConnection.Disconnected
       font: QfTheme.defaultFont
       horizontalAlignment: Text.AlignLeft
       placeholderText: qsTr("Username or email")
@@ -188,11 +193,12 @@ Item {
     QfTextField {
       id: passwordField
       objectName: "passwordField"
+      Autofill.role: qfieldCloudLogin.defaultServerSelected ? Autofill.Password : Autofill.None
       echoMode: TextInput.Password
       inputMethodHints: Qt.ImhHiddenText | Qt.ImhNoPredictiveText | Qt.ImhSensitiveData | Qt.ImhNoAutoUppercase | Qt.ImhPreferLowercase
       Layout.fillWidth: true
-      visible: cloudConnection.status === QfCloudConnection.Disconnected && qfieldCloudLogin.hasCredentialsAuthentication
-      enabled: visible
+      visible: (cloudConnection.status === QfCloudConnection.Disconnected || qfieldCloudLogin.autofillLoginPending) && qfieldCloudLogin.hasCredentialsAuthentication
+      enabled: visible && cloudConnection.status === QfCloudConnection.Disconnected
       horizontalAlignment: Text.AlignLeft
       placeholderText: qsTr("Password")
 
@@ -373,7 +379,18 @@ Item {
 
     function onStatusChanged() {
       if (cloudConnection.status === QfCloudConnection.LoggedIn) {
+        if (qfieldCloudLogin.autofillLoginPending) {
+          qfieldCloudLogin.autofillService.commit();
+          qfieldCloudLogin.autofillLoginPending = false;
+        }
         usernameField.text = cloudConnection.username;
+      }
+    }
+
+    function onLoginFailed() {
+      if (qfieldCloudLogin.autofillLoginPending) {
+        qfieldCloudLogin.autofillService.cancel();
+        qfieldCloudLogin.autofillLoginPending = false;
       }
     }
 
@@ -405,6 +422,18 @@ Item {
     }
   }
 
+  onIsVisibleChanged: {
+    if (!isVisible && cloudConnection.status !== QfCloudConnection.LoggedIn) {
+      autofillService.cancel();
+      autofillLoginPending = false;
+    }
+  }
+
+  onDefaultServerSelectedChanged: {
+    if (isVisible && !defaultServerSelected)
+      autofillService.cancel();
+  }
+
   function goBack() {
     if (isRegistrationVisible) {
       registrationLoader.item.goBack();
@@ -430,6 +459,7 @@ Item {
       cloudConnection.username = usernameField.text;
       cloudConnection.provider = "";
       cloudConnection.url = serverUrlField.text !== '' && prefixUrlWithProtocol(serverUrlField.text) !== cloudConnection.defaultUrl ? prefixUrlWithProtocol(serverUrlField.text) : cloudConnection.defaultUrl;
+      qfieldCloudLogin.autofillLoginPending = qfieldCloudLogin.autofillService.available && qfieldCloudLogin.defaultServerSelected && usernameField.text !== "" && passwordField.text !== "";
       cloudConnection.login(passwordField.text);
     }
   }

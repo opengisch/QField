@@ -1,6 +1,6 @@
 #############################################################
 # CMake settings
-cmake_minimum_required(VERSION 3.19)
+cmake_minimum_required(VERSION 3.21)
 
 set(VCPKG_TAG 54b1f76973ca73e8b31297734f19bb90ae58374a)
 
@@ -498,4 +498,8 @@ endif()
 
 if(WITH_APP)
   include(Package)
+  if(ANDROID)
+    file(COPY "${QFIELD_QTQUICKAUTOFILL_SOURCE_DIR}/src/android/"
+         DESTINATION "${ANDROID_PACKAGE_SOURCE_DIR}/src")
+  endif()
 endif()
