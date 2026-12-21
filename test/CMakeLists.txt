@@ -79,6 +79,8 @@ macro (ADD_QFIELD_QML_TEST TESTNAME TESTSRC)
   file(GLOB test_qmlfiles "${CMAKE_CURRENT_SOURCE_DIR}/qml/*.qml")
   file(GLOB test_qmljsfiles "${CMAKE_CURRENT_SOURCE_DIR}/qml/*.js")
   add_executable(${TESTNAME} ${TESTSOURCES} ${test_qmlfiles})
+  set_property(TARGET ${TESTNAME} APPEND PROPERTY QT_QML_IMPORT_PATH
+               "${QtQuickAutofill_QML_IMPORT_PATH}")
   # This should sit next to the QML files but that's not possible with Qt5. Retry with Qt6
   # Same is in src/app/CMakeLists.txt
   # https://bugreports.qt.io/browse/QTBUG-80847

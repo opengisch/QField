@@ -85,6 +85,7 @@
     },
     "qtpositioning",
     "qtquick3d",
+    "qtquickautofill",
     "qtremoteobjects",
     {
       "name": "qtsensors",

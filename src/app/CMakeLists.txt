@@ -1,19 +1,5 @@
 find_package(Qt6QuickCompiler QUIET)
 
-include(FetchContent)
-FetchContent_Declare(
-  qtquickautofill
-  GIT_REPOSITORY https://github.com/DeiVadder/QtQuickAutofill.git
-  GIT_TAG 03e27a0e9936bfa1b16220e9bc4370247a8977b1)
-
-function(add_qtquickautofill)
-  set(QT_QML_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/qml")
-  FetchContent_MakeAvailable(qtquickautofill)
-endfunction()
-add_qtquickautofill()
-FetchContent_GetProperties(qtquickautofill)
-set(QFIELD_QTQUICKAUTOFILL_SOURCE_DIR "${qtquickautofill_SOURCE_DIR}" PARENT_SCOPE)
-
 if(MSVC)
   configure_file("${CMAKE_SOURCE_DIR}/platform/windows/appicon.rc.in"
                  "${CMAKE_CURRENT_BINARY_DIR}/appicon.rc")
@@ -121,7 +107,7 @@ target_compile_features(qfield_app PUBLIC cxx_std_20)
 set_target_properties(qfield_app PROPERTIES AUTOMOC TRUE)
 
 target_link_libraries(qfield_app PUBLIC qfield_3d qfield_gui qfield_core
-                                        QtQuickAutofillplugin)
+                                        QtQuickAutofill::QtQuickAutofillplugin)
 
 add_subdirectory(qml)
 
@@ -152,6 +138,9 @@ function(create_executable)
   else()
     add_executable(${exe_TARGET} ${exe_EXTRA_ARGS} ${QFIELD_SOURCES})
   endif()
+
+  set_property(TARGET ${exe_TARGET} APPEND PROPERTY QT_QML_IMPORT_PATH
+               "${QtQuickAutofill_QML_IMPORT_PATH}")
 
   if(WITH_SENTRY AND CMAKE_SYSTEM_NAME STREQUAL "iOS")
     set_target_properties(

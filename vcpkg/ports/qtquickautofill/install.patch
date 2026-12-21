@@ -1,0 +1,37 @@
+diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
+index b0c2faa..cc5843c 100644
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -11,6 +11,7 @@ endif()
+ qt_add_qml_module(QtQuickAutofill
+     URI QtQuickAutofill
+     VERSION 1.0
++    OUTPUT_TARGETS qtquickautofill_resource_targets
+     OUTPUT_DIRECTORY "${qtquickautofill_qml_dir}"
+     SOURCES
+         autofill.h autofill.cpp
+@@ -20,2 +21,4 @@ qt_add_qml_module(QtQuickAutofill
+-target_include_directories(QtQuickAutofill PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
++target_include_directories(QtQuickAutofill PUBLIC
++    "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}>"
++    "$<INSTALL_INTERFACE:include/QtQuickAutofill>")
+ target_link_libraries(QtQuickAutofill PUBLIC Qt6::Core Qt6::Gui Qt6::Qml Qt6::Quick)
+@@ -27,3 +30,18 @@ elseif(IOS)
+     target_sources(QtQuickAutofill PRIVATE autofillbackend_ios.mm)
+     target_link_libraries(QtQuickAutofill PUBLIC "-framework UIKit")
+ endif()
++
++include(GNUInstallDirs)
++install(TARGETS QtQuickAutofill QtQuickAutofillplugin ${qtquickautofill_resource_targets}
++    EXPORT QtQuickAutofillTargets
++    ARCHIVE DESTINATION "${CMAKE_INSTALL_LIBDIR}"
++    OBJECTS DESTINATION "${CMAKE_INSTALL_LIBDIR}/qtquickautofill/objects")
++install(EXPORT QtQuickAutofillTargets
++    NAMESPACE QtQuickAutofill::
++    DESTINATION "${CMAKE_INSTALL_LIBDIR}/cmake/QtQuickAutofill")
++install(FILES autofill.h autofillbackend.h
++    DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/QtQuickAutofill")
++install(FILES
++    "${qtquickautofill_qml_dir}/qmldir"
++    "${qtquickautofill_qml_dir}/QtQuickAutofill.qmltypes"
++    DESTINATION "Qt6/qml/QtQuickAutofill")
