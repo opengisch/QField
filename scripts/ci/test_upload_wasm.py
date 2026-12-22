@@ -14,10 +14,19 @@ class UploadWasmTest(unittest.TestCase):
             (root / "bin").mkdir()
             (root / "build/output/bin").mkdir(parents=True)
             log = root / "commands"
-            for name in ("qfield.html", "qfield.js", "qfield.wasm", "qfield.data", "qtloader.js", "qtlogo.svg"):
+            for name in (
+                "qfield.html",
+                "qfield.js",
+                "qfield.wasm",
+                "qfield.data",
+                "qtloader.js",
+                "qtlogo.svg",
+            ):
                 (root / "build/output/bin" / name).write_text(name)
             s3cmd = root / "bin/s3cmd"
-            s3cmd.write_text('#!/bin/bash\nprintf "%s\\n" "$*" >> "$LOG"\n[[ "$FAIL_UPLOAD" != true ]]\n')
+            s3cmd.write_text(
+                '#!/bin/bash\nprintf "%s\\n" "$*" >> "$LOG"\n[[ "$FAIL_UPLOAD" != true ]]\n'
+            )
             s3cmd.chmod(0o755)
             gh = root / "bin/gh"
             gh.write_text("""#!/bin/bash
@@ -29,18 +38,32 @@ esac
 """)
             gh.chmod(0o755)
             env = os.environ | {
-                "HOME": str(root), "PATH": f"{root / 'bin'}:{os.environ['PATH']}",
-                "LOG": str(log), "S3CFG": "test config", "GH_TOKEN": "test",
-                "GITHUB_EVENT_NAME": event, "GITHUB_REPOSITORY": "opengisch/QField",
-                "GITHUB_RUN_ID": "42", "GITHUB_RUN_ATTEMPT": "1",
-                "PR_NUMBER": "123", "PR_HEAD_SHA": "abc", "PR_STATE": pr_state,
-                "RELEASE_TAG": "v4.4.2", "LATEST": latest,
+                "HOME": str(root),
+                "PATH": f"{root / 'bin'}:{os.environ['PATH']}",
+                "LOG": str(log),
+                "S3CFG": "test config",
+                "GH_TOKEN": "test",
+                "GITHUB_EVENT_NAME": event,
+                "GITHUB_REPOSITORY": "opengisch/QField",
+                "GITHUB_RUN_ID": "42",
+                "GITHUB_RUN_ATTEMPT": "1",
+                "PR_NUMBER": "123",
+                "PR_HEAD_SHA": "abc",
+                "PR_STATE": pr_state,
+                "RELEASE_TAG": "v4.4.2",
+                "LATEST": latest,
                 "GITHUB_OUTPUT": str(root / "output"),
                 "FAIL_UPLOAD": str(fail_upload).lower(),
             }
-            result = subprocess.run(["bash", str(SCRIPT)], cwd=root, env=env, capture_output=True)
-            self.assertEqual(fail_upload, result.returncode != 0, result.stderr.decode())
-            return log.read_text(), (root / "output").read_text() if (root / "output").exists() else ""
+            result = subprocess.run(
+                ["bash", str(SCRIPT)], cwd=root, env=env, capture_output=True
+            )
+            self.assertEqual(
+                fail_upload, result.returncode != 0, result.stderr.decode()
+            )
+            return log.read_text(), (
+                (root / "output").read_text() if (root / "output").exists() else ""
+            )
 
     def test_preview_uploads_build_and_pointer(self):
         log, output = self.run_upload("pull_request")

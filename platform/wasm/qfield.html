@@ -33,6 +33,26 @@
       #overlay.error {
         color: #c0392b;
       }
+      #overlay.loading::before {
+        content: "";
+        width: 16px;
+        height: 16px;
+        margin-right: 10px;
+        border: 2px solid #d5ecbc;
+        border-top-color: currentColor;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #overlay.loading::before {
+          animation: none;
+        }
+      }
       #overlay.hidden {
         display: none;
       }
@@ -40,7 +60,7 @@
   </head>
   <body>
     <div id="screen"></div>
-    <div id="overlay">Loading QField…</div>
+    <div id="overlay" class="loading" role="status">Loading QField…</div>
 
     <script src="@QFIELD_WASM_TARGET@.js"></script>
     <script src="qtloader.js"></script>
@@ -70,6 +90,7 @@
               onLoaded: () => overlay.classList.add("hidden"),
               onExit: exitData => {
                 overlay.classList.remove("hidden");
+                overlay.classList.remove("loading");
                 overlay.textContent = `QField exited: ${exitData.code ?? ""} ${exitData.text ?? ""}`;
               },
               entryFunction: window.@QFIELD_WASM_TARGET@_entry,
@@ -79,6 +100,7 @@
         } catch (e) {
           console.error("[qfield] qtLoad failed:", e, e.stack);
           overlay.classList.remove("hidden");
+          overlay.classList.remove("loading");
           overlay.classList.add("error");
           overlay.textContent = `QField failed to load: ${e}`;
         }
