@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
+import QtQuickAutofill
 import org.qfield.core
 import org.qfield.gui
 
@@ -63,6 +64,7 @@ Page {
 
       TextField {
         id: usernameField
+        Autofill.role: Autofill.Username
         Layout.fillWidth: true
         inputMethodHints: Qt.ImhNoPredictiveText | Qt.ImhNoAutoUppercase | Qt.ImhPreferLowercase
         horizontalAlignment: Text.AlignLeft
@@ -71,6 +73,7 @@ Page {
 
       TextField {
         id: passwordField
+        Autofill.role: Autofill.Password
         Layout.alignment: Qt.AlignHCenter | Qt.AlignVCenter
         Layout.fillWidth: true
         Layout.bottomMargin: 10

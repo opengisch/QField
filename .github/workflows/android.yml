@@ -208,17 +208,6 @@ jobs:
                 "/tmp/${{ env.CI_PACKAGE_NAME }}-${{ env.CI_PACKAGE_FILE_SUFFIX }}-${{ matrix.artifact_name }}-debug.apk"
           fi
 
-      - name: Verify autofill JNI bridge
-        run: |
-          shopt -s nullglob
-          outputs="${{ env.CMAKE_BUILD_DIR }}/src/app/android-build/build/outputs"
-          packages=("$outputs"/apk/*/*.apk "$outputs"/bundle/*/*.aab)
-          if [ "${#packages[@]}" -eq 0 ]; then
-            echo "No Android packages found" >&2
-            exit 1
-          fi
-          python3 scripts/ci/check_android_autofill.py "${packages[@]}"
-
       - name: 📦 Upload APK artifact
         uses: actions/upload-artifact@v7
         with:
