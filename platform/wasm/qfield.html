@@ -8,6 +8,7 @@
     <style>
       html,
       body {
+        color-scheme: light dark;
         margin: 0;
         padding: 0;
         height: 100%;
@@ -22,6 +23,7 @@
         position: absolute;
         inset: 0;
         display: flex;
+        flex-direction: column;
         align-items: center;
         justify-content: center;
         padding: 0 24px;
@@ -30,10 +32,14 @@
         color: #80cc28;
         background: #ffffff;
       }
+      #loading-message {
+        display: flex;
+        align-items: center;
+      }
       #overlay.error {
         color: #c0392b;
       }
-      #overlay.loading::before {
+      #loading-message::before {
         content: "";
         width: 16px;
         height: 16px;
@@ -43,14 +49,33 @@
         border-radius: 50%;
         animation: spin 1s linear infinite;
       }
+      #download-progress {
+        width: min(240px, 70vw);
+        height: 6px;
+        margin-top: 16px;
+        accent-color: #80cc28;
+      }
+      @media (prefers-color-scheme: dark) {
+        html,
+        body,
+        #overlay {
+          background: #202124;
+        }
+        #overlay.error {
+          color: #ff8a80;
+        }
+      }
       @keyframes spin {
         to {
           transform: rotate(360deg);
         }
       }
       @media (prefers-reduced-motion: reduce) {
-        #overlay.loading::before {
+        #loading-message::before {
           animation: none;
+        }
+        #download-progress:indeterminate {
+          visibility: hidden;
         }
       }
       #overlay.hidden {
@@ -60,7 +85,10 @@
   </head>
   <body>
     <div id="screen"></div>
-    <div id="overlay" class="loading" role="status">Loading QField…</div>
+    <div id="overlay" role="status">
+      <div id="loading-message">Loading QField…</div>
+      <progress id="download-progress" aria-label="Downloading QField"></progress>
+    </div>
 
     <script src="@QFIELD_WASM_TARGET@.js"></script>
     <script src="qtloader.js"></script>
@@ -68,6 +96,7 @@
       (async () => {
         const container = document.querySelector("#screen");
         const overlay = document.querySelector("#overlay");
+        const progress = document.querySelector("#download-progress");
 
         await new Promise(resolve => {
           const check = () => {
@@ -83,14 +112,62 @@
 
         const project = new URLSearchParams(window.location.search).get("project");
 
+        // Track the two generated downloads without buffering them or disabling
+        // WebAssembly streaming compilation.
+        const downloads = new Map(
+          ["@QFIELD_WASM_TARGET@.wasm", "@QFIELD_WASM_TARGET@.data"].map(name => [
+            new URL(name, document.baseURI).href,
+            { loaded: 0, total: 0 }
+          ])
+        );
+        const originalFetch = window.fetch;
+        const trackingFetch = async (input, init) => {
+          const response = await originalFetch(input, init);
+          const url = new URL(input instanceof Request ? input.url : input, document.baseURI);
+          url.search = "";
+          url.hash = "";
+          const download = downloads.get(url.href);
+          if (!download || !response.ok || !response.body || response.status !== 200 ||
+              typeof TransformStream === "undefined")
+            return response;
+
+          const encoding = response.headers.get("Content-Encoding");
+          const size = Number(response.headers.get("Content-Length"));
+          download.total = (!encoding || encoding === "identity") && size > 0 ? size : 0;
+          const stream = response.body.pipeThrough(new TransformStream({
+            transform(chunk, controller) {
+              download.loaded += chunk.byteLength;
+              if ([...downloads.values()].every(item => item.total > 0)) {
+                const loaded = [...downloads.values()].reduce((sum, item) => sum + item.loaded, 0);
+                const total = [...downloads.values()].reduce((sum, item) => sum + item.total, 0);
+                progress.value = Math.min(loaded / total, 1);
+              }
+              controller.enqueue(chunk);
+            }
+          }));
+          return new Response(stream, {
+            status: response.status,
+            statusText: response.statusText,
+            headers: response.headers
+          });
+        };
+        window.fetch = trackingFetch;
+        const restoreFetch = () => {
+          if (window.fetch === trackingFetch)
+            window.fetch = originalFetch;
+        };
+
         try {
           await qtLoad({
             arguments: project ? [project] : [],
             qt: {
-              onLoaded: () => overlay.classList.add("hidden"),
+              onLoaded: () => {
+                restoreFetch();
+                overlay.classList.add("hidden");
+              },
               onExit: exitData => {
+                restoreFetch();
                 overlay.classList.remove("hidden");
-                overlay.classList.remove("loading");
                 overlay.textContent = `QField exited: ${exitData.code ?? ""} ${exitData.text ?? ""}`;
               },
               entryFunction: window.@QFIELD_WASM_TARGET@_entry,
@@ -98,9 +175,9 @@
             }
           });
         } catch (e) {
+          restoreFetch();
           console.error("[qfield] qtLoad failed:", e, e.stack);
           overlay.classList.remove("hidden");
-          overlay.classList.remove("loading");
           overlay.classList.add("error");
           overlay.textContent = `QField failed to load: ${e}`;
         }
