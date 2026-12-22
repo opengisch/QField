@@ -348,7 +348,7 @@ QString QfFileUtils::fileEtag( const QString &fileName, int partSize )
   return QString();
 }
 
-void QfFileUtils::restrictImageSize( const QString &imagePath, int maximumWidthHeight )
+void QfFileUtils::restrictImageSize( const QString &imagePath, int maximumWidthHeight, int compressionQuality )
 {
   if ( !QFileInfo::exists( imagePath ) )
   {
@@ -357,12 +357,18 @@ void QfFileUtils::restrictImageSize( const QString &imagePath, int maximumWidthH
 
   QVariantMap metadata = QgsExifTools::readTags( imagePath );
   QImage img( imagePath );
-  if ( !img.isNull() && ( img.width() > maximumWidthHeight || img.height() > maximumWidthHeight ) )
+  const QString suffix = QFileInfo( imagePath ).suffix().toLower();
+  const bool resize = maximumWidthHeight > 0 && ( img.width() > maximumWidthHeight || img.height() > maximumWidthHeight );
+  const bool compress = compressionQuality > 0 && ( suffix == QLatin1String( "jpg" ) || suffix == QLatin1String( "jpeg" ) );
+  if ( !img.isNull() && ( resize || compress ) )
   {
-    QImage scaledImage = img.width() > img.height()
-                           ? img.scaledToWidth( maximumWidthHeight, Qt::SmoothTransformation )
-                           : img.scaledToHeight( maximumWidthHeight, Qt::SmoothTransformation );
-    scaledImage.save( imagePath, nullptr, 90 );
+    if ( resize )
+    {
+      img = img.width() > img.height()
+              ? img.scaledToWidth( maximumWidthHeight, Qt::SmoothTransformation )
+              : img.scaledToHeight( maximumWidthHeight, Qt::SmoothTransformation );
+    }
+    img.save( imagePath, nullptr, compress ? compressionQuality : 90 );
 
     for ( const QString &key : metadata.keys() )
     {

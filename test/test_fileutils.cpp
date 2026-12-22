@@ -20,6 +20,7 @@
 
 #include <QDir>
 #include <QFileInfo>
+#include <QImage>
 #include <QTemporaryFile>
 #include <qgsproject.h>
 
@@ -153,6 +154,46 @@ TEST_CASE( "FileUtils" )
     REQUIRE( !restrictedInfo["error"].toString().isEmpty() );
 
     QgsProject::instance()->clear();
+  }
+
+
+  SECTION( "RestrictImageSize" )
+  {
+    QTemporaryDir tempDir;
+    REQUIRE( tempDir.isValid() );
+
+    const QString source = QStringLiteral( TEST_DATA_DIR "/reserve.jpg" );
+    const QSize sourceSize = QImage( source ).size();
+    const qint64 fileSize = QFileInfo( source ).size();
+    const int halfWidthHeight = std::max( sourceSize.width(), sourceSize.height() ) / 2;
+
+    const QString jpgPath = tempDir.filePath( QStringLiteral( "photo.jpg" ) );
+    REQUIRE( QFile::copy( source, jpgPath ) );
+
+    QfFileUtils::restrictImageSize( jpgPath, 0, 0 );
+    REQUIRE( QfFileUtils::fileChecksum( jpgPath, QCryptographicHash::Md5 ) == QfFileUtils::fileChecksum( source, QCryptographicHash::Md5 ) );
+
+    QfFileUtils::restrictImageSize( jpgPath, 0, 30 );
+    REQUIRE( QImage( jpgPath ).size() == sourceSize );
+    REQUIRE( QFileInfo( jpgPath ).size() < fileSize );
+
+    const QString resizedPath = tempDir.filePath( QStringLiteral( "resized.jpg" ) );
+    REQUIRE( QFile::copy( source, resizedPath ) );
+    QfFileUtils::restrictImageSize( resizedPath, halfWidthHeight );
+    QSize resizedSize = QImage( resizedPath ).size();
+    REQUIRE( std::max( resizedSize.width(), resizedSize.height() ) == halfWidthHeight );
+
+    const QString resizedCompressedPath = tempDir.filePath( QStringLiteral( "resized_compressed.jpg" ) );
+    REQUIRE( QFile::copy( source, resizedCompressedPath ) );
+    QfFileUtils::restrictImageSize( resizedCompressedPath, halfWidthHeight, 30 );
+    REQUIRE( QImage( resizedCompressedPath ).size() == resizedSize );
+    REQUIRE( QFileInfo( resizedCompressedPath ).size() < QFileInfo( resizedPath ).size() );
+
+    const QString pngPath = tempDir.filePath( QStringLiteral( "photo.png" ) );
+    REQUIRE( QImage( source ).save( pngPath ) );
+    const QByteArray pngChecksum = QfFileUtils::fileChecksum( pngPath, QCryptographicHash::Md5 );
+    QfFileUtils::restrictImageSize( pngPath, 0, 30 );
+    REQUIRE( QfFileUtils::fileChecksum( pngPath, QCryptographicHash::Md5 ) == pngChecksum );
   }
 
 
