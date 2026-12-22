@@ -3,6 +3,7 @@ import QtTest
 import QtQuickAutofill
 import org.qfield.core
 import org.qfield.app
+import org.qfield.gui
 
 TestCase {
   name: "QFieldCloudAutofill"
@@ -90,6 +91,17 @@ TestCase {
         autofillService: fakeAutofillService
       }
     }
+  }
+
+  Component {
+    id: layerLoginFixture
+
+    QfLayerLoginDialog {}
+  }
+
+  SignalSpy {
+    id: layerLoginSpy
+    signalName: "enter"
   }
 
   function fixture() {
@@ -188,5 +200,34 @@ TestCase {
     f.login.loginFormSumbitHandler();
     f.connection.status = QfCloudConnection.LoggedIn;
     compare(f.service.commits, 0);
+  }
+
+  function test_loginWithPlatformAutofillService() {
+    const f = fixture();
+    f.login.autofillService = AutofillService;
+    findChild(f.login, "usernameField").text = "user";
+    findChild(f.login, "passwordField").text = "password";
+    f.login.loginFormSumbitHandler();
+    compare(f.connection.status, QfCloudConnection.Connecting);
+    f.connection.status = QfCloudConnection.LoggedIn;
+  }
+
+  function test_layerLoginAutofillAndSubmit() {
+    const dialog = createTemporaryObject(layerLoginFixture, testWindow.contentItem);
+    verify(dialog);
+    layerLoginSpy.target = dialog;
+    layerLoginSpy.clear();
+    const username = findChild(dialog, "usernameField");
+    const password = findChild(dialog, "passwordField");
+    compare(username.Autofill.role, Autofill.Username);
+    compare(password.Autofill.role, Autofill.Password);
+    username.text = "user";
+    password.text = "password";
+    dialog._processAuth();
+    compare(layerLoginSpy.count, 1);
+    compare(layerLoginSpy.signalArguments[0][0], "user");
+    compare(layerLoginSpy.signalArguments[0][1], "password");
+    compare(username.text, "");
+    compare(password.text, "");
   }
 }
