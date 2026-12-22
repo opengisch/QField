@@ -214,9 +214,9 @@ def publish(event, directory):
 def main():
     if os.environ.get("GITHUB_REPOSITORY") != REPOSITORY:
         raise ValueError("Refusing to publish from another repository")
-    config = os.environ.get("WASM_S3CMD_CFG")
+    config = os.environ.get("S3CMD_CFG")
     if not config:
-        raise ValueError("WASM_S3CMD_CFG must contain the restricted S3 client configuration")
+        raise ValueError("S3CMD_CFG must contain the S3 client configuration")
     event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8"))
     with tempfile.TemporaryDirectory() as temporary:
         directory = Path(temporary)

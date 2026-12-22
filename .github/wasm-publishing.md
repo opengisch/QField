@@ -1,19 +1,18 @@
 # WebAssembly publishing
 
-The WebAssembly build uploads release and profiling artifacts as before. A separate
-workflow on the default branch publishes only the release artifact to
-`s3://qfieldapks/wasm/`. It does not check out or execute PR code.
+The existing WebAssembly workflow uploads release and profiling artifacts as
+before. A separate workflow on the default branch publishes only its release
+artifact to `s3://qfieldapks/wasm/`, using the existing `S3CMD_CFG` secret. It
+does not check out or execute PR code.
 
 Configure these before enabling publication:
 
-1. Create a GitHub Actions environment named `wasm-publish`. Restrict its
-   deployment branches to `master` only and protect changes to that branch.
-   Store `WASM_S3CMD_CFG` **only as an environment secret**, not a repository
-   or organization secret. Otherwise same-repository PR workflows could access
-   the S3 credentials. The s3cmd configuration must use Exoscale SOS
-   `sos-ch-dk-2.exo.io` and an account restricted to listing, reading, writing,
-   deleting and setting public ACLs only under `qfieldapks/wasm/`. Verify that
-   the provider can enforce these restrictions before creating the credentials.
+1. The existing `S3CMD_CFG` must allow listing, uploading, setting public ACLs
+   and deleting objects under `qfieldapks/wasm/`. Consider limiting its
+   permissions where compatible with other workflows using the same secret.
+   The publisher does not pass this secret to the build. However, the existing
+   repository or organization secret can be referenced by modified workflows in
+   same-repository PRs, so this does not isolate it from PR-controlled execution.
 2. Configure DNS, HTTPS and the external proxy separately. Map
    `https://wasm.qfield.org/<path>` to
    `https://sos-ch-dk-2.exo.io/qfieldapks/wasm/<path>`, forwarding the upstream
