@@ -64,6 +64,7 @@ Page {
 
       TextField {
         id: usernameField
+        objectName: "usernameField"
         Autofill.role: Autofill.Username
         Layout.fillWidth: true
         inputMethodHints: Qt.ImhNoPredictiveText | Qt.ImhNoAutoUppercase | Qt.ImhPreferLowercase
@@ -73,6 +74,7 @@ Page {
 
       TextField {
         id: passwordField
+        objectName: "passwordField"
         Autofill.role: Autofill.Password
         Layout.alignment: Qt.AlignHCenter | Qt.AlignVCenter
         Layout.fillWidth: true
