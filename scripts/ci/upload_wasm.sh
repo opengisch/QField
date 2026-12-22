@@ -2,7 +2,6 @@
 set -euo pipefail
 
 bucket=s3://qfieldapks/wasm
-site=https://wasm.qfield.org
 output=build/output/bin
 
 current_pr() {
@@ -57,15 +56,7 @@ s3cmd put --acl-public -m 'text/html; charset=utf-8' \
   --add-header 'Cache-Control:no-cache' "$pointer" "$bucket/$prefix/index.html"
 
 if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
-  body="<!-- qfield-wasm-preview -->
-WebAssembly preview for \`$PR_HEAD_SHA\`: $site/$prefix/index.html"
-  comment=$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/comments?per_page=100" \
-    --jq '[.[][] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- qfield-wasm-preview -->")))] | first | .id // empty')
-  if [[ -n "$comment" ]]; then
-    gh api --method PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$comment" -f "body=$body" > /dev/null
-  else
-    gh api --method POST "repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/comments" -f "body=$body" > /dev/null
-  fi
+  echo "published=true" >> "$GITHUB_OUTPUT"
 elif [[ "$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)" == "$RELEASE_TAG" ]]; then
   s3cmd put --acl-public -m 'text/html; charset=utf-8' \
     --add-header 'Cache-Control:no-cache' "$pointer" "$bucket/latest/index.html"

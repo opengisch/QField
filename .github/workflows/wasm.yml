@@ -14,7 +14,7 @@ on:
 permissions:
   contents: read
   packages: write
-  pull-requests: write
+  pull-requests: read
 
 concurrency:
   group: wasm-deploy-${{ github.event.pull_request.number || (github.event_name == 'release' && 'releases') || github.run_id }}
@@ -133,6 +133,7 @@ jobs:
           path: build-profiling/output/bin
 
       - name: 🍺 Deploy
+        id: deploy
         if: >-
           github.repository == 'opengisch/QField' &&
           ((github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository) ||
@@ -146,6 +147,17 @@ jobs:
         run: |
           sudo apt install -y s3cmd
           bash ./scripts/ci/upload_wasm.sh
+
+      - name: Schedule preview comment
+        if: github.event_name == 'pull_request' && steps.deploy.outputs.published == 'true'
+        uses: ./.github/actions/post_sticky_comment
+        with:
+          marker: wasm
+          body: |
+            ### 🌐 WebAssembly preview
+            [Open QField](https://wasm.qfield.org/pr/${{ github.event.pull_request.number }}/index.html).
+            *(Built from commit ${{ github.event.pull_request.head.sha }})*
+          pr: ${{ github.event.pull_request.number }}
 
   cleanup:
     name: Clean up WASM preview

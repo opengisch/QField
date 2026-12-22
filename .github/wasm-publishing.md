@@ -27,7 +27,8 @@ Configure these before enabling publication:
 `/pr/<number>/index.html` points to a same-repository PR preview. The
 corresponding files live in immutable run-specific `builds/` directories.
 Redirects preserve query strings and fragments. Publish HTML pointers with
-`no-cache`; versioned build files are cacheable for one year.
+`no-cache`; versioned build files are cacheable for one year. Preview links are
+added to the shared build-artifact PR comment after a successful deployment.
 
 All paths share one browser origin and can access each other's storage and
 service workers. Only publish builds trusted with that access, and do not host
