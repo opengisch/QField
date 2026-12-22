@@ -125,22 +125,20 @@ void QfPluginManager::loadPlugin( const QString &pluginPath, const QString &plug
 
 void QfPluginManager::unloadPlugin( const QString &pluginPath )
 {
-  QString pluginUuid;
-  bool clearComponentCache = false;
-
   if ( mLoadedPlugins.contains( pluginPath ) )
   {
     QSettings settings;
     QString pluginKey = pluginPath;
     pluginKey.replace( QChar( '/' ), QChar( '_' ) );
     settings.beginGroup( QStringLiteral( "/qfield/plugins/%1" ).arg( pluginKey ) );
-    pluginUuid = settings.value( QStringLiteral( "uuid" ) ).toString();
+    const QString pluginUuid = settings.value( QStringLiteral( "uuid" ) ).toString();
     settings.endGroup();
 
     if ( mLoadedPlugins[pluginPath] )
     {
-      mLoadedPlugins.take( pluginPath )->deleteLater();
-      clearComponentCache = true;
+      QObject *plugin = mLoadedPlugins.take( pluginPath );
+      connect( plugin, &QObject::destroyed, this, [this, pluginUuid]( QObject * ) { handlePluginDestroyed( pluginUuid ); } );
+      plugin->deleteLater();
     }
   }
 
@@ -148,19 +146,6 @@ void QfPluginManager::unloadPlugin( const QString &pluginPath )
   {
     QCoreApplication::removeTranslator( mLoadedPluginTranslators[pluginPath] );
     mLoadedPluginTranslators.take( pluginPath )->deleteLater();
-    clearComponentCache = true;
-  }
-
-  if ( clearComponentCache )
-  {
-    // Clear QML components cache of dynamically loaded items
-    mEngine->clearComponentCache();
-    QCoreApplication::sendPostedEvents( nullptr, QEvent::DeferredDelete );
-  }
-
-  if ( !pluginUuid.isEmpty() )
-  {
-    emit appPluginDisabled( pluginUuid );
   }
 }
 
@@ -170,6 +155,24 @@ void QfPluginManager::unloadPlugins()
   for ( const QString &loadedPluginPath : loadedPluginPaths )
   {
     unloadPlugin( loadedPluginPath );
+  }
+}
+
+void QfPluginManager::handlePluginDestroyed( const QString &pluginUuid )
+{
+  // Clear QML components cache of dynamically loaded items
+  mEngine->clearComponentCache();
+
+  if ( !pluginUuid.isEmpty() )
+  {
+    emit appPluginDisabled( pluginUuid );
+  }
+
+  if ( !mPendingInstallFilePath.isEmpty() )
+  {
+    installFromZip( mPendingInstallFilePath, mPendingInstallUrl );
+    mPendingInstallFilePath.clear();
+    mPendingInstallUrl.clear();
   }
 }
 
@@ -513,7 +516,13 @@ void QfPluginManager::installFromZip( const QString &filePath, const QString &ur
     }
 
     // Insure no previous version is running
-    disableAppPlugin( pluginDirectoryName );
+    if ( isAppPluginEnabled( pluginDirectoryName ) && mPendingInstallFilePath.isEmpty() )
+    {
+      mPendingInstallFilePath = filePath;
+      mPendingInstallUrl = url;
+      disableAppPlugin( pluginDirectoryName );
+      return;
+    }
 
     if ( mPluginModel->hasPluginInformation( pluginDirectoryName ) )
     {
