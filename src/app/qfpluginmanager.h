@@ -217,6 +217,7 @@ class QfPluginManager : public QObject
     void pluginModelChanged();
 
   private slots:
+    void handlePluginDestroyed( const QString &pluginUuid );
     void handleWarnings( const QList<QQmlError> &warnings );
     void callPluginMethod( const QString &uuid, const QString &methodName ) const;
 
@@ -230,6 +231,9 @@ class QfPluginManager : public QObject
     QString mPermissionRequestPluginPath;
 
     QfPluginModel *mPluginModel = nullptr;
+
+    QString mPendingInstallFilePath;
+    QString mPendingInstallUrl;
 };
 
 #endif // QFPLUGINMANAGER_H
