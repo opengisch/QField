@@ -18,11 +18,6 @@ git clone git@github.com:opengisch/QField.git
 #   https://github.com/opengisch/QField.git
 ```
 
-Application builds require QtQuickAutofill, provided by the vcpkg overlay port.
-When using system packages, install QtQuickAutofill separately and make its
-CMake package available through `CMAKE_PREFIX_PATH`. Building the overlay port
-requires CMake 3.21 or newer.
-
 ## Linux
 
 You need to have cmake installed.
