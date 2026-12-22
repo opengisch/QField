@@ -139,8 +139,10 @@ function(create_executable)
     add_executable(${exe_TARGET} ${exe_EXTRA_ARGS} ${QFIELD_SOURCES})
   endif()
 
-  set_property(TARGET ${exe_TARGET} APPEND PROPERTY QT_QML_IMPORT_PATH
-               "${QtQuickAutofill_QML_IMPORT_PATH}")
+  set_property(
+    TARGET ${exe_TARGET}
+    APPEND
+    PROPERTY QT_QML_IMPORT_PATH "${QtQuickAutofill_QML_IMPORT_PATH}")
 
   if(WITH_SENTRY AND CMAKE_SYSTEM_NAME STREQUAL "iOS")
     set_target_properties(

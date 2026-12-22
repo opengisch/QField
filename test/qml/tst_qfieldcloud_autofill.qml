@@ -38,7 +38,10 @@ TestCase {
         property string provider: ""
         property var availableProviders: []
         property var serverInformation: ({
-            whitelabel: {logoMain: "", siteTitle: ""},
+            whitelabel: {
+              logoMain: "",
+              siteTitle: ""
+            },
             signupUrl: "",
             signupMode: ""
           })
@@ -57,12 +60,14 @@ TestCase {
           status = QfCloudConnection.Disconnected;
         }
 
-        function getServerInformation() {}
+        function getServerInformation() {
+        }
       }
 
       QtObject {
         id: qfieldCloudStatus
-        function refresh() {}
+        function refresh() {
+        }
       }
 
       QtObject {
@@ -70,8 +75,12 @@ TestCase {
         property bool available: true
         property int commits: 0
         property int cancellations: 0
-        function commit() { commits++; }
-        function cancel() { cancellations++; }
+        function commit() {
+          commits++;
+        }
+        function cancel() {
+          cancellations++;
+        }
       }
 
       QfCloudLogin {
