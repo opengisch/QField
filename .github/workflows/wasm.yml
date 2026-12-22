@@ -6,6 +6,7 @@ on:
       - master
       - release-**
   pull_request:
+    types: [opened, synchronize, reopened, closed]
   release:
     types: [published]
   workflow_dispatch:
@@ -13,14 +14,16 @@ on:
 permissions:
   contents: read
   packages: write
+  pull-requests: write
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  group: wasm-deploy-${{ github.event.pull_request.number || (github.event_name == 'release' && 'releases') || github.run_id }}
+  queue: max
 
 jobs:
   build:
     name: build (wasm)
+    if: github.event.action != 'closed'
     runs-on: blacksmith-8vcpu-ubuntu-2604
     env:
       EMSDK_VERSION: 7.0.1
@@ -128,3 +131,49 @@ jobs:
         with:
           name: qfield-${{ env.CI_PACKAGE_FILE_SUFFIX }}-wasm-profiling
           path: build-profiling/output/bin
+
+      - name: 🍺 Deploy
+        if: >-
+          github.repository == 'opengisch/QField' &&
+          ((github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository) ||
+           (github.event_name == 'release' && !github.event.release.prerelease))
+        env:
+          S3CFG: ${{ secrets.S3CMD_CFG }}
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          sudo apt install -y s3cmd
+          bash ./scripts/ci/upload_wasm.sh
+
+  cleanup:
+    name: Clean up WASM preview
+    if: >-
+      github.event_name == 'pull_request' && github.event.action == 'closed' &&
+      github.repository == 'opengisch/QField' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - name: Remove preview from S3
+        env:
+          S3CFG: ${{ secrets.S3CMD_CFG }}
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          set -euo pipefail
+          [[ "$PR_NUMBER" =~ ^[0-9]+$ ]]
+          state=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER" --jq .state)
+          if [[ "$state" != closed ]]; then
+            echo "PR has reopened; keeping preview"
+            exit 0
+          fi
+          [[ -n "$S3CFG" ]]
+          sudo apt install -y s3cmd
+          umask 077
+          printf '%s\n' "$S3CFG" > ~/.s3cfg
+          trap 'rm -f ~/.s3cfg' EXIT
+          prefix="s3://qfieldapks/wasm/pr/$PR_NUMBER/"
+          if [[ -n "$(s3cmd ls --recursive "$prefix")" ]]; then
+            s3cmd del --recursive "$prefix"
+          fi

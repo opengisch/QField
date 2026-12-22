@@ -1,18 +1,17 @@
 # WebAssembly publishing
 
-The existing WebAssembly workflow uploads release and profiling artifacts as
-before. A separate workflow on the default branch publishes only its release
-artifact to `s3://qfieldapks/wasm/`, using the existing `S3CMD_CFG` secret. It
-does not check out or execute PR code.
+The WebAssembly workflow publishes the release build directly to
+`s3://qfieldapks/wasm/` using the existing `S3CMD_CFG` secret, as the Android
+workflow does. The release and profiling GitHub artifacts are still uploaded.
 
 Configure these before enabling publication:
 
 1. The existing `S3CMD_CFG` must allow listing, uploading, setting public ACLs
    and deleting objects under `qfieldapks/wasm/`. Consider limiting its
    permissions where compatible with other workflows using the same secret.
-   The publisher does not pass this secret to the build. However, the existing
-   repository or organization secret can be referenced by modified workflows in
-   same-repository PRs, so this does not isolate it from PR-controlled execution.
+   The deploy step runs in the build job and same-repository PRs can modify
+   the workflow and upload script. As with Android, only use credentials that
+   are appropriate to expose to same-repository contributors.
 2. Configure DNS, HTTPS and the external proxy separately. Map
    `https://wasm.qfield.org/<path>` to
    `https://sos-ch-dk-2.exo.io/qfieldapks/wasm/<path>`, forwarding the upstream
@@ -35,14 +34,11 @@ service workers. Only publish builds trusted with that access, and do not host
 other security-sensitive applications on the same origin. The public SOS URLs
 do not have the proxy's isolation headers and are not the application URLs.
 
-Only successful PR and published-release builds are published. PR head and run
-freshness are checked before promotion. The PR prefix is removed on close for
-PRs targeting `master`; a daily sweep also removes closed previews targeting
-other branches. The `pull_request_target` trigger is restricted to `master` so
-that a PR cannot run a modified publisher workflow from an untrusted base.
-The deployment queue serializes publication and cleanup. A failed publishing
-workflow must be investigated and rerun; an old preview can remain visible
-until its replacement succeeds. Versioned releases are excluded from the
-general 120-day S3 cleanup; establish a separate storage retention policy if
-needed. Release events that occurred before this workflow was installed are not
-backfilled automatically.
+Only successful same-repository PR and stable published-release builds are
+published. PR state and head are checked before promotion, and the PR prefix is
+removed on close. Builds and cleanup for a PR are serialized. A failed
+publishing or cleanup job must be investigated and rerun; an old preview can
+remain visible until replacement or cleanup succeeds. Versioned releases are
+excluded from the general 120-day S3 cleanup; establish a separate storage
+retention policy if needed. Release events that occurred before this workflow
+was installed are not backfilled automatically.
