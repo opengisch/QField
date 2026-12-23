@@ -158,7 +158,7 @@ jobs:
           marker: wasm
           body: |
             ### 🌐 WebAssembly preview
-            [Open QField](https://wasm.qfield.org/pr/${{ github.event.pull_request.number }}/index.html).
+            [Open QField in web browser](https://wasm.qfield.org/pr/${{ github.event.pull_request.number }}/index.html).
             *(Built from commit ${{ github.event.pull_request.head.sha }})*
           pr: ${{ github.event.pull_request.number }}
 
