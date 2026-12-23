@@ -4,7 +4,7 @@ vcpkg_from_github(
     REF 03e27a0e9936bfa1b16220e9bc4370247a8977b1
     SHA512 b828d04a32ada3e371fb3290bf79d7f521b74499db0e92e09bca63165ccb6cf38b69603843f706fe570fbec355cf6ebc35142b0d31e48500ec5af8ccdee09563
     HEAD_REF main
-    PATCHES install.patch
+    PATCHES install.patch ios-diagnostics.patch
 )
 
 if(VCPKG_CROSSCOMPILING)
