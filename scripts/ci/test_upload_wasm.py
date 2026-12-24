@@ -21,6 +21,7 @@ class UploadWasmTest(unittest.TestCase):
                 "qfield.data",
                 "qtloader.js",
                 "qtlogo.svg",
+                "service-worker.js",
             ):
                 (root / "build/output/bin" / name).write_text(name)
             s3cmd = root / "bin/s3cmd"
@@ -68,6 +69,11 @@ esac
     def test_preview_uploads_build_and_pointer(self):
         log, output = self.run_upload("pull_request")
         self.assertIn("s3://qfieldapks/wasm/pr/123/builds/42-1/qfield.wasm", log)
+        self.assertIn(
+            "Cache-Control:no-cache build/output/bin/service-worker.js "
+            "s3://qfieldapks/wasm/pr/123/service-worker.js",
+            log,
+        )
         self.assertIn("s3://qfieldapks/wasm/pr/123/index.html", log)
         self.assertEqual("published=true\n", output)
         self.assertNotIn("issues/123/comments", log)

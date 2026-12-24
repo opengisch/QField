@@ -238,6 +238,10 @@ function(create_executable)
         ${CMAKE_COMMAND} -E copy
         "${CMAKE_CURRENT_BINARY_DIR}/${exe_TARGET}.html"
         "$<TARGET_FILE_DIR:${exe_TARGET}>/${exe_TARGET}.html"
+      COMMAND
+        ${CMAKE_COMMAND} -E copy
+        "${CMAKE_SOURCE_DIR}/platform/wasm/service-worker.js"
+        "$<TARGET_FILE_DIR:${exe_TARGET}>/service-worker.js"
       COMMENT "Installing the QField wasm shell over Qt's generated one"
       VERBATIM)
     add_dependencies(${exe_TARGET}_wasm_shell ${exe_TARGET})

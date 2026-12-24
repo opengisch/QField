@@ -63,6 +63,24 @@
       #overlay.hidden {
         display: none;
       }
+      #network-warning {
+        position: absolute;
+        z-index: 1;
+        top: 16px;
+        left: 50%;
+        transform: translateX(-50%);
+        box-sizing: border-box;
+        width: min(600px, calc(100% - 32px));
+        padding: 12px;
+        color: #242424;
+        background: #fff3cd;
+        border: 1px solid #a87b00;
+        border-radius: 4px;
+        font: 14px/1.5 system-ui, sans-serif;
+      }
+      #network-warning button {
+        margin-left: 8px;
+      }
     </style>
   </head>
   <body>
@@ -70,6 +88,10 @@
     <div id="overlay" role="status">
       <div id="loading-message">Loading QField…</div>
       <progress id="download-progress" aria-label="Downloading QField"></progress>
+    </div>
+    <div id="network-warning" role="status" hidden>
+      <span id="network-warning-message"></span>
+      <button id="network-warning-dismiss" type="button">Dismiss</button>
     </div>
 
     <script src="@QFIELD_WASM_TARGET@.js"></script>
@@ -79,6 +101,61 @@
         const container = document.querySelector("#screen");
         const overlay = document.querySelector("#overlay");
         const progress = document.querySelector("#download-progress");
+        const warning = document.querySelector("#network-warning");
+        const warningMessage = document.querySelector("#network-warning-message");
+        document.querySelector("#network-warning-dismiss").addEventListener("click", () => {
+          warning.hidden = true;
+        });
+
+        const showWarning = message => {
+          warningMessage.textContent = message;
+          warning.hidden = false;
+        };
+        const serviceWorker = navigator.serviceWorker;
+        if (serviceWorker) {
+          const workerPath = /\/builds\/[^/]+\/[^/]+\.html$/.test(location.pathname)
+            ? "../../service-worker.js" : "service-worker.js";
+          const workerUrl = new URL(workerPath, document.baseURI);
+          const reportedOrigins = new Set();
+          serviceWorker.addEventListener("message", event => {
+            if (event.source?.scriptURL !== workerUrl.href ||
+                event.data?.type !== "remote-load-error" ||
+                typeof event.data.origin !== "string" ||
+                reportedOrigins.has(event.data.origin))
+              return;
+            reportedOrigins.add(event.data.origin);
+            showWarning(`A resource from ${event.data.origin} could not be loaded. Check your connection and the server's CORS settings.`);
+          });
+
+          let timeout;
+          let resolveController;
+          const controlled = new Promise(resolve => { resolveController = resolve; });
+          const controllerChanged = () => {
+            if (serviceWorker.controller?.scriptURL === workerUrl.href)
+              resolveController();
+          };
+          serviceWorker.addEventListener("controllerchange", controllerChanged);
+          try {
+            await Promise.race([
+              (async () => {
+                await serviceWorker.register(workerUrl.href, { scope: new URL(".", workerUrl).pathname });
+                controllerChanged();
+                await controlled;
+              })(),
+              new Promise((_, reject) => {
+                timeout = setTimeout(() => reject(new Error("Service worker activation timed out")), 10000);
+              })
+            ]);
+          } catch (error) {
+            console.error("[qfield] Remote resource monitoring unavailable:", error);
+            showWarning("Remote resource failures may not be reported by this browser.");
+          } finally {
+            clearTimeout(timeout);
+            serviceWorker.removeEventListener("controllerchange", controllerChanged);
+          }
+        } else {
+          showWarning("Remote resource failures may not be reported by this browser.");
+        }
 
         await new Promise(resolve => {
           const check = () => {

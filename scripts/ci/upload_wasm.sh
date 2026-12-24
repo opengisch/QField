@@ -52,6 +52,10 @@ if [[ "$GITHUB_EVENT_NAME" == pull_request ]] && [[ "$(current_pr)" != "$expecte
 	exit 0
 fi
 
+s3cmd put --acl-public -m 'text/javascript; charset=utf-8' \
+	--add-header 'Cache-Control:no-cache' \
+	"$output/service-worker.js" "$bucket/$prefix/service-worker.js"
+
 pointer=$(mktemp)
 trap 'rm -f ~/.s3cfg "$pointer"' EXIT
 printf '<!doctype html><meta charset="utf-8"><script>location.replace("/%s/qfield.html" + location.search + location.hash)</script>\n' "$build" >"$pointer"
