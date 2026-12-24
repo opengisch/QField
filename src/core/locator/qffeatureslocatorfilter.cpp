@@ -70,6 +70,10 @@ QStringList QfFeaturesLocatorFilter::prepare( const QString &string, const QgsLo
     QString enhancedSearch = string;
     enhancedSearch.replace( " ", "%" );
     req.setFilterExpression( QStringLiteral( "%1 ILIKE '%%2%'" ).arg( layer->displayExpression(), enhancedSearch ) );
+    // Order by display string length so the limit keeps the best matches (the score is search length / display string length),
+    // otherwise the limits are applied to the arbitrary provider order and exact matches can get lost
+    req.addOrderBy( QStringLiteral( "length(%1)" ).arg( layer->displayExpression() ) );
+    req.addOrderBy( layer->displayExpression() );
     req.setLimit( 30 );
 
     std::shared_ptr<PreparedLayer> preparedLayer( new PreparedLayer() );
