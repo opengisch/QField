@@ -39,16 +39,6 @@
       #overlay.error {
         color: #c0392b;
       }
-      #loading-message::before {
-        content: "";
-        width: 16px;
-        height: 16px;
-        margin-right: 10px;
-        border: 2px solid #d5ecbc;
-        border-top-color: currentColor;
-        border-radius: 50%;
-        animation: spin 1s linear infinite;
-      }
       #download-progress {
         width: min(240px, 70vw);
         height: 6px;
@@ -71,9 +61,6 @@
         }
       }
       @media (prefers-reduced-motion: reduce) {
-        #loading-message::before {
-          animation: none;
-        }
         #download-progress:indeterminate {
           visibility: hidden;
         }
