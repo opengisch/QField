@@ -140,13 +140,13 @@ jobs:
         if: >-
           github.repository == 'opengisch/QField' &&
           ((github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository) ||
-           (github.event_name == 'release' && !github.event.release.prerelease))
+           github.event_name == 'release')
         env:
           S3CFG: ${{ secrets.S3CMD_CFG }}
           GH_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
           PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          RELEASE_PRERELEASE: ${{ github.event.release.prerelease }}
         run: |
           sudo apt install -y s3cmd
           bash ./scripts/ci/upload_wasm.sh

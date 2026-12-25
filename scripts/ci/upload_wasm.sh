@@ -29,8 +29,11 @@ trap 'rm -f ~/.s3cfg' EXIT
 if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
 	prefix="pr/$PR_NUMBER"
 else
-	[[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
-	prefix="releases/$RELEASE_TAG"
+	[[ "${CI_TAG:-}" =~ ^[a-zA-Z0-9][a-zA-Z0-9._-]*$ ]] || {
+		echo "CI_TAG must be a nonempty safe path component" >&2
+		exit 1
+	}
+	prefix="releases/$CI_TAG"
 fi
 
 build="$prefix/builds/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
@@ -64,10 +67,13 @@ s3cmd put --acl-public -m 'text/html; charset=utf-8' \
 
 if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
 	echo "published=true" >>"$GITHUB_OUTPUT"
-elif [[ "$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)" == "$RELEASE_TAG" ]]; then
-	s3cmd put --acl-public -m 'text/html; charset=utf-8' \
-		--add-header 'Cache-Control:no-cache' "$pointer" "$bucket/latest/index.html"
-	printf '<!doctype html><meta charset="utf-8"><script>location.replace("/latest/index.html" + location.search + location.hash)</script>\n' >"$pointer"
-	s3cmd put --acl-public -m 'text/html; charset=utf-8' \
-		--add-header 'Cache-Control:no-cache' "$pointer" "$bucket/index.html"
+elif [[ "${RELEASE_PRERELEASE:-false}" != true ]]; then
+	latest=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)
+	if [[ "$latest" == "$CI_TAG" ]]; then
+		s3cmd put --acl-public -m 'text/html; charset=utf-8' \
+			--add-header 'Cache-Control:no-cache' "$pointer" "$bucket/latest/index.html"
+		printf '<!doctype html><meta charset="utf-8"><script>location.replace("/latest/index.html" + location.search + location.hash)</script>\n' >"$pointer"
+		s3cmd put --acl-public -m 'text/html; charset=utf-8' \
+			--add-header 'Cache-Control:no-cache' "$pointer" "$bucket/index.html"
+	fi
 fi
