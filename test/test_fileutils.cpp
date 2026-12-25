@@ -170,7 +170,7 @@ TEST_CASE( "FileUtils" )
     const QString jpgPath = tempDir.filePath( QStringLiteral( "photo.jpg" ) );
     REQUIRE( QFile::copy( source, jpgPath ) );
 
-    QfFileUtils::restrictImageSize( jpgPath, 0, 0 );
+    QfFileUtils::restrictImageSize( jpgPath, 0, -1 );
     REQUIRE( QfFileUtils::fileChecksum( jpgPath, QCryptographicHash::Md5 ) == QfFileUtils::fileChecksum( source, QCryptographicHash::Md5 ) );
 
     QfFileUtils::restrictImageSize( jpgPath, 0, 30 );

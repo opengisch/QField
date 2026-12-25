@@ -125,9 +125,9 @@ class QFIELD_CORE_EXPORT QfFileUtils : public QObject
      * Insures that a given image's width and height are restricted to a maximum size.
      * \param imagePath the image file path
      * \param maximumWidthHeight the maximum width and height size, use 0 for no restriction
-     * \param compressionQuality the compression quality (1 to 100) applied to JPEG images, use 0 for no compression
+     * \param compressionQuality the compression quality (0 to 100) applied to JPEG images, use -1 for no compression
      */
-    Q_INVOKABLE static void restrictImageSize( const QString &imagePath, int maximumWidthHeight, int compressionQuality = 0 );
+    Q_INVOKABLE static void restrictImageSize( const QString &imagePath, int maximumWidthHeight, int compressionQuality = -1 );
 
     /**
      * Adds positioning metadata to a given image.

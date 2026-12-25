@@ -359,7 +359,7 @@ void QfFileUtils::restrictImageSize( const QString &imagePath, int maximumWidthH
   QImage img( imagePath );
   const QString suffix = QFileInfo( imagePath ).suffix().toLower();
   const bool resize = maximumWidthHeight > 0 && ( img.width() > maximumWidthHeight || img.height() > maximumWidthHeight );
-  const bool compress = compressionQuality > 0 && ( suffix == QLatin1String( "jpg" ) || suffix == QLatin1String( "jpeg" ) );
+  const bool compress = compressionQuality >= 0 && ( suffix == QLatin1String( "jpg" ) || suffix == QLatin1String( "jpeg" ) );
   if ( !img.isNull() && ( resize || compress ) )
   {
     if ( resize )
