@@ -1,0 +1,696 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="classQfCloudError" kind="class" language="C++" prot="public">
+    <compoundname>QfCloudError</compoundname>
+    <sectiondef kind="public-type">
+      <memberdef kind="enum" id="classQfCloudError_1afc680e34af6ffb97b4ff2ce2d1815044" prot="public" static="no" strong="yes">
+        <type></type>
+        <name>ErrorCode</name>
+        <qualifiedname>QfCloudError::ErrorCode</qualifiedname>
+        <enumvalue id="classQfCloudError_1afc680e34af6ffb97b4ff2ce2d1815044a70a47cae4eb221930f2663fd244369ea" prot="public">
+          <name>NoError</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classQfCloudError_1afc680e34af6ffb97b4ff2ce2d1815044abfaef30f1c8011c5cefa38ae470fb7aa" prot="public">
+          <name>UnknownError</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classQfCloudError_1afc680e34af6ffb97b4ff2ce2d1815044a8479fac09f590a7952830ba126ebbd9f" prot="public">
+          <name>StatusNotOk</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classQfCloudError_1afc680e34af6ffb97b4ff2ce2d1815044a1faae6c14b8ca17b773d01b1ea5e6946" prot="public">
+          <name>EmptyContent</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classQfCloudError_1afc680e34af6ffb97b4ff2ce2d1815044ab9fe8fa01f2fba2fe78fe8a7bd0b3469" prot="public">
+          <name>ObjectNotFound</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classQfCloudError_1afc680e34af6ffb97b4ff2ce2d1815044a446b301ae7ed058b916bfc2a9b069c40" prot="public">
+          <name>ApiError</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classQfCloudError_1afc680e34af6ffb97b4ff2ce2d1815044a8180c46099f957f51b2bc31f7f0f5c42" prot="public">
+          <name>ValidationError</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classQfCloudError_1afc680e34af6ffb97b4ff2ce2d1815044a51de4b244ed071bfa060683d6eefe87a" prot="public">
+          <name>MultipleProjects</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classQfCloudError_1afc680e34af6ffb97b4ff2ce2d1815044a86fcb9ccfab3da899e9156bd4cf3e4a0" prot="public">
+          <name>InvalidDeltafile</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classQfCloudError_1afc680e34af6ffb97b4ff2ce2d1815044a8836548f4f648f6195a300bb37d03484" prot="public">
+          <name>NoQgisProject</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classQfCloudError_1afc680e34af6ffb97b4ff2ce2d1815044abe8a1cd98e25537cdd3496ef031dfba5" prot="public">
+          <name>InvalidJob</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classQfCloudError_1afc680e34af6ffb97b4ff2ce2d1815044a18c012be3cd9665564eb1981d986bd60" prot="public">
+          <name>QgisExportError</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classQfCloudError_1afc680e34af6ffb97b4ff2ce2d1815044a251fc758aa1be4f1c6d99119504dfe52" prot="public">
+          <name>QgisCannotOpenProject</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classQfCloudError_1afc680e34af6ffb97b4ff2ce2d1815044a4121488bf0ad871d8b26921ad51825b5" prot="public">
+          <name>OverQuota</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classQfCloudError_1afc680e34af6ffb97b4ff2ce2d1815044a48efc46f825ed0c30952308cd9f1e000" prot="public">
+          <name>PermissionDeniedPlanInsufficient</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classQfCloudError_1afc680e34af6ffb97b4ff2ce2d1815044a3a832abbd641468bf3f858162377b9be" prot="public">
+          <name>NotAuthenticated</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classQfCloudError_1afc680e34af6ffb97b4ff2ce2d1815044a730ba86d0a072b20156e225e13d8833e" prot="public">
+          <name>AuthenticationFailed</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classQfCloudError_1afc680e34af6ffb97b4ff2ce2d1815044abbdb80251b9f46971c5e877c96eb4c06" prot="public">
+          <name>TokenAuthenticationFailed</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classQfCloudError_1afc680e34af6ffb97b4ff2ce2d1815044a3496bcb6115094166ce6696e3b6a0f8f" prot="public">
+          <name>TooManyFailedLoginAttempts</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classQfCloudError_1afc680e34af6ffb97b4ff2ce2d1815044a4b33a686be73bb172407d73b26356275" prot="public">
+          <name>PermissionDenied</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classQfCloudError_1afc680e34af6ffb97b4ff2ce2d1815044a2763d6de388d11b25a2f58d18ad25e15" prot="public">
+          <name>MultipleContents</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classQfCloudError_1afc680e34af6ffb97b4ff2ce2d1815044a3b0a8ff97a4661f33679c4e7cf25c45f" prot="public">
+          <name>RestrictedProjectModification</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/core/qfieldcloud/qfcloudconnection.h" line="80" column="5" bodyfile="src/core/qfieldcloud/qfcloudconnection.h" bodystart="81" bodyend="104"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="property">
+      <memberdef kind="property" id="classQfCloudError_1a568b0e74620b93cfcd61ee3a1acd4622" prot="public" static="no" readable="yes" writable="no" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>bool</type>
+        <definition>bool QfCloudError::hasError</definition>
+        <argsstring></argsstring>
+        <name>hasError</name>
+        <qualifiedname>QfCloudError::hasError</qualifiedname>
+        <read>hasError</read>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/core/qfieldcloud/qfcloudconnection.h" line="70" column="5" bodyfile="src/core/qfieldcloud/qfcloudconnection.h" bodystart="70" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="classQfCloudError_1a02fc91409b1d93b0b4493c04176e0573" prot="public" static="no" readable="yes" writable="no" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>QString</type>
+        <definition>QString QfCloudError::message</definition>
+        <argsstring></argsstring>
+        <name>message</name>
+        <qualifiedname>QfCloudError::message</qualifiedname>
+        <read>message</read>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/core/qfieldcloud/qfcloudconnection.h" line="71" column="5" bodyfile="src/core/qfieldcloud/qfcloudconnection.h" bodystart="71" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="classQfCloudError_1a8584d390ef24ffc95cdc1f3477868601" prot="public" static="no" readable="yes" writable="no" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>QString</type>
+        <definition>QString QfCloudError::rawMessage</definition>
+        <argsstring></argsstring>
+        <name>rawMessage</name>
+        <qualifiedname>QfCloudError::rawMessage</qualifiedname>
+        <read>rawMessage</read>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/core/qfieldcloud/qfcloudconnection.h" line="72" column="5" bodyfile="src/core/qfieldcloud/qfcloudconnection.h" bodystart="72" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="classQfCloudError_1a68b17c2ae0483b3cd58f2067fba32c7a" prot="public" static="no" readable="yes" writable="no" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>QString</type>
+        <definition>QString QfCloudError::category</definition>
+        <argsstring></argsstring>
+        <name>category</name>
+        <qualifiedname>QfCloudError::category</qualifiedname>
+        <read>category</read>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/core/qfieldcloud/qfcloudconnection.h" line="73" column="5" bodyfile="src/core/qfieldcloud/qfcloudconnection.h" bodystart="73" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="classQfCloudError_1a6d46d4969029b43208f3c0bfe91ae9b1" prot="public" static="no" readable="yes" writable="no" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>QString</type>
+        <definition>QString QfCloudError::documentationLink</definition>
+        <argsstring></argsstring>
+        <name>documentationLink</name>
+        <qualifiedname>QfCloudError::documentationLink</qualifiedname>
+        <read>documentationLink</read>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/core/qfieldcloud/qfcloudconnection.h" line="74" column="5" bodyfile="src/core/qfieldcloud/qfcloudconnection.h" bodystart="74" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="classQfCloudError_1aa4031007d73e38d42661b569a1db228b" prot="public" static="no" readable="yes" writable="no" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>int</type>
+        <definition>int QfCloudError::httpCode</definition>
+        <argsstring></argsstring>
+        <name>httpCode</name>
+        <qualifiedname>QfCloudError::httpCode</qualifiedname>
+        <read>httpCode</read>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/core/qfieldcloud/qfcloudconnection.h" line="75" column="5" bodyfile="src/core/qfieldcloud/qfcloudconnection.h" bodystart="75" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="classQfCloudError_1a0409f924244c2224c72175ba1675f0ff" prot="public" static="no" readable="yes" writable="no" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>ErrorCode</type>
+        <definition>ErrorCode QfCloudError::qfcCode</definition>
+        <argsstring></argsstring>
+        <name>qfcCode</name>
+        <qualifiedname>QfCloudError::qfcCode</qualifiedname>
+        <read>qfcCode</read>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/core/qfieldcloud/qfcloudconnection.h" line="76" column="5" bodyfile="src/core/qfieldcloud/qfcloudconnection.h" bodystart="76" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="classQfCloudError_1a6010460bbaf6760d8639f3d7d9bfea27" prot="public" static="no" readable="yes" writable="no" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>QNetworkReply::NetworkError</type>
+        <definition>QNetworkReply::NetworkError QfCloudError::networkError</definition>
+        <argsstring></argsstring>
+        <name>networkError</name>
+        <qualifiedname>QfCloudError::networkError</qualifiedname>
+        <read>networkError</read>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/core/qfieldcloud/qfcloudconnection.h" line="77" column="5" bodyfile="src/core/qfieldcloud/qfcloudconnection.h" bodystart="77" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classQfCloudError_1a9e75a5405ef641961f8bd425f8f23a11" prot="private" static="yes" mutable="no">
+        <type>QMap&lt; QfCloudError::ErrorCode, QString &gt;</type>
+        <definition>QMap&lt; QfCloudError::ErrorCode, QString &gt; QfCloudError::sErrors</definition>
+        <argsstring></argsstring>
+        <name>sErrors</name>
+        <qualifiedname>QfCloudError::sErrors</qualifiedname>
+        <initializer>= QMap&lt;QfCloudError::ErrorCode, QString&gt;(
+  { { ErrorCode::UnknownError, QObject::tr( &quot;Unknown QFieldCloud error&quot; ) },
+    { ErrorCode::StatusNotOk, QObject::tr( &quot;Status not ok&quot; ) },
+    { ErrorCode::EmptyContent, QObject::tr( &quot;Empty content&quot; ) },
+    { ErrorCode::ObjectNotFound, QObject::tr( &quot;Object not found&quot; ) },
+    { ErrorCode::ApiError, QObject::tr( &quot;API Error&quot; ) },
+    { ErrorCode::ValidationError, QObject::tr( &quot;Validation error&quot; ) },
+    { ErrorCode::MultipleProjects, QObject::tr( &quot;Multiple projects&quot; ) },
+    { ErrorCode::InvalidDeltafile, QObject::tr( &quot;Invalid delta file&quot; ) },
+    { ErrorCode::NoQgisProject, QObject::tr( &quot;Project does not contain a valid QGIS project file&quot; ) },
+    { ErrorCode::InvalidJob, QObject::tr( &quot;Invalid job&quot; ) },
+    { ErrorCode::QgisExportError, QObject::tr( &quot;QGIS is unabled to export the project&quot; ) },
+    { ErrorCode::QgisCannotOpenProject, QObject::tr( &quot;QGIS is unable to open the project&quot; ) },
+    { ErrorCode::OverQuota, QObject::tr( &quot;The project owner&apos;s available storage is full&quot; ) },
+    { ErrorCode::PermissionDeniedPlanInsufficient, QObject::tr( &quot;The project owner&apos;s subscription plan is insufficient&quot; ) },
+    { ErrorCode::NotAuthenticated, QObject::tr( &quot;Not authenticated&quot; ) },
+    { ErrorCode::AuthenticationFailed, QObject::tr( &quot;Authentication failed&quot; ) },
+    { ErrorCode::TokenAuthenticationFailed, QObject::tr( &quot;Token authentication failed&quot; ) },
+    { ErrorCode::TooManyFailedLoginAttempts, QObject::tr( &quot;Too many failed login attempts&quot; ) },
+    { ErrorCode::PermissionDenied, QObject::tr( &quot;Permission denied&quot; ) },
+    { ErrorCode::MultipleContents, QObject::tr( &quot;Multiple contents&quot; ) },
+    { ErrorCode::RestrictedProjectModification, QObject::tr( &quot;Restricted project modification&quot; ) } } )</initializer>
+        <briefdescription>
+<para>Contains a map of error codes and translated messages. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/core/qfieldcloud/qfcloudconnection.h" line="135" column="17" bodyfile="src/core/qfieldcloud/qfcloudconnection.h" bodystart="135" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classQfCloudError_1a03ab5b115fecd1eaed10902710cbd156" prot="private" static="no" mutable="no">
+        <type>QString</type>
+        <definition>QString QfCloudError::mCategory</definition>
+        <argsstring></argsstring>
+        <name>mCategory</name>
+        <qualifiedname>QfCloudError::mCategory</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/core/qfieldcloud/qfcloudconnection.h" line="137" column="13" bodyfile="src/core/qfieldcloud/qfcloudconnection.h" bodystart="137" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQfCloudError_1a8904b784660473e18003b26b657920b7" prot="private" static="no" mutable="no">
+        <type>QString</type>
+        <definition>QString QfCloudError::mMessage</definition>
+        <argsstring></argsstring>
+        <name>mMessage</name>
+        <qualifiedname>QfCloudError::mMessage</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/core/qfieldcloud/qfcloudconnection.h" line="138" column="13" bodyfile="src/core/qfieldcloud/qfcloudconnection.h" bodystart="138" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQfCloudError_1aae411c94c143e2d11ae002a7b3e393cd" prot="private" static="no" mutable="no">
+        <type>QString</type>
+        <definition>QString QfCloudError::mRawMessage</definition>
+        <argsstring></argsstring>
+        <name>mRawMessage</name>
+        <qualifiedname>QfCloudError::mRawMessage</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/core/qfieldcloud/qfcloudconnection.h" line="139" column="13" bodyfile="src/core/qfieldcloud/qfcloudconnection.h" bodystart="139" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQfCloudError_1a015a8d648c9a171e9478fdc74c5d5eab" prot="private" static="no" mutable="no">
+        <type>int</type>
+        <definition>int QfCloudError::mHttpCode</definition>
+        <argsstring></argsstring>
+        <name>mHttpCode</name>
+        <qualifiedname>QfCloudError::mHttpCode</qualifiedname>
+        <initializer>= 0</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/core/qfieldcloud/qfcloudconnection.h" line="141" column="9" bodyfile="src/core/qfieldcloud/qfcloudconnection.h" bodystart="141" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQfCloudError_1afaba49a40489fbd1d58fd6d07dd549e1" prot="private" static="no" mutable="no">
+        <type>ErrorCode</type>
+        <definition>ErrorCode QfCloudError::mQfcCode</definition>
+        <argsstring></argsstring>
+        <name>mQfcCode</name>
+        <qualifiedname>QfCloudError::mQfcCode</qualifiedname>
+        <initializer>= ErrorCode::NoError</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/core/qfieldcloud/qfcloudconnection.h" line="142" column="15" bodyfile="src/core/qfieldcloud/qfcloudconnection.h" bodystart="142" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQfCloudError_1a87445789a81e2a53fba452baf1985d03" prot="private" static="no" mutable="no">
+        <type>QNetworkReply::NetworkError</type>
+        <definition>QNetworkReply::NetworkError QfCloudError::mNetworkError</definition>
+        <argsstring></argsstring>
+        <name>mNetworkError</name>
+        <qualifiedname>QfCloudError::mNetworkError</qualifiedname>
+        <initializer>= QNetworkReply::NetworkError::NoError</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/core/qfieldcloud/qfcloudconnection.h" line="143" column="33" bodyfile="src/core/qfieldcloud/qfcloudconnection.h" bodystart="143" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQfCloudError_1aa412cd7888eee1f0ce5832a8a8335575" prot="private" static="no" mutable="no">
+        <type>QString</type>
+        <definition>QString QfCloudError::mPayload</definition>
+        <argsstring></argsstring>
+        <name>mPayload</name>
+        <qualifiedname>QfCloudError::mPayload</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/core/qfieldcloud/qfcloudconnection.h" line="145" column="13" bodyfile="src/core/qfieldcloud/qfcloudconnection.h" bodystart="145" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classQfCloudError_1a2f2ff33daaa84ac5271e4332422cd1bd" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>QfCloudError::QfCloudError</definition>
+        <argsstring>()</argsstring>
+        <name>QfCloudError</name>
+        <qualifiedname>QfCloudError::QfCloudError</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/core/qfieldcloud/qfcloudconnection.h" line="107" column="5" bodyfile="src/core/qfieldcloud/qfcloudconnection.h" bodystart="107" bodyend="107"/>
+      </memberdef>
+      <memberdef kind="function" id="classQfCloudError_1aab751ecd416e04a8335c5f2d714621eb" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>QfCloudError::QfCloudError</definition>
+        <argsstring>(const QString &amp;errorMessage)</argsstring>
+        <name>QfCloudError</name>
+        <qualifiedname>QfCloudError::QfCloudError</qualifiedname>
+        <param>
+          <type>const QString &amp;</type>
+          <declname>errorMessage</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/core/qfieldcloud/qfcloudconnection.h" line="108" column="5" bodyfile="src/core/qfieldcloud/qfcloudconnection.cpp" bodystart="1434" bodyend="1438"/>
+      </memberdef>
+      <memberdef kind="function" id="classQfCloudError_1a25323c0167d12524a72826e71304bdf4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>QfCloudError::QfCloudError</definition>
+        <argsstring>(QNetworkReply *reply)</argsstring>
+        <name>QfCloudError</name>
+        <qualifiedname>QfCloudError::QfCloudError</qualifiedname>
+        <param>
+          <type>QNetworkReply *</type>
+          <declname>reply</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/core/qfieldcloud/qfcloudconnection.h" line="109" column="5" bodyfile="src/core/qfieldcloud/qfcloudconnection.cpp" bodystart="1440" bodyend="1531"/>
+      </memberdef>
+      <memberdef kind="function" id="classQfCloudError_1aa85dc98b00251e8c4316be54ffd22a38" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool QfCloudError::hasError</definition>
+        <argsstring>() const</argsstring>
+        <name>hasError</name>
+        <qualifiedname>QfCloudError::hasError</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/core/qfieldcloud/qfcloudconnection.h" line="111" column="10" bodyfile="src/core/qfieldcloud/qfcloudconnection.cpp" bodystart="1533" bodyend="1536"/>
+      </memberdef>
+      <memberdef kind="function" id="classQfCloudError_1a90bcaf85906807575f4a155d2421615b" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>QString</type>
+        <definition>QString QfCloudError::category</definition>
+        <argsstring>() const</argsstring>
+        <name>category</name>
+        <qualifiedname>QfCloudError::category</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/core/qfieldcloud/qfcloudconnection.h" line="112" column="13" bodyfile="src/core/qfieldcloud/qfcloudconnection.h" bodystart="112" bodyend="112"/>
+      </memberdef>
+      <memberdef kind="function" id="classQfCloudError_1a96928c8ce8d4c0c4de6af145f161e175" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>QString</type>
+        <definition>QString QfCloudError::message</definition>
+        <argsstring>() const</argsstring>
+        <name>message</name>
+        <qualifiedname>QfCloudError::message</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/core/qfieldcloud/qfcloudconnection.h" line="113" column="13" bodyfile="src/core/qfieldcloud/qfcloudconnection.h" bodystart="113" bodyend="113"/>
+      </memberdef>
+      <memberdef kind="function" id="classQfCloudError_1a089e87ec2e119d72fea1c3f405f62111" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>QString</type>
+        <definition>QString QfCloudError::rawMessage</definition>
+        <argsstring>() const</argsstring>
+        <name>rawMessage</name>
+        <qualifiedname>QfCloudError::rawMessage</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/core/qfieldcloud/qfcloudconnection.h" line="114" column="13" bodyfile="src/core/qfieldcloud/qfcloudconnection.h" bodystart="114" bodyend="114"/>
+      </memberdef>
+      <memberdef kind="function" id="classQfCloudError_1aff76a91aa8ebeeb2cc9343a6211eed74" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>int</type>
+        <definition>int QfCloudError::httpCode</definition>
+        <argsstring>() const</argsstring>
+        <name>httpCode</name>
+        <qualifiedname>QfCloudError::httpCode</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/core/qfieldcloud/qfcloudconnection.h" line="116" column="9" bodyfile="src/core/qfieldcloud/qfcloudconnection.h" bodystart="116" bodyend="116"/>
+      </memberdef>
+      <memberdef kind="function" id="classQfCloudError_1a26e6bdbe050e89f747b6586a60e3633b" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>ErrorCode</type>
+        <definition>ErrorCode QfCloudError::qfcCode</definition>
+        <argsstring>() const</argsstring>
+        <name>qfcCode</name>
+        <qualifiedname>QfCloudError::qfcCode</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/core/qfieldcloud/qfcloudconnection.h" line="117" column="15" bodyfile="src/core/qfieldcloud/qfcloudconnection.h" bodystart="117" bodyend="117"/>
+      </memberdef>
+      <memberdef kind="function" id="classQfCloudError_1acaf22cff7df5689a245f45828aaaf78d" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>QNetworkReply::NetworkError</type>
+        <definition>QNetworkReply::NetworkError QfCloudError::networkError</definition>
+        <argsstring>() const</argsstring>
+        <name>networkError</name>
+        <qualifiedname>QfCloudError::networkError</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/core/qfieldcloud/qfcloudconnection.h" line="118" column="33" bodyfile="src/core/qfieldcloud/qfcloudconnection.h" bodystart="118" bodyend="118"/>
+      </memberdef>
+      <memberdef kind="function" id="classQfCloudError_1a01819b9b0e90fb10ecb7987b92c3c3a1" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>QString</type>
+        <definition>QString QfCloudError::documentationLink</definition>
+        <argsstring>() const</argsstring>
+        <name>documentationLink</name>
+        <qualifiedname>QfCloudError::documentationLink</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/core/qfieldcloud/qfcloudconnection.h" line="119" column="13" bodyfile="src/core/qfieldcloud/qfcloudconnection.cpp" bodystart="1538" bodyend="1546"/>
+      </memberdef>
+      <memberdef kind="function" id="classQfCloudError_1af73c88dd2c98db9f881fe6e2a949cc0f" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool QfCloudError::operator==</definition>
+        <argsstring>(const QfCloudError &amp;other) const</argsstring>
+        <name>operator==</name>
+        <qualifiedname>QfCloudError::operator==</qualifiedname>
+        <param>
+          <type>const <ref refid="classQfCloudError" kindref="compound">QfCloudError</ref> &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/core/qfieldcloud/qfcloudconnection.h" line="123" column="10" bodyfile="src/core/qfieldcloud/qfcloudconnection.h" bodystart="123" bodyend="126"/>
+      </memberdef>
+      <memberdef kind="function" id="classQfCloudError_1a99d2ef128f8878a64c0f484783ec8ca2" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool QfCloudError::operator!=</definition>
+        <argsstring>(const QfCloudError &amp;other) const</argsstring>
+        <name>operator!=</name>
+        <qualifiedname>QfCloudError::operator!=</qualifiedname>
+        <param>
+          <type>const <ref refid="classQfCloudError" kindref="compound">QfCloudError</ref> &amp;</type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/core/qfieldcloud/qfcloudconnection.h" line="128" column="10" bodyfile="src/core/qfieldcloud/qfcloudconnection.h" bodystart="128" bodyend="131"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classQfCloudError_1a614c74a2582f8ed72712cac93be7ce49" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>ErrorCode</type>
+        <definition>QfCloudError::ErrorCode QfCloudError::stringToQfcCode</definition>
+        <argsstring>(const QString &amp;string)</argsstring>
+        <name>stringToQfcCode</name>
+        <qualifiedname>QfCloudError::stringToQfcCode</qualifiedname>
+        <param>
+          <type>const QString &amp;</type>
+          <declname>string</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/core/qfieldcloud/qfcloudconnection.h" line="121" column="22" bodyfile="src/core/qfieldcloud/qfcloudconnection.cpp" bodystart="1548" bodyend="1641"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="src/core/qfieldcloud/qfcloudconnection.h" line="66" column="1" bodyfile="src/core/qfieldcloud/qfcloudconnection.h" bodystart="67" bodyend="146"/>
+    <listofallmembers>
+      <member refid="classQfCloudError_1a68b17c2ae0483b3cd58f2067fba32c7a" prot="public" virt="non-virtual"><scope>QfCloudError</scope><name>category</name></member>
+      <member refid="classQfCloudError_1a90bcaf85906807575f4a155d2421615b" prot="public" virt="non-virtual"><scope>QfCloudError</scope><name>category</name></member>
+      <member refid="classQfCloudError_1a6d46d4969029b43208f3c0bfe91ae9b1" prot="public" virt="non-virtual"><scope>QfCloudError</scope><name>documentationLink</name></member>
+      <member refid="classQfCloudError_1a01819b9b0e90fb10ecb7987b92c3c3a1" prot="public" virt="non-virtual"><scope>QfCloudError</scope><name>documentationLink</name></member>
+      <member refid="classQfCloudError_1afc680e34af6ffb97b4ff2ce2d1815044" prot="public" virt="non-virtual"><scope>QfCloudError</scope><name>ErrorCode</name></member>
+      <member refid="classQfCloudError_1a568b0e74620b93cfcd61ee3a1acd4622" prot="public" virt="non-virtual"><scope>QfCloudError</scope><name>hasError</name></member>
+      <member refid="classQfCloudError_1aa85dc98b00251e8c4316be54ffd22a38" prot="public" virt="non-virtual"><scope>QfCloudError</scope><name>hasError</name></member>
+      <member refid="classQfCloudError_1aa4031007d73e38d42661b569a1db228b" prot="public" virt="non-virtual"><scope>QfCloudError</scope><name>httpCode</name></member>
+      <member refid="classQfCloudError_1aff76a91aa8ebeeb2cc9343a6211eed74" prot="public" virt="non-virtual"><scope>QfCloudError</scope><name>httpCode</name></member>
+      <member refid="classQfCloudError_1a03ab5b115fecd1eaed10902710cbd156" prot="private" virt="non-virtual"><scope>QfCloudError</scope><name>mCategory</name></member>
+      <member refid="classQfCloudError_1a02fc91409b1d93b0b4493c04176e0573" prot="public" virt="non-virtual"><scope>QfCloudError</scope><name>message</name></member>
+      <member refid="classQfCloudError_1a96928c8ce8d4c0c4de6af145f161e175" prot="public" virt="non-virtual"><scope>QfCloudError</scope><name>message</name></member>
+      <member refid="classQfCloudError_1a015a8d648c9a171e9478fdc74c5d5eab" prot="private" virt="non-virtual"><scope>QfCloudError</scope><name>mHttpCode</name></member>
+      <member refid="classQfCloudError_1a8904b784660473e18003b26b657920b7" prot="private" virt="non-virtual"><scope>QfCloudError</scope><name>mMessage</name></member>
+      <member refid="classQfCloudError_1a87445789a81e2a53fba452baf1985d03" prot="private" virt="non-virtual"><scope>QfCloudError</scope><name>mNetworkError</name></member>
+      <member refid="classQfCloudError_1aa412cd7888eee1f0ce5832a8a8335575" prot="private" virt="non-virtual"><scope>QfCloudError</scope><name>mPayload</name></member>
+      <member refid="classQfCloudError_1afaba49a40489fbd1d58fd6d07dd549e1" prot="private" virt="non-virtual"><scope>QfCloudError</scope><name>mQfcCode</name></member>
+      <member refid="classQfCloudError_1aae411c94c143e2d11ae002a7b3e393cd" prot="private" virt="non-virtual"><scope>QfCloudError</scope><name>mRawMessage</name></member>
+      <member refid="classQfCloudError_1a6010460bbaf6760d8639f3d7d9bfea27" prot="public" virt="non-virtual"><scope>QfCloudError</scope><name>networkError</name></member>
+      <member refid="classQfCloudError_1acaf22cff7df5689a245f45828aaaf78d" prot="public" virt="non-virtual"><scope>QfCloudError</scope><name>networkError</name></member>
+      <member refid="classQfCloudError_1a99d2ef128f8878a64c0f484783ec8ca2" prot="public" virt="non-virtual"><scope>QfCloudError</scope><name>operator!=</name></member>
+      <member refid="classQfCloudError_1af73c88dd2c98db9f881fe6e2a949cc0f" prot="public" virt="non-virtual"><scope>QfCloudError</scope><name>operator==</name></member>
+      <member refid="classQfCloudError_1a0409f924244c2224c72175ba1675f0ff" prot="public" virt="non-virtual"><scope>QfCloudError</scope><name>qfcCode</name></member>
+      <member refid="classQfCloudError_1a26e6bdbe050e89f747b6586a60e3633b" prot="public" virt="non-virtual"><scope>QfCloudError</scope><name>qfcCode</name></member>
+      <member refid="classQfCloudError_1a2f2ff33daaa84ac5271e4332422cd1bd" prot="public" virt="non-virtual"><scope>QfCloudError</scope><name>QfCloudError</name></member>
+      <member refid="classQfCloudError_1aab751ecd416e04a8335c5f2d714621eb" prot="public" virt="non-virtual"><scope>QfCloudError</scope><name>QfCloudError</name></member>
+      <member refid="classQfCloudError_1a25323c0167d12524a72826e71304bdf4" prot="public" virt="non-virtual"><scope>QfCloudError</scope><name>QfCloudError</name></member>
+      <member refid="classQfCloudError_1a8584d390ef24ffc95cdc1f3477868601" prot="public" virt="non-virtual"><scope>QfCloudError</scope><name>rawMessage</name></member>
+      <member refid="classQfCloudError_1a089e87ec2e119d72fea1c3f405f62111" prot="public" virt="non-virtual"><scope>QfCloudError</scope><name>rawMessage</name></member>
+      <member refid="classQfCloudError_1a9e75a5405ef641961f8bd425f8f23a11" prot="private" virt="non-virtual"><scope>QfCloudError</scope><name>sErrors</name></member>
+      <member refid="classQfCloudError_1a614c74a2582f8ed72712cac93be7ce49" prot="public" virt="non-virtual"><scope>QfCloudError</scope><name>stringToQfcCode</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>
