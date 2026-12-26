@@ -343,6 +343,8 @@ QfEditorWidgetBase {
       cache: false
 
       layer.enabled: true
+      layer.samples: 4
+      layer.smooth: true
       layer.effect: QfOpacityMask {
         maskSource: roundMask
       }
