@@ -101,6 +101,11 @@ void QfMultiFeatureListModel::clear( const bool keepSelected )
   mSourceModel->clear( keepSelected );
 }
 
+void QfMultiFeatureListModel::selectAll()
+{
+  mSourceModel->selectAll();
+}
+
 void QfMultiFeatureListModel::clearSelection()
 {
   mFilterLayer = nullptr;

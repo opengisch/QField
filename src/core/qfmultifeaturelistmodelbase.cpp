@@ -230,6 +230,28 @@ void QfMultiFeatureListModelBase::clear( const bool keepSelected )
   endResetModel();
 }
 
+void QfMultiFeatureListModelBase::selectAll()
+{
+  if ( mFeatures.isEmpty() )
+  {
+    return;
+  }
+
+  // Selected features only ever contain one layer, already selected features are kept first as merging relies on their order
+  const QList<QPair<QgsMapLayer *, QgsFeature>> selectedFeatures = mSelectedFeatures;
+  const QgsMapLayer *layer = !selectedFeatures.isEmpty() ? selectedFeatures[0].first : mFeatures[0].first;
+  for ( const QPair<QgsMapLayer *, QgsFeature> &feature : std::as_const( mFeatures ) )
+  {
+    if ( feature.first == layer && !selectedFeatures.contains( feature ) )
+    {
+      mSelectedFeatures << feature;
+    }
+  }
+
+  emit dataChanged( index( 0, 0 ), index( rowCount( QModelIndex() ) - 1, 0 ), QVector<int>() << QfMultiFeatureListModel::FeatureSelectedRole );
+  emit selectedCountChanged();
+}
+
 void QfMultiFeatureListModelBase::clearSelection()
 {
   if ( mSelectedFeatures.isEmpty() )

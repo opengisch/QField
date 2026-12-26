@@ -150,6 +150,9 @@ class QfLocalFilesModel : public QAbstractListModel
     //! Set checked state of an item in list
     Q_INVOKABLE void setChecked( const int &mIdx, const bool &checked );
 
+    //! Set checked state of all items to true
+    Q_INVOKABLE void selectAll();
+
     //! Set checked state of all items to false
     Q_INVOKABLE void clearSelection();
 
