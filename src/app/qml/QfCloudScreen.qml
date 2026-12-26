@@ -109,13 +109,12 @@ Page {
         Layout.preferredHeight: 48
         radius: width / 2
         color: QfTheme.controlBackgroundAlternateColor
-        layer.enabled: true
 
         Rectangle {
           id: cloudAvatarMask
           anchors.centerIn: parent
-          width: cloudAvatar.width * 2
-          height: cloudAvatar.height * 2
+          width: cloudAvatar.width
+          height: cloudAvatar.height
           radius: width / 2
           color: "white"
           visible: false
@@ -132,7 +131,10 @@ Page {
           height: 48
           sourceSize.width: width * screen.devicePixelRatio
           sourceSize.height: height * screen.devicePixelRatio
+
           layer.enabled: true
+          layer.samples: 4
+          layer.smooth: true
           layer.effect: QfOpacityMask {
             maskSource: cloudAvatarMask
           }
