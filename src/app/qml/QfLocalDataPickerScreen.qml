@@ -34,7 +34,7 @@ Page {
     showBackButton: true
     showApplyButton: false
     showCancelButton: false
-    showMenuButton: localFilesModel.inSelectionMode && (table.selectedItemsUploadableToCloud || table.selectedItemsWebDavConfigured || table.selectedItemsDeletable || table.selectedItemsCompressible)
+    showMenuButton: localFilesModel.inSelectionMode
     backAsCancel: localFilesModel.inSelectionMode
 
     topMargin: mainWindow.sceneTopMargin
@@ -395,6 +395,19 @@ Page {
           } else if (!newCheckedState && itemIndexInList !== -1) {
             table.selectedList.splice(itemIndexInList, 1);
           }
+          table.updateSelectedItemsActions();
+        }
+
+        function selectAll() {
+          table.model.selectAll();
+          table.selectedList = [];
+          for (let i = 0; i < table.count; ++i) {
+            table.selectedList.push(i);
+          }
+          table.updateSelectedItemsActions();
+        }
+
+        function updateSelectedItemsActions() {
           if (table.selectedList.length === 0) {
             table.selectedItemsWebDavConfigured = false;
             table.selectedItemsUploadableToCloud = false;
@@ -942,6 +955,27 @@ Page {
       id: selectionMenu
       x: parent.width - width - 8
       paddingMultiplier: 2
+
+      MenuItem {
+        id: selectAllFiles
+
+        font: QfTheme.defaultFont
+        width: parent.width
+        height: 48
+        leftPadding: QfTheme.menuItemLeftPadding
+
+        text: qsTr("Select all")
+        onTriggered: {
+          table.selectAll();
+        }
+      }
+
+      MenuSeparator {
+        enabled: uploadToWebdav.enabled || uploadFileToCloud.enabled || sendCompressedFilesTo.enabled || deleteSelectedFiles.enabled
+        visible: enabled
+        width: parent.width
+        height: enabled ? undefined : 0
+      }
 
       MenuItem {
         id: uploadToWebdav

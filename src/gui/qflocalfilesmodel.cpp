@@ -504,6 +504,27 @@ void QfLocalFilesModel::setChecked( const int &mIdx, const bool &checked )
   }
 }
 
+void QfLocalFilesModel::selectAll()
+{
+  if ( mItems.isEmpty() )
+  {
+    return;
+  }
+
+  const bool hadSelection = inSelectionMode();
+  for ( QfLocalFileItem &item : mItems )
+  {
+    item.setChecked( true );
+  }
+  emit dataChanged( index( 0, 0, QModelIndex() ), index( static_cast<int>( mItems.size() ) - 1, 0, QModelIndex() ), { ItemCheckedRole } );
+
+  if ( hadSelection != inSelectionMode() )
+  {
+    emit inSelectionModeChanged();
+  }
+  emit selectionDetailsChanged();
+}
+
 void QfLocalFilesModel::clearSelection()
 {
   for ( QfLocalFileItem &item : mItems )

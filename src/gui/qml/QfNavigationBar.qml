@@ -57,6 +57,7 @@ Rectangle {
   signal deleteClicked
 
   signal toggleMultiSelection
+  signal multiSelectAllClicked
   signal multiEditClicked
   signal multiMergeClicked
   signal multiMoveClicked
@@ -522,6 +523,17 @@ Rectangle {
       onTriggered: {
         toggleMultiSelection();
       }
+    }
+
+    MenuItem {
+      text: qsTr('Select All Features')
+      enabled: toolBar.multiSelection && toolBar.model
+
+      font: QfTheme.defaultFont
+      height: 48
+      leftPadding: QfTheme.menuItemIconlessLeftPadding
+
+      onTriggered: multiSelectAllClicked()
     }
 
     MenuSeparator {

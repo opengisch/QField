@@ -616,6 +616,15 @@ QfPaneDrawer {
       featureFormList.focus = true;
     }
 
+    onMultiSelectAllClicked: {
+      featureFormList.selection.model.selectAll();
+      if (!featureFormList.selection.focusedLayer) {
+        // focus on the first selected item to grab its layer
+        featureFormList.selection.focusedItem = 0;
+      }
+      featureForm.model.applyFeatureModel();
+    }
+
     onMultiEditClicked: {
       if (featureFormList.selection.focusedItem == -1) {
         // focus on the first selected item to grab its layer
