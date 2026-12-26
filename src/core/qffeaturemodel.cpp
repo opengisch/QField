@@ -1186,6 +1186,10 @@ bool QfFeatureModel::create( bool flushBuffer )
   if ( !mLayer || mFeatureAdditionLocked )
     return false;
 
+  // Default values applied on update are evaluated at save time, as save() does for existing features;
+  // otherwise a new feature keeps the values computed when its form was opened
+  updateDefaultValues();
+
   bool isSuccess = true;
 
   // The connection below will be triggered when the new feature is committed and will provide
