@@ -6,15 +6,18 @@ on:
       - master
       - release-**
   pull_request:
+  release:
+    types: [published]
   workflow_dispatch:
 
 permissions:
   contents: read
   packages: write
+  pull-requests: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  group: wasm-deploy-${{ github.event.pull_request.number || (github.event_name == 'release' && 'releases') || github.run_id }}
+  queue: max
 
 jobs:
   build:
@@ -28,6 +31,9 @@ jobs:
         uses: actions/checkout@v7.0.1
         with:
           submodules: recursive
+
+      - name: Test loader
+        run: node --test platform/wasm/test_loader.cjs
 
       - name: 🌾 Prepare variables
         run: |
@@ -126,3 +132,30 @@ jobs:
         with:
           name: qfield-${{ env.CI_PACKAGE_FILE_SUFFIX }}-wasm-profiling
           path: build-profiling/output/bin
+
+      - name: 🍺 Deploy
+        id: deploy
+        if: >-
+          github.repository == 'opengisch/QField' &&
+          ((github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository) ||
+           github.event_name == 'release')
+        env:
+          S3CFG: ${{ secrets.S3CMD_CFG }}
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          RELEASE_PRERELEASE: ${{ github.event.release.prerelease }}
+        run: |
+          sudo apt install -y s3cmd
+          bash ./scripts/ci/upload_wasm.sh
+
+      - name: Schedule preview comment
+        if: github.event_name == 'pull_request' && steps.deploy.outputs.published == 'true'
+        uses: ./.github/actions/post_sticky_comment
+        with:
+          marker: wasm
+          body: |
+            ### 🌐 WebAssembly preview
+            [Open QField in web browser](https://wasm.qfield.org/pr/${{ github.event.pull_request.number }}/index.html).
+            *(Built from commit ${{ github.event.pull_request.head.sha }})*
+          pr: ${{ github.event.pull_request.number }}

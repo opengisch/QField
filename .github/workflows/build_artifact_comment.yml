@@ -7,6 +7,7 @@ on:
       - 🍎 MacOS
       - 🪟 Windows
       - 📱 Android
+      - 🌐 WebAssembly
     types:
       - completed
 
@@ -25,8 +26,30 @@ jobs:
 
     runs-on: ubuntu-latest
     steps:
+      - name: Check WebAssembly preview is current
+        id: current
+        if: github.event.workflow_run.name == '🌐 WebAssembly'
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const run = context.payload.workflow_run;
+            if (run.conclusion !== 'success' || run.pull_requests.length !== 1) {
+              core.setOutput('eligible', 'false');
+              return;
+            }
+            const { data: pr } = await github.rest.pulls.get({
+              ...context.repo,
+              pull_number: run.pull_requests[0].number,
+            });
+            core.setOutput('eligible', String(
+              pr.state === 'open' &&
+              pr.head.sha === run.head_sha &&
+              pr.head.repo?.full_name === `${context.repo.owner}/${context.repo.repo}`
+            ));
+
       - name: 'Download artifact'
         id: download_artifact
+        if: steps.current.outputs.eligible != 'false'
         uses: actions/github-script@v9
         with:
           script: |
@@ -67,10 +90,12 @@ jobs:
             }
 
       - name: 'Unzip artifact'
+        if: steps.current.outputs.eligible != 'false' && steps.download_artifact.outputs.artifact_id != '0'
         run: |
           unzip data-*.zip
 
       - name: 'Post artifact download link as comment on PR'
+        if: steps.current.outputs.eligible != 'false' && steps.download_artifact.outputs.artifact_id != '0'
         uses: actions/github-script@v9
         with:
           github-token: ${{ secrets.FAIRY_TOKEN }}
