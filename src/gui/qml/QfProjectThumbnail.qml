@@ -47,6 +47,8 @@ Rectangle {
     clip: true
 
     layer.enabled: true
+    layer.samples: 4
+    layer.smooth: true
     layer.effect: QfOpacityMask {
       maskSource: lineMask
     }

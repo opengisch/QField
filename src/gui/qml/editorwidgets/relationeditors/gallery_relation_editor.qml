@@ -743,6 +743,8 @@ QfRelationEditorBase {
               source: attachmentIsImage ? QfUrlUtils.fromString(attachmentFullPath) : ""
 
               layer.enabled: true
+              layer.samples: 4
+              layer.smooth: true
               layer.effect: QfOpacityMask {
                 maskSource: listRoundMask
               }
@@ -1120,6 +1122,8 @@ QfRelationEditorBase {
           source: (attachmentIsVideo || attachmentIsAudio) ? "" : QfUrlUtils.fromString(attachmentFullPath)
 
           layer.enabled: true
+          layer.samples: 4
+          layer.smooth: true
           layer.effect: QfOpacityMask {
             maskSource: roundMask
           }
@@ -1130,6 +1134,8 @@ QfRelationEditorBase {
           anchors.fill: parent
 
           layer.enabled: true
+          layer.samples: 4
+          layer.smooth: true
           layer.effect: QfOpacityMask {
             maskSource: roundMask
           }

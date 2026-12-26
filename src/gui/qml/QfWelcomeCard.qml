@@ -89,6 +89,8 @@ SwipeView {
       opacity: 0.32
 
       layer.enabled: true
+      layer.samples: 4
+      layer.smooth: true
       layer.effect: QfOpacityMask {
         maskSource: imageFadeMask
         maskThresholdMin: 0.5
