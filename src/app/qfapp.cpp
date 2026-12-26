@@ -19,7 +19,10 @@
 #include "qfpluginmanager.h"
 #include "qfpluginmodel.h"
 
+#include <QtQml/qqmlextensionplugin.h>
 #include <QtQml>
+
+Q_IMPORT_QML_PLUGIN( QtQuickAutofillPlugin )
 
 namespace QfApp
 {

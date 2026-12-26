@@ -155,5 +155,16 @@
       "name": "valhalla",
       "platform": "!emscripten"
     }
-  ]
+  ],
+  "default-features": [
+    "qtquickautofill"
+  ],
+  "features": {
+    "qtquickautofill": {
+      "description": "Password-manager autofill for Qt Quick text fields",
+      "dependencies": [
+        "qtquickautofill"
+      ]
+    }
+  }
 }

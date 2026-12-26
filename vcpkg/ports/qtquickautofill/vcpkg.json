@@ -1,0 +1,22 @@
+{
+  "name": "qtquickautofill",
+  "version": "0.1.0",
+  "description": "Password-manager autofill for Qt Quick text fields",
+  "homepage": "https://github.com/DeiVadder/QtQuickAutofill",
+  "license": "MIT",
+  "dependencies": [
+    {
+      "name": "qtbase",
+      "default-features": false
+    },
+    "qtdeclarative",
+    {
+      "name": "vcpkg-cmake",
+      "host": true
+    },
+    {
+      "name": "vcpkg-cmake-config",
+      "host": true
+    }
+  ]
+}

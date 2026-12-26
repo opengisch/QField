@@ -42,11 +42,57 @@ here is a non-exhaustive list of them on Ubuntu 24.10.
 sudo apt install build-essential cmake qt6-sensors-dev qt6-declarative-dev qt6-positioning-dev qt6-svg-dev qt6-webview-dev qt6-multimedia-dev qt6-connectivity-dev libzxing-dev libqt6charts6 qml6-module-qtcharts qml6-module-qtlocation qml6-module-qtwebengine qml6-module-qt-labs-settings qml6-module-qtquick-controls qml6-module-qtquick-layouts qml6-module-qtwebview qml6-module-qtmultimedia qml6-module-qtquick-shapes qml6-module-qtsensors qml6-module-qtquick-particles zipcmp zipmerge ziptool
 ```
 
-### Configure
+#### Dependencies installed to a local prefix
+
+QtWebDAV is required and may not be available from your distribution. From
+the `dev` directory, build the version used by QField against the same Qt 6
+installation as QField:
+
 ```sh
-cmake -S QField -B build
+PREFIX="$HOME/.local/qfield-deps"
+git clone --branch v2.1 https://github.com/m-kuhn/QtWebDAV.git
+cmake -S QtWebDAV -B build-qtwebdav \
+  -DBUILD_WITH_QT6=ON -DCMAKE_INSTALL_PREFIX="$PREFIX"
+cmake --build build-qtwebdav
+cmake --install build-qtwebdav
 ```
 
+QtQuickAutofill is enabled by default. To build it locally, use the same
+revision and patches as QField's vcpkg port. This requires
+CMake 3.21 or newer and the same Qt 6 installation as QField.
+
+```sh
+git clone https://github.com/DeiVadder/QtQuickAutofill.git
+git -C QtQuickAutofill checkout --detach 03e27a0e9936bfa1b16220e9bc4370247a8977b1
+git -C QtQuickAutofill apply "$PWD/QField/vcpkg/ports/qtquickautofill/install.patch"
+git -C QtQuickAutofill apply "$PWD/QField/vcpkg/ports/qtquickautofill/ios-diagnostics.patch"
+cmake -S QtQuickAutofill -B build-qtquickautofill \
+  -DCMAKE_INSTALL_PREFIX="$PREFIX" -DCMAKE_INSTALL_LIBDIR=lib \
+  -DQTQUICKAUTOFILL_BUILD_EXAMPLE=OFF -DQTQUICKAUTOFILL_BUILD_TESTS=OFF
+cmake --build build-qtquickautofill
+cmake --install build-qtquickautofill
+install -m 644 QField/vcpkg/ports/qtquickautofill/QtQuickAutofillConfig.cmake \
+  "$PREFIX/lib/cmake/QtQuickAutofill/QtQuickAutofillConfig.cmake"
+```
+
+Alternatively, skip the QtQuickAutofill installation and configure QField
+with `-DWITH_QTQUICKAUTOFILL=OFF`. Login remains available without platform
+password autofill.
+
+On iOS, the patched QtQuickAutofill logs focus changes and UIKit
+`textContentType` queries with the prefix `QtQuickAutofill iOS:`. Capture
+these messages from the device console while testing each login field. They
+include the focused object's class, role, and content type, not field values.
+The focus-change content type is computed; only the UIKit query message
+indicates that UIKit requested it.
+
+### Configure
+```sh
+cmake -S QField -B build -DCMAKE_PREFIX_PATH="$HOME/.local/qfield-deps"
+```
+
+Use your chosen prefix instead if you installed the dependencies elsewhere.
+If you also need other custom prefixes, separate them with semicolons.
 If you use a locally built QGIS installed to a different
 location, use `-DQGIS_ROOT=` to specify this path.
 

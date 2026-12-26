@@ -1,0 +1,73 @@
+diff --git a/src/autofillbackend_ios.mm b/src/autofillbackend_ios.mm
+index 06f8f3c..034cea6 100644
+--- a/src/autofillbackend_ios.mm
++++ b/src/autofillbackend_ios.mm
+@@ -12,20 +12,17 @@
+ #include "autofillbackend.h"
+-
++
+ #include <QGuiApplication>
++#include <QMetaEnum>
+-
++
+ namespace {
+-
++
+-id textContentTypeForFocus(id, SEL)
++UITextContentType contentTypeForFocus(QObject *focus, AutofillAttached **attached)
+ {
+-    QObject *focus = QGuiApplication::focusObject();
+-    if (!focus) {
+-        return nil;
+-    }
+-    auto *attached = qobject_cast<AutofillAttached *>(qmlAttachedPropertiesObject<Autofill>(focus, false));
+-    if (!attached) {
++    *attached = focus ? qobject_cast<AutofillAttached *>(qmlAttachedPropertiesObject<Autofill>(focus, false)) : nullptr;
++    if (!*attached) {
+         return nil;
+     }
+-    switch (attached->role()) {
++    switch ((*attached)->role()) {
+     case Autofill::Username: return UITextContentTypeUsername;
+     case Autofill::Password: return UITextContentTypePassword;
+     case Autofill::NewPassword: return UITextContentTypeNewPassword;
+@@ -36,6 +33,23 @@ id textContentTypeForFocus(id, SEL)
+     return nil;
+ }
+-
++
++void logFocus(const char *event, QObject *focus, AutofillAttached *attached, UITextContentType contentType)
++{
++    const char *role = attached ? QMetaEnum::fromType<Autofill::Role>().valueToKey(attached->role()) : nullptr;
++    qInfo("QtQuickAutofill iOS: %s focusClass=%s role=%s contentType=%s", event,
++          focus ? focus->metaObject()->className() : "(none)", role ? role : "(none)",
++          contentType ? [contentType UTF8String] : "(nil)");
++}
++
++id textContentTypeForFocus(id, SEL)
++{
++    QObject *focus = QGuiApplication::focusObject();
++    AutofillAttached *attached = nullptr;
++    UITextContentType contentType = contentTypeForFocus(focus, &attached);
++    logFocus("UIKit textContentType query", focus, attached, contentType);
++    return contentType;
++}
++
+ class IosAutofillBackend : public AutofillBackend
+ {
+ public:
+@@ -51,7 +65,13 @@ public:
+         if (!class_addMethod(cls, selector, imp, "@@:")) {
+             method_setImplementation(class_getInstanceMethod(cls, selector), imp);
+         }
++        QObject::connect(qGuiApp, &QGuiApplication::focusObjectChanged, qGuiApp, [](QObject *focus) {
++            AutofillAttached *attached = nullptr;
++            UITextContentType contentType = contentTypeForFocus(focus, &attached);
++            logFocus("focus changed (computed)", focus, attached, contentType);
++        });
++        qInfo("QtQuickAutofill iOS: textContentType hook installed");
+         m_available = true;
+     }
+-
++
+     bool isAvailable() const override { return m_available; }
