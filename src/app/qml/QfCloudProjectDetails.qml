@@ -100,7 +100,6 @@ ColumnLayout {
         height: 48
         radius: width / 2
         color: QfTheme.controlBackgroundAlternateColor
-        layer.enabled: true
 
         Rectangle {
           id: projectDetailsThumbnailMask
@@ -124,7 +123,10 @@ ColumnLayout {
           height: 48
           sourceSize.width: width * screen.devicePixelRatio
           sourceSize.height: height * screen.devicePixelRatio
+
           layer.enabled: true
+          layer.samples: 4
+          layer.smooth: true
           layer.effect: QfOpacityMask {
             maskSource: projectDetailsThumbnailMask
           }
