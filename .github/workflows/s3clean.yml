@@ -14,6 +14,6 @@ jobs:
           echo "${{ secrets.S3CMD_CFG }}" > ~/.s3cfg
           # Delete AAB files older than 48 hours
           s3cmd ls -r s3://qfieldapks/ | awk -v dys="2" 'BEGIN { depoch=(dys*86400);cepoch=(systime()-depoch) } $4 !~ /^s3:\/\/qfieldapks\/wasm\// && /\.aab$/ { gsub("-"," ",$1);gsub(":"," ",$2); if (mktime($1" "$2" 00")<=cepoch) { print "s3cmd del "$4 } }' | bash
-          # Delete other files older than 120 days
-          s3cmd ls -r s3://qfieldapks/ | awk -v dys="120" 'BEGIN { depoch=(dys*86400);cepoch=(systime()-depoch) } $4 !~ /^s3:\/\/qfieldapks\/wasm\// { gsub("-"," ",$1);gsub(":"," ",$2 );if (mktime($1" "$2" 00")<=cepoch) { print "s3cmd del "$4 } }' | bash
+          # Delete other files and WASM PR previews older than 120 days
+          s3cmd ls -r s3://qfieldapks/ | awk -v dys="120" 'BEGIN { depoch=(dys*86400);cepoch=(systime()-depoch) } $4 !~ /^s3:\/\/qfieldapks\/wasm\// || $4 ~ /^s3:\/\/qfieldapks\/wasm\/pr\/[0-9]+\// { gsub("-"," ",$1);gsub(":"," ",$2 );if (mktime($1" "$2" 00")<=cepoch) { print "s3cmd del "$4 } }' | bash
           s3cmd du s3://qfieldapks/

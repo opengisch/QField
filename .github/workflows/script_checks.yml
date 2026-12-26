@@ -19,3 +19,6 @@ jobs:
       - name: Check version number
         run: |
           ./test/test_version_number.sh
+
+      - name: Test S3 cleanup
+        run: python3 -m unittest scripts.ci.test_s3_cleanup

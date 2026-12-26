@@ -6,7 +6,6 @@ on:
       - master
       - release-**
   pull_request:
-    types: [opened, synchronize, reopened, closed]
   release:
     types: [published]
   workflow_dispatch:
@@ -23,7 +22,6 @@ concurrency:
 jobs:
   build:
     name: build (wasm)
-    if: github.event.action != 'closed'
     runs-on: blacksmith-8vcpu-ubuntu-2604
     env:
       EMSDK_VERSION: 7.0.1
@@ -161,34 +159,3 @@ jobs:
             [Open QField in web browser](https://wasm.qfield.org/pr/${{ github.event.pull_request.number }}/index.html).
             *(Built from commit ${{ github.event.pull_request.head.sha }})*
           pr: ${{ github.event.pull_request.number }}
-
-  cleanup:
-    name: Clean up WASM preview
-    if: >-
-      github.event_name == 'pull_request' && github.event.action == 'closed' &&
-      github.repository == 'opengisch/QField' &&
-      github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: ubuntu-latest
-    steps:
-      - name: Remove preview from S3
-        env:
-          S3CFG: ${{ secrets.S3CMD_CFG }}
-          GH_TOKEN: ${{ github.token }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-        run: |
-          set -euo pipefail
-          [[ "$PR_NUMBER" =~ ^[0-9]+$ ]]
-          state=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER" --jq .state)
-          if [[ "$state" != closed ]]; then
-            echo "PR has reopened; keeping preview"
-            exit 0
-          fi
-          [[ -n "$S3CFG" ]]
-          sudo apt install -y s3cmd
-          umask 077
-          printf '%s\n' "$S3CFG" > ~/.s3cfg
-          trap 'rm -f ~/.s3cfg' EXIT
-          prefix="s3://qfieldapks/wasm/pr/$PR_NUMBER/"
-          if [[ -n "$(s3cmd ls --recursive "$prefix")" ]]; then
-            s3cmd del --recursive "$prefix"
-          fi
