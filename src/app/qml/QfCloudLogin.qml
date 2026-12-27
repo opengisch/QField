@@ -90,70 +90,87 @@ Item {
       }
     }
 
-    Text {
-      id: serverUrlLabel
-      objectName: "serverUrlLabel"
+    QfTextField {
+      id: serverUrlField
+      inputMethodHints: Qt.ImhNoPredictiveText | Qt.ImhNoAutoUppercase | Qt.ImhPreferLowercase
       Layout.fillWidth: true
-      visible: cloudConnection.status === QfCloudConnection.Disconnected && (cloudConnection.url !== cloudConnection.defaultUrl || isServerUrlEditingActive)
-      text: qsTr("%1Server URL\n(Leave empty to use the default server)").arg(cloudConnection.serverInformation.whitelabel.siteTitle !== '' ? cloudConnection.serverInformation.whitelabel.siteTitle + ' ' : '')
-      horizontalAlignment: Text.AlignHCenter
+      enabled: cloudConnection.status === QfCloudConnection.Disconnected
+      visible: enabled
       font: QfTheme.defaultFont
-      color: QfTheme.secondaryTextColor
-      wrapMode: Text.WordWrap
-    }
+      rightPadding: serverMenuButton.width + leftPadding
+      color: activeFocus ? usernameField.color : "transparent"
+      placeholderText: activeFocus ? qsTr("Server URL (leave empty to use default)") : ''
 
-    QfComboBox {
-      id: serverUrlComboBox
-      objectName: "serverUrlComboBox"
-      Layout.fillWidth: true
-      Layout.bottomMargin: 10
-      visible: cloudConnection.status === QfCloudConnection.Disconnected && (prefixUrlWithProtocol(cloudConnection.url) !== cloudConnection.defaultUrl || isServerUrlEditingActive)
-      enabled: visible
-      font: QfTheme.defaultFont
-      editable: true
-      model: [''].concat(cloudConnection.urls)
+      onTextChanged: {
+        let cleanedText = text.replace(/\s+/g, '');
+        if (cleanedText === "") {
+          cleanedText = cloudConnection.defaultUrl;
+        }
 
-      Component.onCompleted: {
-        if (cloudConnection.url != cloudConnection.defaultUrl) {
-          currentIndex = find(cloudConnection.url);
+        if (cleanedText !== cloudConnection.url) {
+          applyUrlTimer.restart();
+        } else {
+          applyUrlTimer.stop();
+        }
+
+        return cleanedText;
+      }
+
+      onEditingFinished: {
+        if (text === cloudConnection.defaultUrl) {
+          text = "";
         }
       }
 
-      onModelChanged: {
-        if (cloudConnection.url != cloudConnection.defaultUrl) {
-          currentIndex = find(cloudConnection.url);
+      QfToolButton {
+        id: serverMenuButton
+        z: 1
+        enabled: serverUrlField.enabled
+        visible: enabled
+        iconSource: QfTheme.getThemeVectorIcon('ic_dot_menu_black_24dp')
+        iconColor: QfTheme.mainTextColor
+        anchors.right: serverUrlField.right
+        anchors.verticalCenter: serverUrlField.verticalCenter
+
+        onClicked: {
+          serverMenu.popup(0, 0);
         }
       }
 
-      onDisplayTextChanged: {
-        serverUrlField.text = displayText;
-      }
+      QfMenu {
+        id: serverMenu
+        width: serverUrlField.width
 
-      contentItem: TextField {
-        id: serverUrlField
+        MenuItem {
+          text: userFriendlyUrl(cloudConnection.defaultUrl) + ' (' + qsTr("default") + ')'
+          height: 48
+          leftPadding: QfTheme.menuItemLeftPadding
+          font: QfTheme.defaultFont
 
-        inputMethodHints: Qt.ImhNoPredictiveText | Qt.ImhNoAutoUppercase | Qt.ImhPreferLowercase
-        visible: cloudConnection.status === QfCloudConnection.Disconnected
-        enabled: visible
-        font: QfTheme.defaultFont
-        horizontalAlignment: Text.AlignLeft
-        text: parent.displayText
-        selectionColor: QfTheme.mainColor
-        selectedTextColor: QfTheme.light
-        onTextChanged: {
-          const cleanedText = text.replace(/\s+/g, '');
-          if (cleanedText !== cloudConnection.url) {
-            applyUrlTimer.restart();
-          } else {
-            applyUrlTimer.stop();
+          onClicked: {
+            serverUrlField.text = "";
           }
-          return cleanedText;
         }
 
-        Keys.onReturnPressed: loginFormSumbitHandler()
+        MenuSeparator {
+          visible: serverMenuHistory.count > 0
+          height: serverMenuHistory.count === 0 ? 0 : undefined
+        }
 
-        background: Rectangle {
-          color: "transparent"
+        Repeater {
+          id: serverMenuHistory
+          model: cloudConnection.urls.filter(item => item !== cloudConnection.defaultUrl)
+
+          MenuItem {
+            text: userFriendlyUrl(modelData)
+            height: 48
+            leftPadding: QfTheme.menuItemLeftPadding
+            font: QfTheme.defaultFont
+
+            onClicked: {
+              serverUrlField.text = modelData;
+            }
+          }
         }
       }
 
@@ -169,9 +186,49 @@ Item {
           qfieldCloudStatus.refresh();
         }
       }
+
+      Label {
+        visible: !parent.activeFocus
+        color: !parent.activeFocus ? usernameField.color : "transparent"
+        anchors.fill: parent
+        font: parent.font
+        topPadding: parent.topPadding
+        leftPadding: parent.leftPadding
+        rightPadding: parent.rightPadding
+        bottomPadding: parent.bottomPadding
+        verticalAlignment: Text.AlignVCenter
+        elide: Text.ElideRight
+        text: userFriendlyUrl(serverUrlField.text === "" ? cloudConnection.defaultUrl : serverUrlField.text)
+      }
     }
 
-    TextField {
+    Text {
+      id: cloudIntroLabel
+      Layout.fillWidth: true
+      Layout.bottomMargin: 15
+      text: {
+        if (cloudConnection.status === QfCloudConnection.Disconnected) {
+          if (cloudConnection.url === cloudConnection.defaultUrl) {
+            return qsTr('The easiest way to collaborate and manage your projects across devices!') + (Qt.platform.os !== "ios" ? ' <a href="https://qfield.cloud/">' + qsTr('Learn more about QFieldCloud') + '</a>.' : '');
+          } else {
+            return cloudConnection.serverInformation.whitelabel.siteTitle;
+          }
+        } else {
+          return cloudConnection.serverInformation.whitelabel.siteTitle;
+        }
+      }
+      horizontalAlignment: Text.AlignHCenter
+      font: QfTheme.defaultFont
+      color: QfTheme.secondaryTextColor
+      textFormat: Text.RichText
+      wrapMode: Text.WordWrap
+
+      onLinkActivated: link => {
+        Qt.openUrlExternally(link);
+      }
+    }
+
+    QfTextField {
       id: usernameField
       objectName: "usernameField"
       inputMethodHints: Qt.ImhNoPredictiveText | Qt.ImhNoAutoUppercase | Qt.ImhPreferLowercase
@@ -316,23 +373,6 @@ Item {
       }
     }
 
-    Text {
-      id: cloudIntroLabel
-      Layout.fillWidth: true
-      Layout.topMargin: 10
-      text: qsTr('The easiest way to collaborate and manage your projects across devices!') + (Qt.platform.os !== "ios" ? ' <a href="https://qfield.cloud/">' + qsTr('Learn more about QFieldCloud') + '</a>.' : '')
-      horizontalAlignment: Text.AlignHCenter
-      font: QfTheme.tipFont
-      color: QfTheme.secondaryTextColor
-      textFormat: Text.RichText
-      wrapMode: Text.WordWrap
-      visible: cloudConnection.status === QfCloudConnection.Disconnected
-
-      onLinkActivated: link => {
-        Qt.openUrlExternally(link);
-      }
-    }
-
     Item {
       // spacer item
       Layout.fillWidth: true
@@ -396,13 +436,17 @@ Item {
 
   onVisibleChanged: {
     if (visible) {
+      if (cloudConnection.url === cloudConnection.defaultUrl) {
+        if (serverUrlField.text !== "") {
+          serverUrlField.text = "";
+        }
+      } else {
+        if (serverUrlField.text !== cloudConnection.url) {
+          serverUrlField.text = cloudConnection.url;
+        }
+      }
       usernameField.text = cloudConnection.username;
       passwordField.text = cloudConnection.password;
-      const index = serverUrlComboBox.find(cloudConnection.url);
-      if (index === -1) {
-        serverUrlComboBox.model = serverUrlComboBox.model.concat(cloudConnection.url);
-      }
-      serverUrlComboBox.currentIndex = serverUrlComboBox.find(cloudConnection.url);
     }
   }
 
@@ -425,7 +469,7 @@ Item {
   }
 
   function loginFormSumbitHandler() {
-    if (cloudConnection.status == QfCloudConnection.LoggedIn) {
+    if (cloudConnection.status === QfCloudConnection.LoggedIn) {
       cloudConnection.logout();
     } else {
       cloudConnection.username = usernameField.text;
@@ -442,10 +486,14 @@ Item {
   }
 
   function toggleServerUrlEditing() {
-    if (cloudConnection.url != cloudConnection.defaultUrl) {
+    if (cloudConnection.url !== cloudConnection.defaultUrl) {
       isServerUrlEditingActive = true;
       return;
     }
     isServerUrlEditingActive = !isServerUrlEditingActive;
+  }
+
+  function userFriendlyUrl(rawUrl) {
+    return rawUrl.replace(/^https?:\/\//i, '');
   }
 }
