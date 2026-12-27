@@ -1131,6 +1131,17 @@ Page {
         cloneProjectDialog.isFetchingOwners = false;
       }
     }
+
+    function onLoginFailed(reason) {
+      if (!qfieldCloudScreen.visible) {
+        return;
+      }
+
+      displayToast(reason, 'info', qsTr('Log in'), function () {
+        projectsSwipeView.visible = false;
+        connectionSettings.visible = true;
+      });
+    }
   }
 
   Connections {

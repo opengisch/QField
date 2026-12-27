@@ -5503,8 +5503,12 @@ ApplicationWindow {
       previousStatus = cloudConnection.status;
     }
 
-    onLoginFailed: function (reason) {
-      qfieldCloudStatus.refresh();
+    onLoginFailed: reason => {
+      if (qfieldCloudScreen.visible) {
+        // Handled by the opened item already
+        return;
+      }
+
       displayToast(reason);
     }
 
