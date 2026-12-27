@@ -30,7 +30,11 @@ static QgsVectorLayer *makeLayer( const QString &name, Qgis::WkbType geomType = 
 {
   QgsFields fields;
   fields.append( QgsField( QStringLiteral( "id" ), QMetaType::Type::Int ) );
+#if _QGIS_VERSION_INT >= 40500
+  QgsVectorLayer *layer = QgsMemoryProviderUtils::createMemoryLayer( name, fields, geomType, QgsCoordinateReferenceSystem( QStringLiteral( "EPSG:4326" ) ) ).release();
+#else
   QgsVectorLayer *layer = QgsMemoryProviderUtils::createMemoryLayer( name, fields, geomType, QgsCoordinateReferenceSystem( QStringLiteral( "EPSG:4326" ) ) );
+#endif
   Q_ASSERT( layer && layer->isValid() );
   return layer;
 }

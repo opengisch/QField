@@ -721,7 +721,11 @@ QgsVectorLayer *QfLayerUtils::memoryLayerFromJsonString( const QString &name, co
 
 QgsVectorLayer *QfLayerUtils::createMemoryLayer( const QString &name, const QgsFields &fields, Qgis::WkbType geometryType, const QgsCoordinateReferenceSystem &crs )
 {
+#if _QGIS_VERSION_INT >= 40500
+  QgsVectorLayer *layer = QgsMemoryProviderUtils::createMemoryLayer( name, fields, geometryType, crs ).release();
+#else
   QgsVectorLayer *layer = QgsMemoryProviderUtils::createMemoryLayer( name, fields, geometryType, crs );
+#endif
   QQmlEngine::setObjectOwnership( layer, QQmlEngine::CppOwnership );
   QfLayerUtils::setDefaultRenderer( layer );
   return layer;
