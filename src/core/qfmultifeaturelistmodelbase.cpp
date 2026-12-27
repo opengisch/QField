@@ -17,7 +17,6 @@
 
 #include "qffeatureutils.h"
 #include "qflayerutils.h"
-#include "qfmarkupcollection.h"
 #include "qfmultifeaturelistmodel.h"
 #include "qfmultifeaturelistmodelbase.h"
 
@@ -132,7 +131,11 @@ void QfMultiFeatureListModelBase::appendFeatures( const QList<QfIdentifyTool::Id
       const QString representativeLayerKey = QStringLiteral( "%1:%2" ).arg( layer->id(), result.representationalLayerName );
       if ( !mRepresentationalLayers.contains( representativeLayerKey ) )
       {
+#if _QGIS_VERSION_INT >= 40500
+        representationalLayer = QgsMemoryProviderUtils::createMemoryLayer( result.representationalLayerName, result.feature.fields(), result.feature.geometry().wkbType(), layer->crs() ).release();
+#else
         representationalLayer = QgsMemoryProviderUtils::createMemoryLayer( result.representationalLayerName, result.feature.fields(), result.feature.geometry().wkbType(), layer->crs() );
+#endif
         representationalLayer->setReadOnly( true );
         mRepresentationalLayers[representativeLayerKey] = representationalLayer;
       }
@@ -153,7 +156,11 @@ void QfMultiFeatureListModelBase::appendFeatures( const QList<QfIdentifyTool::Id
       const QString representativeLayerKey = QStringLiteral( "%1:%2" ).arg( layer->id(), result.representationalLayerName );
       if ( !mRepresentationalLayers.contains( representativeLayerKey ) )
       {
+#if _QGIS_VERSION_INT >= 40500
+        representationalLayer = QgsMemoryProviderUtils::createMemoryLayer( result.representationalLayerName, result.feature.fields(), result.feature.geometry().wkbType(), layer->crs() ).release();
+#else
         representationalLayer = QgsMemoryProviderUtils::createMemoryLayer( result.representationalLayerName, result.feature.fields(), result.feature.geometry().wkbType(), layer->crs() );
+#endif
         representationalLayer->setReadOnly( true );
 
         const int nameIndex = result.feature.fields().lookupField( QStringLiteral( "name" ) );
