@@ -133,22 +133,29 @@ Item {
         anchors.verticalCenter: serverUrlField.verticalCenter
 
         onClicked: {
+          serverMenu.handleActiveFocus = serverUrlField.activeFocus;
           serverMenu.popup(0, 0);
         }
       }
 
       QfMenu {
         id: serverMenu
+
+        property bool handleActiveFocus: false
+
         width: serverUrlField.width
 
         MenuItem {
-          text: userFriendlyUrl(cloudConnection.defaultUrl) + ' (' + qsTr("default") + ')'
+          text: userFriendlyUrl(cloudConnection.defaultUrl)
           height: 48
           leftPadding: QfTheme.menuItemLeftPadding
           font: QfTheme.defaultFont
 
           onClicked: {
             serverUrlField.text = "";
+            if (serverMenu.handleActiveFocus) {
+              usernameField.forceActiveFocus();
+            }
           }
         }
 
@@ -169,6 +176,9 @@ Item {
 
             onClicked: {
               serverUrlField.text = modelData;
+              if (serverMenu.handleActiveFocus) {
+                usernameField.forceActiveFocus();
+              }
             }
           }
         }
@@ -215,9 +225,9 @@ Item {
           }
         } else {
           if (cloudConnection.url === cloudConnection.defaultUrl) {
-            return cloudConnection.url;
+            return userFriendlyUrl(cloudConnection.url);
           } else {
-            return cloudConnection.serverInformation.whitelabel.siteTitle + '<br>' + cloudConnection.url;
+            return cloudConnection.serverInformation.whitelabel.siteTitle + '<br>' + userFriendlyUrl(cloudConnection.url);
           }
         }
       }
@@ -498,6 +508,6 @@ Item {
   }
 
   function userFriendlyUrl(rawUrl) {
-    return rawUrl.replace(/^https?:\/\//i, '');
+    return rawUrl.replace(/^https?:\/\//i, '') + (rawUrl === cloudConnection.defaultUrl ? ' (' + qsTr("default") + ')' : '');
   }
 }
