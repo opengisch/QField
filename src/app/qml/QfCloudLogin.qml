@@ -40,10 +40,12 @@ Item {
       property string defaultLogo: "qrc:/images/qfieldcloud_logo.svg"
 
       Layout.alignment: Qt.AlignVCenter | Qt.AlignHCenter
+      Layout.topMargin: 10
       Layout.maximumWidth: 210
       Layout.maximumHeight: 185
       fillMode: Image.PreserveAspectFit
       smooth: true
+      mipmap: true
       source: cloudConnection.url !== cloudConnection.defaultUrl && cloudConnection.serverInformation.whitelabel.logoMain !== '' ? cloudConnection.serverInformation.whitelabel.logoMain : defaultLogo
 
       onStatusChanged: {
