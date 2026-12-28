@@ -229,6 +229,14 @@ TestCase {
     compare(textArea.text, "THIRD_VALUE");
   }
 
+  function test_02_textEdit() {
+    const numbers = [0.001, 1e-7, 1.5e-7, 1.234567891234e-7, 1.23456789e-10];
+    for (const number of numbers) {
+      const displayed = textEdit.parseNumberToLocaleString(number, -1, true);
+      compare(textEdit.parseValueToNumber(displayed), number);
+    }
+  }
+
   /**
    * Test case for range widget
    *
@@ -307,16 +315,41 @@ TestCase {
     const textField = range.children[0].item.children[1];
 
     textField.text = "20";
+    textField.textEdited();
     textField.commitValue();
     compare(range.value, 50);
 
     textField.text = "999";
+    textField.textEdited();
     textField.commitValue();
     compare(range.value, 250);
 
     textField.text = "150";
+    textField.textEdited();
     textField.commitValue();
     compare(range.value, 150);
+
+    isEditing = false;
+  }
+
+  function test_02_range_focus() {
+    range.config = {};
+    range.value = 414000.123456789;
+    isEditing = true;
+    waitForRendering(range);
+
+    const textField = range.children[0].item.children[1];
+
+    textField.forceActiveFocus();
+    verify(textField.activeFocus);
+    textField.focus = false;
+    verify(!textField.activeFocus);
+    compare(range.value, 414000.123456789);
+
+    range.value = 0.001;
+    textField.forceActiveFocus();
+    textField.focus = false;
+    compare(range.value, 0.001);
 
     isEditing = false;
   }
