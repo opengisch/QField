@@ -9,6 +9,11 @@ current_pr() {
 		--jq '[.state, .head.sha, .head.repo.full_name] | @tsv'
 }
 
+[[ -n "${S3CFG:-}" ]] || {
+	echo "Not uploading artifacts ..."
+	exit 0
+}
+
 if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
 	[[ "$PR_NUMBER" =~ ^[0-9]+$ ]]
 	expected=$(printf 'open\t%s\t%s' "$PR_HEAD_SHA" "$GITHUB_REPOSITORY")
@@ -18,10 +23,6 @@ if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
 	fi
 fi
 
-[[ -n "${S3CFG:-}" ]] || {
-	echo "S3CMD_CFG is required" >&2
-	exit 1
-}
 umask 077
 printf '%s\n' "$S3CFG" >~/.s3cfg
 trap 'rm -f ~/.s3cfg' EXIT
