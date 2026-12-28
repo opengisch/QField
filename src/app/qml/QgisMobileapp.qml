@@ -5504,12 +5504,11 @@ ApplicationWindow {
     }
 
     onLoginFailed: reason => {
-      if (qfieldCloudScreen.visible) {
-        // Handled by the opened item already
-        return;
-      }
+      qfieldCloudStatus.refresh();
 
-      displayToast(reason);
+      if (!qfieldCloudScreen.visible) {
+        displayToast(reason);
+      }
     }
 
     onIsReachableChanged: {
