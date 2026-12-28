@@ -1135,7 +1135,7 @@ Page {
     }
 
     function onLoginFailed(reason) {
-      if (!qfieldCloudScreen.visible) {
+      if (!qfieldCloudScreen.visible || connectionSettings.visible) {
         return;
       }
 
