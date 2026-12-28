@@ -194,7 +194,7 @@ QfPaneDrawer {
     bottomMargin: mainWindow.sceneBottomMargin
 
     MenuItem {
-      text: qsTr('Toggle Bookmark Selection')
+      text: qsTr('Toggle bookmark selection')
 
       checkable: true
       checked: bookmarkList.multiSelection
@@ -216,7 +216,7 @@ QfPaneDrawer {
     }
 
     MenuItem {
-      text: bookmarkList.multiSelection ? qsTr('Export Selected Bookmark(s)') : qsTr('Export All User Bookmarks')
+      text: bookmarkList.multiSelection ? qsTr('Export selected bookmark(s)') : qsTr('Export all user bookmarks')
       icon.source: QfTheme.getThemeVectorIcon("ic_download_white_24dp")
       enabled: !bookmarkList.multiSelection || (bookmarkList.model && bookmarkList.model.selectedCount > 0)
 
@@ -234,7 +234,7 @@ QfPaneDrawer {
 
     MenuItem {
       id: deleteSelectedBookmarksBtn
-      text: qsTr('Delete Selected Bookmark(s)')
+      text: qsTr('Delete selected bookmark(s)')
       icon.source: QfTheme.getThemeVectorIcon("ic_delete_forever_white_24dp")
       enabled: bookmarkList.multiSelection && bookmarkList.model && bookmarkList.model.selectedCount > 0
 
@@ -263,7 +263,7 @@ QfPaneDrawer {
     bottomMargin: mainWindow.sceneBottomMargin
 
     MenuItem {
-      text: qsTr("Edit Bookmark")
+      text: qsTr("Edit bookmark")
       icon.source: QfTheme.getThemeVectorIcon("ic_edit_attributes_white_24dp")
 
       font: QfTheme.defaultFont
@@ -289,7 +289,7 @@ QfPaneDrawer {
     }
 
     MenuItem {
-      text: qsTr("Copy Bookmark Details")
+      text: qsTr("Copy bookmark details")
       icon.source: QfTheme.getThemeVectorIcon("ic_copy_black_24dp")
 
       font: QfTheme.defaultFont
@@ -310,7 +310,7 @@ QfPaneDrawer {
     }
 
     MenuItem {
-      text: qsTr("Delete Bookmark")
+      text: qsTr("Delete bookmark")
       icon.source: QfTheme.getThemeVectorIcon("ic_delete_forever_white_24dp")
 
       font: QfTheme.defaultFont

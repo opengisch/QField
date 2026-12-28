@@ -4031,7 +4031,7 @@ ApplicationWindow {
     }
 
     MenuItem {
-      text: qsTr("Plugin Manager")
+      text: qsTr("Plugin manager")
 
       font: QfTheme.defaultFont
       icon.source: QfTheme.getThemeVectorIcon("ic_plugin_black_24dp")
@@ -4061,7 +4061,7 @@ ApplicationWindow {
     }
 
     MenuItem {
-      text: qsTr("Message Log")
+      text: qsTr("Message log")
 
       font: QfTheme.defaultFont
       height: 48
@@ -4089,7 +4089,7 @@ ApplicationWindow {
     }
 
     MenuItem {
-      text: qsTr("Lock Screen")
+      text: qsTr("Lock screen")
 
       font: QfTheme.defaultFont
       icon.source: QfTheme.getThemeVectorIcon("ic_lock_black_24dp")
@@ -4335,7 +4335,7 @@ ApplicationWindow {
 
     MenuItem {
       id: addBookmarkItem
-      text: qsTr("Add Bookmark")
+      text: qsTr("Add bookmark")
       icon.source: QfTheme.getThemeVectorIcon("ic_add_bookmark_black_24dp")
       height: 48
       leftPadding: QfTheme.menuItemLeftPadding
@@ -4356,7 +4356,7 @@ ApplicationWindow {
 
     MenuItem {
       id: setDestinationItem
-      text: qsTr("Set as Destination")
+      text: qsTr("Set as destination")
       icon.source: QfTheme.getThemeVectorIcon("ic_navigation_flag_purple_24dp")
       height: 48
       leftPadding: QfTheme.menuItemLeftPadding
@@ -4373,7 +4373,7 @@ ApplicationWindow {
 
     MenuItem {
       id: lockMapRotation
-      text: qsTr("Enable Map Rotation")
+      text: qsTr("Enable map rotation")
       height: 48
       leftPadding: QfTheme.menuItemCheckLeftPadding
       font: QfTheme.defaultFont
@@ -4388,7 +4388,7 @@ ApplicationWindow {
     }
 
     MenuItem {
-      text: qsTr('Lock Screen')
+      text: qsTr('Lock screen')
 
       font: QfTheme.defaultFont
       icon.source: QfTheme.getThemeVectorIcon("ic_lock_black_24dp")
@@ -4447,7 +4447,7 @@ ApplicationWindow {
         }
 
         MenuItem {
-          text: qsTr('Open Feature Form')
+          text: qsTr('Open feature form')
           font: QfTheme.defaultFont
           icon.source: QfTheme.getThemeVectorIcon("ic_baseline-list_white_24dp")
           leftPadding: QfTheme.menuItemLeftPadding
@@ -4461,7 +4461,7 @@ ApplicationWindow {
         }
 
         MenuItem {
-          text: qsTr('Cut Feature')
+          text: qsTr('Cut feature')
           font: QfTheme.defaultFont
           icon.source: QfTheme.getThemeVectorIcon("ic_cut_black_24dp")
           leftPadding: QfTheme.menuItemLeftPadding
@@ -4473,7 +4473,7 @@ ApplicationWindow {
         }
 
         MenuItem {
-          text: qsTr('Copy Feature')
+          text: qsTr('Copy feature')
           font: QfTheme.defaultFont
           icon.source: QfTheme.getThemeVectorIcon("ic_copy_black_24dp")
           leftPadding: QfTheme.menuItemLeftPadding
@@ -4485,7 +4485,7 @@ ApplicationWindow {
         }
 
         MenuItem {
-          text: qsTr('Duplicate Feature')
+          text: qsTr('Duplicate feature')
           font: QfTheme.defaultFont
           enabled: projectInfo.insertRights && !isMarkupCollection
           icon.source: QfTheme.getThemeVectorIcon("ic_duplicate_black_24dp")
@@ -4533,7 +4533,7 @@ ApplicationWindow {
       topMargin: sceneTopMargin
       bottomMargin: sceneBottomMargin
 
-      title: qsTr("Paste Into Layer")
+      title: qsTr("Paste into layer")
       font: QfTheme.defaultFont
 
       icon.source: QfTheme.getThemeVectorIcon("ic_paste_black_24dp")
@@ -4616,7 +4616,7 @@ ApplicationWindow {
     bottomMargin: sceneBottomMargin
 
     MenuItem {
-      text: qsTr("Always Show Precise View")
+      text: qsTr("Always show precise view")
       height: 48
       leftPadding: QfTheme.menuItemCheckLeftPadding
       font: QfTheme.defaultFont
@@ -4636,7 +4636,7 @@ ApplicationWindow {
 
     MenuItem {
       id: cancelNavigationItem
-      text: qsTr("Clear Destination")
+      text: qsTr("Clear destination")
       height: 48
       leftPadding: QfTheme.menuItemIconlessLeftPadding
       font: QfTheme.defaultFont
@@ -4671,7 +4671,7 @@ ApplicationWindow {
 
     MenuItem {
       id: positioningItem
-      text: qsTr("Enable Positioning")
+      text: qsTr("Enable positioning")
       height: 48
       leftPadding: QfTheme.menuItemCheckLeftPadding
       font: QfTheme.defaultFont
@@ -4687,7 +4687,7 @@ ApplicationWindow {
     }
 
     MenuItem {
-      text: qsTr("Enable NTRIP Corrections")
+      text: qsTr("Enable NTRIP corrections")
       visible: positionSource.ntripSettings.isValid && positionSource.deviceCapabilities & QfAbstractGnssReceiver.NtripCorrection
       height: positionSource.ntripSettings.isValid && positionSource.deviceCapabilities & QfAbstractGnssReceiver.NtripCorrection ? 48 : 0
       leftPadding: QfTheme.menuItemCheckLeftPadding
@@ -4716,7 +4716,7 @@ ApplicationWindow {
     }
 
     MenuItem {
-      text: qsTr("Positioning Settings")
+      text: qsTr("Positioning settings")
       height: 48
       leftPadding: QfTheme.menuItemIconlessLeftPadding
       font: QfTheme.defaultFont
@@ -4732,7 +4732,7 @@ ApplicationWindow {
     }
 
     MenuItem {
-      text: qsTr("Show Position Information")
+      text: qsTr("Show position information")
       height: 48
       leftPadding: QfTheme.menuItemCheckLeftPadding
       font: QfTheme.defaultFont
@@ -4748,7 +4748,7 @@ ApplicationWindow {
     }
 
     MenuItem {
-      text: qsTr("Lock Coordinate Cursor to Location")
+      text: qsTr("Lock coordinate cursor to location")
       height: 48
       leftPadding: QfTheme.menuItemCheckLeftPadding
       font: QfTheme.defaultFont
@@ -4766,7 +4766,7 @@ ApplicationWindow {
     }
 
     MenuItem {
-      text: qsTr("Lock Map Canvas to Location")
+      text: qsTr("Lock map canvas to location")
       height: 48
       leftPadding: QfTheme.menuItemCheckLeftPadding
       font: QfTheme.defaultFont
@@ -4784,7 +4784,7 @@ ApplicationWindow {
     }
 
     MenuItem {
-      text: qsTr("Add Bookmark at Location")
+      text: qsTr("Add bookmark at location")
       icon.source: QfTheme.getThemeVectorIcon("ic_add_bookmark_black_24dp")
       height: 48
       leftPadding: QfTheme.menuItemLeftPadding
@@ -4797,7 +4797,7 @@ ApplicationWindow {
     }
 
     MenuItem {
-      text: qsTr("Copy Location Coordinates")
+      text: qsTr("Copy location coordinates")
       height: 48
       leftPadding: QfTheme.menuItemLeftPadding
       font: QfTheme.defaultFont

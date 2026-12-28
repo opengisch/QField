@@ -1285,7 +1285,7 @@ Page {
     bottomMargin: mainWindow.sceneBottomMargin
 
     MenuItem {
-      text: qsTr('Remember All Reusable Values')
+      text: qsTr('Remember all reusable values')
 
       font: QfTheme.defaultFont
       height: 48
@@ -1295,7 +1295,7 @@ Page {
     }
 
     MenuItem {
-      text: qsTr('Forget All Reusable Values')
+      text: qsTr('Forget all reusable values')
 
       font: QfTheme.defaultFont
       height: 48

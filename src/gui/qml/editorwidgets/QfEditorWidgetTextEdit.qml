@@ -141,7 +141,7 @@ QfEditorWidgetBase {
 
     MenuItem {
       id: copyTextItem
-      text: qsTr('Copy Text')
+      text: qsTr('Copy text')
 
       font: QfTheme.defaultFont
       icon.source: QfTheme.getThemeVectorIcon("ic_copy_black_24dp")
@@ -155,7 +155,7 @@ QfEditorWidgetBase {
 
     MenuItem {
       id: pasteTextItem
-      text: qsTr('Paste Text')
+      text: qsTr('Paste text')
 
       font: QfTheme.defaultFont
       icon.source: QfTheme.getThemeVectorIcon("ic_paste_black_24dp")
@@ -176,7 +176,7 @@ QfEditorWidgetBase {
 
     MenuItem {
       id: scanCodeItem
-      text: qsTr('Scan Code')
+      text: qsTr('Scan code')
 
       font: QfTheme.defaultFont
       icon.source: Qfield.hasNfc ? QfTheme.getThemeVectorIcon("ic_qr_nfc_code_black_24dp") : QfTheme.getThemeVectorIcon("ic_qr_code_black_24dp")
