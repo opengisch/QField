@@ -36,17 +36,20 @@ Item {
 
     Image {
       id: logo
+
+      property string defaultLogo: "qrc:/images/qfieldcloud_logo.svg"
+
       Layout.alignment: Qt.AlignVCenter | Qt.AlignHCenter
       Layout.maximumWidth: 210
-      Layout.maximumHeight: 210
+      Layout.maximumHeight: 185
       fillMode: Image.PreserveAspectFit
       smooth: true
-      source: cloudConnection.url !== cloudConnection.defaultUrl && cloudConnection.serverInformation.whitelabel.logoMain !== '' ? cloudConnection.serverInformation.whitelabel.logoMain : "qrc:/images/qfieldcloud_logo.svg"
+      source: cloudConnection.url !== cloudConnection.defaultUrl && cloudConnection.serverInformation.whitelabel.logoMain !== '' ? cloudConnection.serverInformation.whitelabel.logoMain : defaultLogo
 
       onStatusChanged: {
         // In case the whitelabel logo fails to load, revert to the default QFieldCloud logo
         if (status == Image.Error) {
-          source = "qrc:/images/qfieldcloud_logo.svg";
+          source = defaultLogo;
         }
       }
 
