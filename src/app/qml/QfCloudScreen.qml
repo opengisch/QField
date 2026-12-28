@@ -836,7 +836,7 @@ Page {
       height: visible ? 48 : 0
       leftPadding: QfTheme.menuItemLeftPadding
 
-      text: qsTr("Open Project")
+      text: qsTr("Open project")
       onTriggered: {
         if (projectActions.projectLocalPath != '') {
           qfieldCloudScreen.visible = false;
@@ -909,7 +909,7 @@ Page {
       height: visible ? 48 : 0
       leftPadding: QfTheme.menuItemLeftPadding
 
-      text: qsTr("Clone Project")
+      text: qsTr("Clone project")
       onTriggered: {
         cloneProjectDialog.sourceProjectId = projectActions.projectId;
         cloneProjectName.text = projectActions.projectName;
@@ -925,7 +925,7 @@ Page {
       height: visible ? 48 : 0
       leftPadding: QfTheme.menuItemLeftPadding
 
-      text: qsTr("Remove Stored Project")
+      text: qsTr("Remove stored project")
       onTriggered: {
         confirmRemoveDialog.open();
       }
@@ -943,7 +943,7 @@ Page {
       height: visible ? 48 : 0
       leftPadding: QfTheme.menuItemLeftPadding
 
-      text: qsTr("View Project Details")
+      text: qsTr("View project details")
       onTriggered: {
         projectDetails.cloudProject = cloudProjectsModel.findProject(projectActions.projectId);
         projectsSwipeView.currentIndex = 1;
@@ -957,7 +957,7 @@ Page {
       height: visible ? 48 : 0
       leftPadding: QfTheme.menuItemLeftPadding
 
-      text: qsTr("View Project Folder")
+      text: qsTr("View project folder")
       onTriggered: {
         qfieldCloudScreen.viewProjectFolder(projectActions.projectLocalPath);
       }

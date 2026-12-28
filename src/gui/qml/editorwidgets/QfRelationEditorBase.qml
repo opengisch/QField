@@ -287,7 +287,7 @@ QfEditorWidgetBase {
       leftPadding: QfTheme.menuItemLeftPadding
       icon.source: QfTheme.getThemeVectorIcon("ic_edit_attributes_white_24dp")
 
-      text: qsTr("Open Form")
+      text: qsTr("Open form")
       onTriggered: {
         showViewFeaturePopup(nmRelationId ? childMenu.entryNmReferencedFeature : childMenu.entryReferencingFeature);
       }
@@ -302,7 +302,7 @@ QfEditorWidgetBase {
       leftPadding: QfTheme.menuItemLeftPadding
       icon.source: QfTheme.getThemeVectorIcon("ic_copy_black_24dp")
 
-      text: qsTr("Copy Feature Attributes")
+      text: qsTr("Copy feature attributes")
       onTriggered: {
         clipboardManager.copyFeatureToClipboard(childMenu.entryReferencingFeature, true);
       }
@@ -319,7 +319,7 @@ QfEditorWidgetBase {
       leftPadding: QfTheme.menuItemLeftPadding
       icon.source: QfTheme.getThemeVectorIcon("ic_print_black_24dp")
 
-      text: qsTr("Print Atlas Feature to PDF")
+      text: qsTr("Print atlas feature to PDF")
       onTriggered: {
         childMenu.close();
         showAtlasMenu();
@@ -337,7 +337,7 @@ QfEditorWidgetBase {
       leftPadding: QfTheme.menuItemLeftPadding
       icon.source: QfTheme.getThemeVectorIcon("ic_delete_forever_white_24dp")
 
-      text: qsTr("Delete Feature")
+      text: qsTr("Delete feature")
       onTriggered: {
         deleteDialog.referencingFeatureId = childMenu.entryReferencingFeature.id;
         deleteDialog.referencingFeatureDisplayMessage = childMenu.entryDisplayString;
