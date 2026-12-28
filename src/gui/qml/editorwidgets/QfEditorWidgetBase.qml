@@ -71,8 +71,10 @@ Item {
       return '';
     }
 
-    const numberParts = parsedNumber.toString().split(".");
-    const numberPrecision = numberParts.length > 1 ? numberParts[1].length : 0;
+    const numberParts = parsedNumber.toString().split("e");
+    const mantissaParts = numberParts[0].split(".");
+    const mantissaPrecision = mantissaParts.length > 1 ? mantissaParts[1].length : 0;
+    const numberPrecision = Math.max(0, mantissaPrecision - (numberParts.length > 1 ? parseInt(numberParts[1]) : 0));
     let loc = Qt.locale();
     if (omitGroupSeparator) {
       loc.numberOptions = Locale.OmitGroupSeparator;

@@ -72,6 +72,9 @@ QfEditorWidgetBase {
 
       QfTextField {
         id: textField
+
+        property bool userEdited: false
+
         leftPadding: isEnabled || (!isEditable && isEditing) ? 10 : 0
         width: parent.width - decreaseButton.width - increaseButton.width - parent.spacing * 2
         visible: isEditing
@@ -89,6 +92,7 @@ QfEditorWidgetBase {
         background.visible: isEnabled || (!isEditable && isEditing)
 
         onTextEdited: {
+          userEdited = true;
           if (text === "") {
             if (!isNull) {
               valueChangeRequested(text, true);
@@ -117,6 +121,10 @@ QfEditorWidgetBase {
         onEditingFinished: commitValue()
 
         function commitValue() {
+          if (!userEdited) {
+            return;
+          }
+          userEdited = false;
           if (text !== "") {
             const parsedValue = parseValueToNumber(text);
             if (!isNaN(parsedValue)) {
