@@ -29,8 +29,8 @@ Item {
 
   ColumnLayout {
     id: connectionSettings
-    x: 10
-    width: parent.width - 20
+    anchors.horizontalCenter: parent.horizontalCenter
+    width: Math.min(410, parent.width - 20)
     spacing: 10
     visible: !qfieldCloudLogin.isRegistrationVisible && !qfieldCloudLogin.isPasswordResetVisible
 
@@ -203,7 +203,7 @@ Item {
     }
 
     Text {
-      id: cloudIntroLabel
+      id: serverInfoLabel
       Layout.fillWidth: true
       Layout.bottomMargin: 15
       text: {
@@ -214,7 +214,11 @@ Item {
             return cloudConnection.serverInformation.whitelabel.siteTitle;
           }
         } else {
-          return cloudConnection.serverInformation.whitelabel.siteTitle;
+          if (cloudConnection.url === cloudConnection.defaultUrl) {
+            return cloudConnection.url;
+          } else {
+            return cloudConnection.serverInformation.whitelabel.siteTitle + '<br>' + cloudConnection.url;
+          }
         }
       }
       horizontalAlignment: Text.AlignHCenter
