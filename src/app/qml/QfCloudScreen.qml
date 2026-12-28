@@ -107,6 +107,7 @@ Page {
         Layout.margins: 10
         Layout.preferredWidth: 48
         Layout.preferredHeight: 48
+        visible: !connectionSettings.visible
         radius: width / 2
         color: QfTheme.controlBackgroundAlternateColor
 

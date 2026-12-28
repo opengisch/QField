@@ -104,6 +104,7 @@ Popup {
         id: cloudAvatarRect
         Layout.alignment: Qt.AlignHCenter | Qt.AlignVCenter
         Layout.margins: 10
+        visible: !connectionSettings.visible
         width: 48
         height: 48
         radius: width / 2
@@ -884,6 +885,8 @@ Popup {
             id: connectionSettings
             Layout.fillWidth: true
             Layout.fillHeight: true
+            Layout.margins: 0
+            Layout.topMargin: connectionInformation.visible ? 10 : connectionInformation.childrenRect.height
             spacing: 2
 
             visible: (cloudProjectsModel.currentProjectId || popup.pendingAction != "") && cloudConnection.status !== QfCloudConnection.LoggedIn
