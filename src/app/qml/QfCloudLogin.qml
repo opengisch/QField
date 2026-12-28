@@ -41,7 +41,7 @@ Item {
       Layout.maximumHeight: 210
       fillMode: Image.PreserveAspectFit
       smooth: true
-      source: cloudConnection.url != cloudConnection.defaultUrl && cloudConnection.serverInformation.whitelabel.logoMain !== '' ? cloudConnection.serverInformation.whitelabel.logoMain : "qrc:/images/qfieldcloud_logo.svg"
+      source: cloudConnection.url !== cloudConnection.defaultUrl && cloudConnection.serverInformation.whitelabel.logoMain !== '' ? cloudConnection.serverInformation.whitelabel.logoMain : "qrc:/images/qfieldcloud_logo.svg"
 
       onStatusChanged: {
         // In case the whitelabel logo fails to load, revert to the default QFieldCloud logo
@@ -191,8 +191,10 @@ Item {
         running: false
 
         onTriggered: {
-          cloudConnection.url = serverUrlField.text !== '' && prefixUrlWithProtocol(serverUrlField.text) !== cloudConnection.defaultUrl ? prefixUrlWithProtocol(serverUrlField.text) : cloudConnection.defaultUrl;
+          cloudConnection.url = currentServerUrl();
           cloudConnection.getServerInformation();
+          loginFeedbackLabel.visible = false;
+          loginFeedbackLabel.text = '';
           qfieldCloudStatus.refresh();
         }
       }
@@ -488,14 +490,14 @@ Item {
     } else {
       cloudConnection.username = usernameField.text;
       cloudConnection.provider = "";
-      cloudConnection.url = serverUrlField.text !== '' && prefixUrlWithProtocol(serverUrlField.text) !== cloudConnection.defaultUrl ? prefixUrlWithProtocol(serverUrlField.text) : cloudConnection.defaultUrl;
+      cloudConnection.url = currentServerUrl();
       cloudConnection.login(passwordField.text);
     }
   }
 
   function loginFormSubmitProvider(provider) {
     cloudConnection.provider = provider;
-    cloudConnection.url = serverUrlField.text !== '' && prefixUrlWithProtocol(serverUrlField.text) !== cloudConnection.defaultUrl ? prefixUrlWithProtocol(serverUrlField.text) : cloudConnection.defaultUrl;
+    cloudConnection.url = currentServerUrl();
     cloudConnection.login();
   }
 
@@ -505,6 +507,10 @@ Item {
       return;
     }
     isServerUrlEditingActive = !isServerUrlEditingActive;
+  }
+
+  function currentServerUrl() {
+    return serverUrlField.text !== '' && prefixUrlWithProtocol(serverUrlField.text) !== cloudConnection.defaultUrl ? prefixUrlWithProtocol(serverUrlField.text) : cloudConnection.defaultUrl;
   }
 
   function userFriendlyUrl(rawUrl) {
