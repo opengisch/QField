@@ -34,7 +34,7 @@ Page {
     showBackButton: true
     showApplyButton: false
     showCancelButton: false
-    showMenuButton: localFilesModel.inSelectionMode
+    showMenuButton: table.model.currentPath !== 'root'
     backAsCancel: localFilesModel.inSelectionMode
 
     topMargin: mainWindow.sceneTopMargin
@@ -112,6 +112,7 @@ Page {
           onInSelectionModeChanged: {
             if (!inSelectionMode) {
               table.selectedList = [];
+              table.updateSelectedItemsActions();
             }
           }
         }
@@ -412,6 +413,7 @@ Page {
             table.selectedItemsWebDavConfigured = false;
             table.selectedItemsUploadableToCloud = false;
             table.selectedItemsDeletable = false;
+            table.selectedItemsCompressible = false;
             return;
           }
           table.selectedItemsWebDavConfigured = true;
@@ -954,17 +956,35 @@ Page {
     QfMenu {
       id: selectionMenu
       x: parent.width - width - 8
-      paddingMultiplier: 2
 
       MenuItem {
-        id: selectAllFiles
+        id: toggleFileSelection
+
+        checkable: true
+        checked: localFilesModel.inSelectionMode
 
         font: QfTheme.defaultFont
         width: parent.width
         height: 48
-        leftPadding: QfTheme.menuItemLeftPadding
+        leftPadding: QfTheme.menuItemCheckLeftPadding
 
-        text: qsTr("Select all")
+        text: qsTr("Toggle file selection")
+        onTriggered: {
+          localFilesModel.inSelectionMode = !localFilesModel.inSelectionMode;
+        }
+      }
+
+      MenuItem {
+        id: selectAllFiles
+
+        enabled: localFilesModel.inSelectionMode
+
+        font: QfTheme.defaultFont
+        width: parent.width
+        height: 48
+        leftPadding: QfTheme.menuItemIconlessLeftPadding
+
+        text: qsTr("Select all files")
         onTriggered: {
           table.selectAll();
         }
@@ -986,7 +1006,7 @@ Page {
         font: QfTheme.defaultFont
         width: parent.width
         height: enabled ? 48 : 0
-        leftPadding: QfTheme.menuItemLeftPadding
+        leftPadding: QfTheme.menuItemIconlessLeftPadding
 
         text: qsTr("Upload file(s) to WebDAV")
         onTriggered: {
@@ -1010,7 +1030,7 @@ Page {
         font: QfTheme.defaultFont
         width: parent.width
         height: enabled ? 48 : 0
-        leftPadding: QfTheme.menuItemLeftPadding
+        leftPadding: QfTheme.menuItemIconlessLeftPadding
 
         text: qsTr("Upload file(s) to QFieldCloud")
         onTriggered: {
@@ -1034,7 +1054,7 @@ Page {
         font: QfTheme.defaultFont
         width: parent.width
         height: enabled ? 48 : 0
-        leftPadding: QfTheme.menuItemLeftPadding
+        leftPadding: QfTheme.menuItemIconlessLeftPadding
 
         text: qsTr("Send compressed file(s) to...")
         onTriggered: {
@@ -1058,7 +1078,7 @@ Page {
         font: QfTheme.defaultFont
         width: parent.width
         height: enabled ? 48 : 0
-        leftPadding: QfTheme.menuItemLeftPadding
+        leftPadding: QfTheme.menuItemIconlessLeftPadding
 
         text: qsTr("Delete file(s)")
         onTriggered: {

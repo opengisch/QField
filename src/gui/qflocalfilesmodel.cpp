@@ -247,6 +247,8 @@ void QfLocalFilesModel::moveUp()
 
 void QfLocalFilesModel::reloadModel()
 {
+  setInSelectionMode( false );
+
   beginResetModel();
   mItems.clear();
 
@@ -460,12 +462,26 @@ QfLocalFileItem QfLocalFilesModel::get( int index ) const
   return mItems[index];
 }
 
-bool QfLocalFilesModel::inSelectionMode()
+void QfLocalFilesModel::setInSelectionMode( bool inSelectionMode )
 {
-  if ( currentTitle() == tr( "Home" ) )
-    return false;
+  if ( mInSelectionMode == inSelectionMode )
+  {
+    return;
+  }
 
-  return std::any_of( mItems.begin(), mItems.end(), []( const QfLocalFileItem &item ) { return item.checked(); } );
+  if ( !inSelectionMode )
+  {
+    clearSelection();
+    return;
+  }
+
+  if ( currentPath() == QLatin1String( "root" ) )
+  {
+    return;
+  }
+
+  mInSelectionMode = true;
+  emit inSelectionModeChanged();
 }
 
 int QfLocalFilesModel::selectedCount() const
@@ -487,7 +503,6 @@ void QfLocalFilesModel::setChecked( const int &mIdx, const bool &checked )
     return;
   }
 
-  const bool hadSelection = inSelectionMode();
   if ( mItems[mIdx].checked() != checked )
   {
     mItems[mIdx].setChecked( checked );
@@ -495,9 +510,10 @@ void QfLocalFilesModel::setChecked( const int &mIdx, const bool &checked )
     const QModelIndex changedIndex = index( mIdx, 0, QModelIndex() );
     emit dataChanged( changedIndex, changedIndex, { ItemCheckedRole } );
 
-    const bool hasSelection = inSelectionMode();
-    if ( hadSelection != hasSelection )
+    const bool hasSelection = selectedCount() > 0;
+    if ( mInSelectionMode != hasSelection )
     {
+      mInSelectionMode = hasSelection;
       emit inSelectionModeChanged();
     }
     emit selectionDetailsChanged();
@@ -511,15 +527,15 @@ void QfLocalFilesModel::selectAll()
     return;
   }
 
-  const bool hadSelection = inSelectionMode();
   for ( QfLocalFileItem &item : mItems )
   {
     item.setChecked( true );
   }
   emit dataChanged( index( 0, 0, QModelIndex() ), index( static_cast<int>( mItems.size() ) - 1, 0, QModelIndex() ), { ItemCheckedRole } );
 
-  if ( hadSelection != inSelectionMode() )
+  if ( !mInSelectionMode )
   {
+    mInSelectionMode = true;
     emit inSelectionModeChanged();
   }
   emit selectionDetailsChanged();
@@ -531,6 +547,7 @@ void QfLocalFilesModel::clearSelection()
   {
     item.setChecked( false );
   }
+  mInSelectionMode = false;
   emit inSelectionModeChanged();
   emit selectionDetailsChanged();
   emit dataChanged( index( 0, 0, QModelIndex() ), index( static_cast<int>( mItems.size() ) - 1, 0, QModelIndex() ), { ItemCheckedRole } );

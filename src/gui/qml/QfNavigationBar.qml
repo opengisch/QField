@@ -511,7 +511,7 @@ Rectangle {
     bottomMargin: mainWindow.sceneBottomMargin
 
     MenuItem {
-      text: qsTr('Toggle Feature Selection')
+      text: qsTr('Toggle feature selection')
 
       checkable: true
       checked: toolBar.multiSelection
@@ -526,7 +526,7 @@ Rectangle {
     }
 
     MenuItem {
-      text: qsTr('Select All Features')
+      text: qsTr('Select all features')
       enabled: toolBar.multiSelection && toolBar.model
 
       font: QfTheme.defaultFont
@@ -541,7 +541,7 @@ Rectangle {
     }
 
     MenuItem {
-      text: qsTr('Print Atlas Feature(s) to PDF')
+      text: qsTr('Print atlas feature(s) to PDF')
       icon.source: QfTheme.getThemeVectorIcon("ic_print_black_24dp")
       enabled: toolBar.model && toolBar.model.selectedCount > 0 && QfLayerUtils.isAtlasCoverageLayer(toolBar.model.selectedLayer)
       visible: !editButton.isMarkupItem
@@ -565,7 +565,7 @@ Rectangle {
 
     MenuItem {
       id: mergeSelectedFeaturesBtn
-      text: qsTr('Merge Selected Features')
+      text: qsTr('Merge selected features')
       visible: !editButton.isMarkupItem
       height: !editButton.isMarkupItem ? 48 : 0
       icon.source: QfTheme.getThemeVectorIcon("ic_merge_features_white_24dp")
@@ -579,7 +579,7 @@ Rectangle {
 
     MenuItem {
       id: moveSelectedFeaturesBtn
-      text: qsTr('Move Selected Feature(s)')
+      text: qsTr('Move selected feature(s)')
       height: 48
       icon.source: QfTheme.getThemeVectorIcon("ic_move_white_24dp")
       enabled: editButton.isEditable && toolBar.model && toolBar.model.canMoveSelection
@@ -592,7 +592,7 @@ Rectangle {
 
     MenuItem {
       id: duplicateSelectedFeaturesBtn
-      text: qsTr('Duplicate Selected Feature(s)')
+      text: qsTr('Duplicate selected feature(s)')
       height: 48
       icon.source: QfTheme.getThemeVectorIcon("ic_duplicate_black_24dp")
       enabled: editButton.isInsertable && toolBar.model && toolBar.model.canDuplicateSelection
@@ -605,7 +605,7 @@ Rectangle {
 
     MenuItem {
       id: deleteSelectedFeaturesBtn
-      text: qsTr('Delete Selected Feature(s)')
+      text: qsTr('Delete selected feature(s)')
       icon.source: QfTheme.getThemeVectorIcon("ic_delete_forever_white_24dp")
       enabled: editButton.isEditable && toolBar.model && toolBar.model.canDeleteSelection
       visible: enabled
@@ -626,7 +626,7 @@ Rectangle {
 
     MenuItem {
       id: processingSelectedFeaturesBtn
-      text: qsTr('Process Selected Feature(s)')
+      text: qsTr('Process selected feature(s)')
       visible: !editButton.isMarkupItem
       height: !editButton.isMarkupItem ? 48 : 0
       icon.source: QfTheme.getThemeVectorIcon("ic_processing_black_24dp")
@@ -751,7 +751,7 @@ Rectangle {
     }
 
     MenuItem {
-      text: qsTr('Zoom to Feature')
+      text: qsTr('Zoom to feature')
       icon.source: QfTheme.getThemeVectorIcon("ic_fullscreen_white_24dp")
 
       font: QfTheme.defaultFont
@@ -762,7 +762,7 @@ Rectangle {
     }
 
     MenuItem {
-      text: qsTr('Auto-Zoom to Feature')
+      text: qsTr('Auto-zoom to feature')
 
       font: QfTheme.defaultFont
       height: 48
@@ -782,7 +782,7 @@ Rectangle {
 
     MenuItem {
       id: processFeatureButton
-      text: qsTr('Process Feature')
+      text: qsTr('Process feature')
       icon.source: QfTheme.getThemeVectorIcon("ic_processing_black_24dp")
       enabled: ((editButton.isEditable || editButton.isCreatedCloudFeature) && !editButton.isMarkupItem && (!selection.focusedLayer || !featureForm.model.featureModel.geometryEditingLocked))
       visible: enabled
@@ -796,7 +796,7 @@ Rectangle {
 
     MenuItem {
       id: moveFeatureBtn
-      text: qsTr('Move Feature')
+      text: qsTr('Move feature')
       icon.source: QfTheme.getThemeVectorIcon("ic_move_white_24dp")
       enabled: ((editButton.isEditable || editButton.isCreatedCloudFeature) && (!selection.focusedLayer || !featureForm.model.featureModel.geometryEditingLocked))
       visible: enabled
@@ -810,7 +810,7 @@ Rectangle {
 
     MenuItem {
       id: duplicateFeatureBtn
-      text: qsTr('Duplicate Feature')
+      text: qsTr('Duplicate feature')
       icon.source: QfTheme.getThemeVectorIcon("ic_duplicate_black_24dp")
       enabled: (editButton.isInsertable && (!selection.focusedLayer || (!selection.focusedLayer.readOnly && !featureForm.model.featureModel.featureAdditionLocked)))
       visible: enabled
@@ -824,7 +824,7 @@ Rectangle {
 
     MenuItem {
       id: rotateFeatureBtn
-      text: qsTr('Rotate Feature')
+      text: qsTr('Rotate feature')
       icon.source: QfTheme.getThemeVectorIcon("ic_rotate_white_24dp")
       // allow only rotation for line or polygon or multipoint
       property bool isGeometryCompatible: {
@@ -851,7 +851,7 @@ Rectangle {
 
     MenuItem {
       id: transferFeatureAttributesBtn
-      text: qsTr('Update Attributes from Feature')
+      text: qsTr('Update attributes from feature')
       icon.source: QfTheme.getThemeVectorIcon("ic_transfer_into_black_24dp")
       enabled: (editButton.isInsertable && !editButton.isMarkupItem && (!selection.focusedLayer || !featureForm.model.featureModel.attributeEditingLocked))
       visible: enabled
@@ -865,7 +865,7 @@ Rectangle {
 
     MenuItem {
       id: deleteFeatureBtn
-      text: qsTr('Delete Feature')
+      text: qsTr('Delete feature')
       icon.source: QfTheme.getThemeVectorIcon("ic_delete_forever_white_24dp")
       enabled: ((editButton.isEditable || editButton.isCreatedCloudFeature) && (!selection.focusedLayer || !featureForm.model.featureModel.featureDeletionLocked))
       visible: enabled
