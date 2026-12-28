@@ -703,7 +703,12 @@ void QfCloudConnection::login( const QString &password )
   }
   else
   {
-    if ( mToken.isEmpty() && password.isEmpty() )
+    if ( mToken.isEmpty() && mUsername.isEmpty() )
+    {
+      emit loginFailed( tr( "Username missing" ) );
+      return;
+    }
+    else if ( mToken.isEmpty() && password.isEmpty() )
     {
       emit loginFailed( tr( "Password missing" ) );
       return;
