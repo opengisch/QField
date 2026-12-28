@@ -61,40 +61,6 @@ Item {
       }
     }
 
-    Text {
-      id: loginFeedbackLabel
-      objectName: "loginFeedbackLabel"
-      Layout.fillWidth: true
-      Layout.bottomMargin: 10
-      visible: false
-      text: qsTr("Failed to sign in")
-      horizontalAlignment: Text.AlignHCenter
-      font: QfTheme.defaultFont
-      color: QfTheme.errorColor
-      wrapMode: Text.Wrap
-
-      Connections {
-        target: cloudConnection
-
-        function onLoginFailed(reason) {
-          if (!qfieldCloudLogin.parent.visible) {
-            return;
-          }
-          loginFeedbackLabel.visible = true;
-          loginFeedbackLabel.text = reason;
-        }
-
-        function onStatusChanged() {
-          if (cloudConnection.status === QfCloudConnection.Connecting) {
-            loginFeedbackLabel.visible = false;
-            loginFeedbackLabel.text = '';
-          } else {
-            loginFeedbackLabel.visible = cloudConnection.status === QfCloudConnection.Disconnected && loginFeedbackLabel.text.length;
-          }
-        }
-      }
-    }
-
     QfTextField {
       id: serverUrlField
       inputMethodHints: Qt.ImhNoPredictiveText | Qt.ImhNoAutoUppercase | Qt.ImhPreferLowercase
@@ -222,7 +188,7 @@ Item {
     Text {
       id: serverInfoLabel
       Layout.fillWidth: true
-      Layout.bottomMargin: 15
+      Layout.bottomMargin: loginFeedbackLabel.visible ? 0 : 15
       text: {
         if (cloudConnection.status === QfCloudConnection.Disconnected) {
           if (cloudConnection.url === cloudConnection.defaultUrl) {
@@ -247,6 +213,19 @@ Item {
       onLinkActivated: link => {
         Qt.openUrlExternally(link);
       }
+    }
+
+    Text {
+      id: loginFeedbackLabel
+      objectName: "loginFeedbackLabel"
+      Layout.fillWidth: true
+      Layout.bottomMargin: 10
+      visible: false
+      horizontalAlignment: Text.AlignHCenter
+      font: QfTheme.defaultFont
+      color: QfTheme.errorColor
+      wrapMode: Text.Wrap
+      text: ""
     }
 
     QfTextField {
@@ -433,9 +412,26 @@ Item {
   Connections {
     target: cloudConnection
 
+    function onLoginFailed(reason) {
+      if (!qfieldCloudLogin.parent.visible) {
+        return;
+      }
+      loginFeedbackLabel.visible = true;
+      loginFeedbackLabel.text = reason;
+    }
+
     function onStatusChanged() {
-      if (cloudConnection.status === QfCloudConnection.LoggedIn) {
+      switch (cloudConnection.status) {
+      case QfCloudConnection.LoggedIn:
         usernameField.text = cloudConnection.username;
+        break;
+      case QfCloudConnection.Connecting:
+        loginFeedbackLabel.visible = false;
+        loginFeedbackLabel.text = '';
+        break;
+      case QfCloudConnection.Disconnected:
+        loginFeedbackLabel.visible = loginFeedbackLabel.text.length > 0;
+        break;
       }
     }
 
