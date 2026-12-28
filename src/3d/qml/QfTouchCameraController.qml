@@ -161,6 +161,12 @@ Item {
   onPitchChanged: updateCameraPosition()
   onDistanceChanged: updateCameraPosition()
 
+  // Without this, buttons over the map ignore the stylus
+  PointHandler {
+    acceptedDevices: PointerDevice.Stylus
+    acceptedButtons: Qt.LeftButton
+  }
+
   TapHandler {
     id: tapHandler
     target: null
@@ -179,7 +185,7 @@ Item {
     target: null
     acceptedButtons: Qt.LeftButton
     grabPermissions: PointerHandler.CanTakeOverFromHandlersOfDifferentType | PointerHandler.ApprovesTakeOverByHandlersOfDifferentType
-    acceptedDevices: PointerDevice.TouchScreen | PointerDevice.Mouse | PointerDevice.TouchPad
+    acceptedDevices: PointerDevice.TouchScreen | PointerDevice.Mouse | PointerDevice.TouchPad | PointerDevice.Stylus
     acceptedModifiers: Qt.NoModifier
     enabled: !root.extentMode
 

@@ -269,6 +269,12 @@ Item {
     }
   }
 
+  // Without this, buttons over the map ignore the stylus
+  PointHandler {
+    acceptedDevices: PointerDevice.Stylus
+    acceptedButtons: Qt.LeftButton | Qt.RightButton
+  }
+
   TapHandler {
     id: stylusTapHandler
     enabled: interactive
