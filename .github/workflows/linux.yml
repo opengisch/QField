@@ -168,7 +168,7 @@ jobs:
           echo "QFieldCloud is ready"
 
       - name: Initialize CodeQL
-        uses: github/codeql-action/init@v4.39.6
+        uses: github/codeql-action/init@v4.39.7
         with:
           languages: 'c-cpp'
           # eventually go for "security-and-quality"
@@ -275,7 +275,7 @@ jobs:
           bundle exec fastlane run sentry_debug_files_upload path:build
 
       - name: Perform CodeQL Analysis
-        uses: github/codeql-action/analyze@v4.39.6
+        uses: github/codeql-action/analyze@v4.39.7
         with:
           category: "/language:c-cpp"
 
