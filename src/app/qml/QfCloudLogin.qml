@@ -12,7 +12,6 @@ Item {
   id: qfieldCloudLogin
 
   property bool hasCredentialsAuthentication: true
-  property bool isServerUrlEditingActive: false
   property bool isVisible: false
   property bool isRegistrationVisible: false
   property real availableHeight: 0
@@ -53,11 +52,6 @@ Item {
         if (status == Image.Error) {
           source = defaultLogo;
         }
-      }
-
-      MouseArea {
-        anchors.fill: parent
-        onDoubleClicked: toggleServerUrlEditing()
       }
     }
 
@@ -500,14 +494,6 @@ Item {
     cloudConnection.provider = provider;
     cloudConnection.url = currentServerUrl();
     cloudConnection.login();
-  }
-
-  function toggleServerUrlEditing() {
-    if (cloudConnection.url !== cloudConnection.defaultUrl) {
-      isServerUrlEditingActive = true;
-      return;
-    }
-    isServerUrlEditingActive = !isServerUrlEditingActive;
   }
 
   function currentServerUrl() {

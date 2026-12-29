@@ -96,7 +96,6 @@ TestCase {
 
     // Reset component state
     qfieldCloudLogin.hasCredentialsAuthentication = true;
-    qfieldCloudLogin.isServerUrlEditingActive = false;
 
     loginFailedSpy.clear();
     availableProvidersChangedSpy.clear();
