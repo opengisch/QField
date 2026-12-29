@@ -93,7 +93,8 @@ QfEditorWidgetBase {
       enabled: isEnabled
 
       onItemSelected: function (index, itemModel) {
-        valueChangeRequested(itemModel !== undefined ? itemModel.key : "", false);
+        const fieldValue = itemModel !== undefined ? listModel.fieldValue(itemModel.key) : "";
+        valueChangeRequested(fieldValue, fieldValue === undefined);
       }
 
       onItemDeselected: function () {
@@ -283,7 +284,8 @@ QfEditorWidgetBase {
                 return;
               }
               listModel.setFilterFixedString('');
-              valueChangeRequested(key, false);
+              const fieldValue = listModel.fieldValue(key);
+              valueChangeRequested(fieldValue, fieldValue === undefined);
               searchFeaturePopup.close();
             }
           }

@@ -162,8 +162,11 @@ TEST_CASE( "ValueMapModelBase" )
     REQUIRE( model.index( 0, 0 ).data( QfValueMapModel::KeyRole ).toString() == QgsValueMapFieldFormatter::NULL_VALUE );
     REQUIRE( model.index( 0, 0 ).data( QfValueMapModel::ValueRole ).toString() == QStringLiteral( "<NULL>" ) );
     REQUIRE( model.keyToIndex( QgsValueMapFieldFormatter::NULL_VALUE ) == 0 );
+    REQUIRE( model.keyToIndex( QVariant() ) == 0 );
     REQUIRE_FALSE( model.keyForValue( QStringLiteral( "<NULL>" ) ).isValid() );
     REQUIRE( model.keyForValue( QStringLiteral( "Yes" ) ).toString() == QStringLiteral( "Y" ) );
+    REQUIRE_FALSE( model.fieldValue( QgsValueMapFieldFormatter::NULL_VALUE ).isValid() );
+    REQUIRE( model.fieldValue( QStringLiteral( "Y" ) ).toString() == QStringLiteral( "Y" ) );
   }
 
   SECTION( "duplicates" )
