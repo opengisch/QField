@@ -19,6 +19,7 @@
 #include "qfvaluemapmodel.h"
 #include "qfvaluemapmodelbase.h"
 #include "qgsvaluemapfieldformatter.h"
+#include "qgsvariantutils.h"
 
 QfValueMapModelBase::QfValueMapModelBase( QObject *parent )
   : QAbstractListModel( parent )
@@ -103,6 +104,15 @@ QHash<int, QByteArray> QfValueMapModelBase::roleNames() const
 
 int QfValueMapModelBase::keyToIndex( const QVariant &key ) const
 {
+  if ( QgsVariantUtils::isNull( key ) )
+  {
+    const int nullIndex = keyToIndex( QgsValueMapFieldFormatter::NULL_VALUE );
+    if ( nullIndex != -1 )
+    {
+      return nullIndex;
+    }
+  }
+
   int i = 0;
   for ( const auto &item : mMap )
   {
@@ -124,8 +134,15 @@ QVariant QfValueMapModelBase::keyForValue( const QString &value ) const
   if ( match != mMap.end() )
     result = match->first;
 
-  if ( result == QgsValueMapFieldFormatter::NULL_VALUE )
-    result = QVariant();
+  return fieldValue( result );
+}
 
-  return result;
+QVariant QfValueMapModelBase::fieldValue( const QVariant &key ) const
+{
+  if ( key == QgsValueMapFieldFormatter::NULL_VALUE )
+  {
+    return QVariant();
+  }
+
+  return key;
 }

@@ -50,6 +50,11 @@ QVariant QfValueMapModel::keyForValue( const QString &value ) const
   return mSourceModel->keyForValue( value );
 }
 
+QVariant QfValueMapModel::fieldValue( const QVariant &key ) const
+{
+  return mSourceModel->fieldValue( key );
+}
+
 bool QfValueMapModel::filterAcceptsRow( int sourceRow, const QModelIndex &sourceParent ) const
 {
   QModelIndex index = sourceModel()->index( sourceRow, 0, sourceParent );
