@@ -18,6 +18,7 @@
 
 #include "qfvaluemapmodel.h"
 #include "qfvaluemapmodelbase.h"
+#include "qgsvaluemapfieldformatter.h"
 
 QfValueMapModel::QfValueMapModel( QObject *parent )
   : QSortFilterProxyModel( parent )
@@ -50,9 +51,9 @@ QVariant QfValueMapModel::keyForValue( const QString &value ) const
   return mSourceModel->keyForValue( value );
 }
 
-QVariant QfValueMapModel::fieldValue( const QVariant &key ) const
+bool QfValueMapModel::isKeyNullValue( const QVariant &key )
 {
-  return mSourceModel->fieldValue( key );
+  return key == QgsValueMapFieldFormatter::NULL_VALUE;
 }
 
 bool QfValueMapModel::filterAcceptsRow( int sourceRow, const QModelIndex &sourceParent ) const
