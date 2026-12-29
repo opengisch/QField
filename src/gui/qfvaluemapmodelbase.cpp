@@ -134,15 +134,8 @@ QVariant QfValueMapModelBase::keyForValue( const QString &value ) const
   if ( match != mMap.end() )
     result = match->first;
 
-  return fieldValue( result );
-}
+  if ( result == QgsValueMapFieldFormatter::NULL_VALUE )
+    result = QVariant();
 
-QVariant QfValueMapModelBase::fieldValue( const QVariant &key ) const
-{
-  if ( key == QgsValueMapFieldFormatter::NULL_VALUE )
-  {
-    return QVariant();
-  }
-
-  return key;
+  return result;
 }

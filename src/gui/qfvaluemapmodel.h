@@ -78,10 +78,9 @@ class QfValueMapModel : public QSortFilterProxyModel
     Q_INVOKABLE QVariant keyForValue( const QString &value ) const;
 
     /**
-     * Returns the value to store in the field for a \a key, which is an invalid QVariant
-     * for the NULL entry and the key itself otherwise.
+     * Returns TRUE if the \a key is the value map's NULL entry.
      */
-    Q_INVOKABLE QVariant fieldValue( const QVariant &key ) const;
+    Q_INVOKABLE static bool isKeyNullValue( const QVariant &key );
 
   protected:
     bool filterAcceptsRow( int sourceRow, const QModelIndex &sourceParent ) const override;

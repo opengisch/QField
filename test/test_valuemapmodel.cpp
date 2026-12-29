@@ -165,8 +165,8 @@ TEST_CASE( "ValueMapModelBase" )
     REQUIRE( model.keyToIndex( QVariant() ) == 0 );
     REQUIRE_FALSE( model.keyForValue( QStringLiteral( "<NULL>" ) ).isValid() );
     REQUIRE( model.keyForValue( QStringLiteral( "Yes" ) ).toString() == QStringLiteral( "Y" ) );
-    REQUIRE_FALSE( model.fieldValue( QgsValueMapFieldFormatter::NULL_VALUE ).isValid() );
-    REQUIRE( model.fieldValue( QStringLiteral( "Y" ) ).toString() == QStringLiteral( "Y" ) );
+    REQUIRE( QfValueMapModel::isKeyNullValue( QgsValueMapFieldFormatter::NULL_VALUE ) );
+    REQUIRE_FALSE( QfValueMapModel::isKeyNullValue( QStringLiteral( "Y" ) ) );
   }
 
   SECTION( "duplicates" )
