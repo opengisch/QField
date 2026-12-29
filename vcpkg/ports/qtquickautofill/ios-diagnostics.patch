@@ -1,18 +1,30 @@
 diff --git a/src/autofillbackend_ios.mm b/src/autofillbackend_ios.mm
-index 06f8f3c..034cea6 100644
+index 06f8f3c..ebc041c 100644
 --- a/src/autofillbackend_ios.mm
 +++ b/src/autofillbackend_ios.mm
+@@ -1,10 +1,10 @@
+ // SPDX-License-Identifier: MIT
+ //
+ // Qt's iOS input object QIOSTextInputResponder (qtbase/src/plugins/platforms/ios/qiostextresponder.mm) implements
+-// UITextInputTraits but never sets textContentType, so iOS Password AutoFill cannot classify Qt Quick fields.
+-// This backend adds a textContentType getter to that class at runtime. It reads Autofill.role of the item that has
+-// focus. QIOSTextInputResponder is a private Qt class: if a Qt version renames it, the hook logs a warning and does
+-// nothing.
++// UITextInputTraits but never sets textContentType or reliable secureTextEntry, so iOS Password AutoFill cannot
++// classify Qt Quick fields. This backend adds textContentType and isSecureTextEntry getters to that class at runtime.
++// They read Autofill.role of the item that has focus. QIOSTextInputResponder is a private Qt class: if a Qt version
++// renames it, the hook logs a warning and does nothing.
+ #import <UIKit/UIKit.h>
+ #import <objc/runtime.h>
+ 
 @@ -12,20 +12,17 @@
  #include "autofillbackend.h"
--
-+
+ 
  #include <QGuiApplication>
 +#include <QMetaEnum>
--
-+
+ 
  namespace {
--
-+
+ 
 -id textContentTypeForFocus(id, SEL)
 +UITextContentType contentTypeForFocus(QObject *focus, AutofillAttached **attached)
  {
@@ -31,11 +43,10 @@ index 06f8f3c..034cea6 100644
      case Autofill::Username: return UITextContentTypeUsername;
      case Autofill::Password: return UITextContentTypePassword;
      case Autofill::NewPassword: return UITextContentTypeNewPassword;
-@@ -36,6 +33,23 @@ id textContentTypeForFocus(id, SEL)
+@@ -36,6 +33,44 @@ id textContentTypeForFocus(id, SEL)
      return nil;
  }
--
-+
+ 
 +void logFocus(const char *event, QObject *focus, AutofillAttached *attached, UITextContentType contentType)
 +{
 +    const char *role = attached ? QMetaEnum::fromType<Autofill::Role>().valueToKey(attached->role()) : nullptr;
@@ -53,13 +64,39 @@ index 06f8f3c..034cea6 100644
 +    return contentType;
 +}
 +
++BOOL isSecureTextEntryForFocus(id, SEL)
++{
++    QObject *focus = QGuiApplication::focusObject();
++    if (!focus) {
++        return NO;
++    }
++    AutofillAttached *attached =
++        qobject_cast<AutofillAttached *>(qmlAttachedPropertiesObject<Autofill>(focus, false));
++    if (!attached) {
++        return NO;
++    }
++    const bool secure =
++        attached->role() == Autofill::Password || attached->role() == Autofill::NewPassword;
++    qInfo("QtQuickAutofill iOS: UIKit isSecureTextEntry query focusClass=%s role=%s secure=%s",
++          focus->metaObject()->className(),
++          attached->role() == Autofill::Password ? "Password" :
++          attached->role() == Autofill::NewPassword ? "NewPassword" : "(other)",
++          secure ? "YES" : "NO");
++    return secure ? YES : NO;
++}
++
  class IosAutofillBackend : public AutofillBackend
  {
  public:
-@@ -51,7 +65,13 @@ public:
+@@ -51,6 +86,17 @@ public:
          if (!class_addMethod(cls, selector, imp, "@@:")) {
              method_setImplementation(class_getInstanceMethod(cls, selector), imp);
          }
++        const SEL secureSelector = @selector(isSecureTextEntry);
++        const IMP secureImp = reinterpret_cast<IMP>(isSecureTextEntryForFocus);
++        if (!class_addMethod(cls, secureSelector, secureImp, "B@:")) {
++            method_setImplementation(class_getInstanceMethod(cls, secureSelector), secureImp);
++        }
 +        QObject::connect(qGuiApp, &QGuiApplication::focusObjectChanged, qGuiApp, [](QObject *focus) {
 +            AutofillAttached *attached = nullptr;
 +            UITextContentType contentType = contentTypeForFocus(focus, &attached);
@@ -68,6 +105,4 @@ index 06f8f3c..034cea6 100644
 +        qInfo("QtQuickAutofill iOS: textContentType hook installed");
          m_available = true;
      }
--
-+
-     bool isAvailable() const override { return m_available; }
+ 

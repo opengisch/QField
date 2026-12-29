@@ -79,7 +79,8 @@ Alternatively, skip the QtQuickAutofill installation and configure QField
 with `-DWITH_QTQUICKAUTOFILL=OFF`. Login remains available without platform
 password autofill.
 
-On iOS, the patched QtQuickAutofill logs focus changes and UIKit
+On iOS, the patched QtQuickAutofill forces password fields to report
+`secureTextEntry` and logs focus changes and UIKit
 `textContentType` queries with the prefix `QtQuickAutofill iOS:`. Capture
 these messages from the device console while testing each login field. They
 include the focused object's class, role, and content type, not field values.
