@@ -704,15 +704,26 @@ void QfProjectInfo::restoreSettings( QString &projectFilePath, QgsProject *proje
 
   const QString mapTheme = settings.value( QStringLiteral( "/qgis/projectInfo/%1/maptheme" ).arg( projectFilePath ), QString() ).toString();
   const QString layerTreeState = settings.value( QStringLiteral( "/qgis/projectInfo/%1/layertreestate" ).arg( projectFilePath ), QString() ).toString();
-  layerTree->setMapTheme( mapTheme );
-  if ( mapTheme.isEmpty() && !layerTreeState.isEmpty() )
+  if ( !mapTheme.isEmpty() )
   {
-    QDomDocument document;
-    document.setContent( layerTreeState );
+    // Restore last picked map theme
+    layerTree->setMapTheme( mapTheme );
+  }
+  else
+  {
+    if ( !layerTreeState.isEmpty() )
+    {
+      // Restore last custom layer tree state
+      QDomDocument document;
+      document.setContent( layerTreeState );
 
-    QgsMapThemeCollection mapCollection( project );
-    mapCollection.readXml( document );
-    mapCollection.applyTheme( QStringLiteral( "::QFieldLayerTreeState" ), layerTree->layerTreeModel()->rootGroup(), layerTree->layerTreeModel() );
+      QgsMapThemeCollection mapCollection( project );
+      mapCollection.readXml( document );
+      mapCollection.applyTheme( QStringLiteral( "::QFieldLayerTreeState" ), layerTree->layerTreeModel()->rootGroup(), layerTree->layerTreeModel() );
+    }
+
+    // Set current map theme based on layer tree state
+    layerTree->updateCurrentMapTheme();
   }
 
   settings.beginGroup( QStringLiteral( "/qgis/projectInfo/%1/layerSnapping" ).arg( projectFilePath ) );
