@@ -40,6 +40,7 @@ Item {
 
       Layout.alignment: Qt.AlignVCenter | Qt.AlignHCenter
       Layout.topMargin: 10
+      Layout.bottomMargin: 10
       Layout.maximumWidth: 210
       Layout.maximumHeight: 185
       fillMode: Image.PreserveAspectFit
@@ -64,26 +65,26 @@ Item {
       font: QfTheme.defaultFont
       rightPadding: serverMenuButton.width + leftPadding
       color: activeFocus ? usernameField.color : "transparent"
-      placeholderText: activeFocus ? qsTr("Server URL (leave empty to use default)") : ''
+      placeholderText: activeFocus ? qsTr("Connect to (leave empty to use default)") : qsTr("Connect to")
 
-      onTextChanged: {
-        let cleanedText = text.replace(/\s+/g, '');
-        if (cleanedText === "") {
-          cleanedText = cloudConnection.defaultUrl;
+      onTextEdited: {
+        let cleanedUrl = currentServerUrl();
+        if (cleanedUrl === "") {
+          cleanedUrl = cloudConnection.defaultUrl;
         }
 
-        if (cleanedText !== cloudConnection.url) {
+        if (cleanedUrl !== cloudConnection.url) {
           applyUrlTimer.restart();
         } else {
           applyUrlTimer.stop();
         }
-
-        return cleanedText;
       }
 
-      onEditingFinished: {
-        if (text === cloudConnection.defaultUrl) {
-          text = "";
+      onActiveFocusChanged: {
+        if (activeFocus && text === cloudConnection.defaultUrl) {
+          text = '';
+        } else if (!activeFocus && text.trim() === "") {
+          text = cloudConnection.defaultUrl;
         }
       }
 
@@ -117,7 +118,10 @@ Item {
           font: QfTheme.defaultFont
 
           onClicked: {
-            serverUrlField.text = "";
+            if (currentServerUrl() !== cloudConnection.defaultUrl) {
+              serverUrlField.text = cloudConnection.defaultUrl;
+              applyUrlTimer.restart();
+            }
             if (serverMenu.handleActiveFocus) {
               usernameField.forceActiveFocus();
             }
@@ -140,7 +144,10 @@ Item {
             font: QfTheme.defaultFont
 
             onClicked: {
-              serverUrlField.text = modelData;
+              if (currentServerUrl() !== modelData) {
+                serverUrlField.text = modelData;
+                applyUrlTimer.restart();
+              }
               if (serverMenu.handleActiveFocus) {
                 usernameField.forceActiveFocus();
               }
@@ -175,7 +182,7 @@ Item {
         bottomPadding: parent.bottomPadding
         verticalAlignment: Text.AlignVCenter
         elide: Text.ElideRight
-        text: userFriendlyUrl(serverUrlField.text === "" ? cloudConnection.defaultUrl : serverUrlField.text)
+        text: userFriendlyUrl(serverUrlField.text)
       }
     }
 
@@ -447,14 +454,8 @@ Item {
 
   onVisibleChanged: {
     if (visible) {
-      if (cloudConnection.url === cloudConnection.defaultUrl) {
-        if (serverUrlField.text !== "") {
-          serverUrlField.text = "";
-        }
-      } else {
-        if (serverUrlField.text !== cloudConnection.url) {
-          serverUrlField.text = cloudConnection.url;
-        }
+      if (serverUrlField.text !== cloudConnection.url) {
+        serverUrlField.text = cloudConnection.url;
       }
       usernameField.text = cloudConnection.username;
       passwordField.text = cloudConnection.password;
@@ -497,7 +498,8 @@ Item {
   }
 
   function currentServerUrl() {
-    return serverUrlField.text !== '' && prefixUrlWithProtocol(serverUrlField.text) !== cloudConnection.defaultUrl ? prefixUrlWithProtocol(serverUrlField.text) : cloudConnection.defaultUrl;
+    const cleanedText = serverUrlField.text.replace(/\s+/g, '');
+    return cleanedText !== '' && prefixUrlWithProtocol(cleanedText) !== cloudConnection.defaultUrl ? prefixUrlWithProtocol(cleanedText) : cloudConnection.defaultUrl;
   }
 
   function userFriendlyUrl(rawUrl) {
