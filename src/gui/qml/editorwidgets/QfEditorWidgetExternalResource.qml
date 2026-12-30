@@ -717,7 +717,7 @@ QfEditorWidgetBase {
           const maximumWidhtHeight = iface.readProjectNumEntry("qfieldsync", "maximumImageWidthHeight", 0);
           const compressionQuality = iface.readProjectNumEntry("qfieldsync", "imageCompressionQuality", -1);
           if (maximumWidhtHeight > 0 || compressionQuality >= 0) {
-            QfFileUtils.restrictImageSize(prefixToRelativePath + filepath, maximumWidhtHeight, compressionQuality);
+            QfFileUtils.applyImageSettings(prefixToRelativePath + filepath, maximumWidhtHeight, compressionQuality);
           }
         }
         valueChangeRequested(filepath, false);
@@ -733,10 +733,12 @@ QfEditorWidgetBase {
     target: __resourceSource
     function onResourceReceived(path) {
       if (path) {
-        const maximumWidhtHeight = iface.readProjectNumEntry("qfieldsync", "maximumImageWidthHeight", 0);
-        const compressionQuality = iface.readProjectNumEntry("qfieldsync", "imageCompressionQuality", -1);
-        if (maximumWidhtHeight > 0 || compressionQuality >= 0) {
-          QfFileUtils.restrictImageSize(prefixToRelativePath + path, maximumWidhtHeight, compressionQuality);
+        if (QfFileUtils.mimeTypeName(prefixToRelativePath + path).startsWith("image/")) {
+          const maximumWidhtHeight = iface.readProjectNumEntry("qfieldsync", "maximumImageWidthHeight", 0);
+          const compressionQuality = iface.readProjectNumEntry("qfieldsync", "imageCompressionQuality", -1);
+          if (maximumWidhtHeight > 0 || compressionQuality >= 0) {
+            QfFileUtils.applyImageSettings(prefixToRelativePath + path, maximumWidhtHeight, compressionQuality);
+          }
         }
         valueChangeRequested(path, false);
       }

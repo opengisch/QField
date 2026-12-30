@@ -157,7 +157,7 @@ TEST_CASE( "FileUtils" )
   }
 
 
-  SECTION( "RestrictImageSize" )
+  SECTION( "ApplyImageSettings" )
   {
     QTemporaryDir tempDir;
     REQUIRE( tempDir.isValid() );
@@ -170,30 +170,41 @@ TEST_CASE( "FileUtils" )
     const QString jpgPath = tempDir.filePath( QStringLiteral( "photo.jpg" ) );
     REQUIRE( QFile::copy( source, jpgPath ) );
 
-    QfFileUtils::restrictImageSize( jpgPath, 0, -1 );
+    QfFileUtils::applyImageSettings( jpgPath, 0, -1 );
     REQUIRE( QfFileUtils::fileChecksum( jpgPath, QCryptographicHash::Md5 ) == QfFileUtils::fileChecksum( source, QCryptographicHash::Md5 ) );
 
-    QfFileUtils::restrictImageSize( jpgPath, 0, 30 );
+    QfFileUtils::applyImageSettings( jpgPath, 0, 30 );
     REQUIRE( QImage( jpgPath ).size() == sourceSize );
     REQUIRE( QFileInfo( jpgPath ).size() < fileSize );
 
     const QString resizedPath = tempDir.filePath( QStringLiteral( "resized.jpg" ) );
     REQUIRE( QFile::copy( source, resizedPath ) );
-    QfFileUtils::restrictImageSize( resizedPath, halfWidthHeight );
+    QfFileUtils::applyImageSettings( resizedPath, halfWidthHeight );
     QSize resizedSize = QImage( resizedPath ).size();
     REQUIRE( std::max( resizedSize.width(), resizedSize.height() ) == halfWidthHeight );
 
     const QString resizedCompressedPath = tempDir.filePath( QStringLiteral( "resized_compressed.jpg" ) );
     REQUIRE( QFile::copy( source, resizedCompressedPath ) );
-    QfFileUtils::restrictImageSize( resizedCompressedPath, halfWidthHeight, 30 );
+    QfFileUtils::applyImageSettings( resizedCompressedPath, halfWidthHeight, 30 );
     REQUIRE( QImage( resizedCompressedPath ).size() == resizedSize );
     REQUIRE( QFileInfo( resizedCompressedPath ).size() < QFileInfo( resizedPath ).size() );
 
-    const QString pngPath = tempDir.filePath( QStringLiteral( "photo.png" ) );
-    REQUIRE( QImage( source ).save( pngPath ) );
-    const QByteArray pngChecksum = QfFileUtils::fileChecksum( pngPath, QCryptographicHash::Md5 );
-    QfFileUtils::restrictImageSize( pngPath, 0, 30 );
-    REQUIRE( QfFileUtils::fileChecksum( pngPath, QCryptographicHash::Md5 ) == pngChecksum );
+    const QString webpPath = tempDir.filePath( QStringLiteral( "photo.webp" ) );
+    REQUIRE( QImage( source ).save( webpPath, nullptr, 90 ) );
+    const qint64 webpFileSize = QFileInfo( webpPath ).size();
+    QfFileUtils::applyImageSettings( webpPath, 0, 30 );
+    REQUIRE( QImage( webpPath ).size() == sourceSize );
+    REQUIRE( QFileInfo( webpPath ).size() < webpFileSize );
+
+    const QString svgPath = tempDir.filePath( QStringLiteral( "drawing.svg" ) );
+    const QByteArray svgContent = QByteArrayLiteral( "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"64\" height=\"64\"><rect width=\"64\" height=\"64\"/></svg>" );
+    QFile svgFile( svgPath );
+    REQUIRE( svgFile.open( QIODevice::WriteOnly ) );
+    svgFile.write( svgContent );
+    svgFile.close();
+    QfFileUtils::applyImageSettings( svgPath, 32, 30 );
+    REQUIRE( svgFile.open( QIODevice::ReadOnly ) );
+    REQUIRE( svgFile.readAll() == svgContent );
   }
 
 

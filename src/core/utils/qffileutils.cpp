@@ -28,6 +28,7 @@
 #include <QFileInfo>
 #include <QImage>
 #include <QImageReader>
+#include <QImageWriter>
 #include <QMimeDatabase>
 #include <QPainter>
 #include <QPainterPath>
@@ -348,27 +349,32 @@ QString QfFileUtils::fileEtag( const QString &fileName, int partSize )
   return QString();
 }
 
-void QfFileUtils::restrictImageSize( const QString &imagePath, int maximumWidthHeight, int compressionQuality )
+void QfFileUtils::applyImageSettings( const QString &imagePath, int maximumSize, int compressionQuality )
 {
   if ( !QFileInfo::exists( imagePath ) )
   {
     return;
   }
 
+  // Saving an image into a format without write support (e.g. svg, gif) empties the file
+  if ( !QImageWriter::supportedImageFormats().contains( QFileInfo( imagePath ).suffix().toLower().toLatin1() ) )
+  {
+    return;
+  }
+
   QVariantMap metadata = QgsExifTools::readTags( imagePath );
   QImage img( imagePath );
-  const QString suffix = QFileInfo( imagePath ).suffix().toLower();
-  const bool resize = maximumWidthHeight > 0 && ( img.width() > maximumWidthHeight || img.height() > maximumWidthHeight );
-  const bool compress = compressionQuality >= 0 && ( suffix == QLatin1String( "jpg" ) || suffix == QLatin1String( "jpeg" ) );
+  const bool resize = maximumSize > 0 && ( img.width() > maximumSize || img.height() > maximumSize );
+  const bool compress = compressionQuality >= 0;
   if ( !img.isNull() && ( resize || compress ) )
   {
     if ( resize )
     {
       img = img.width() > img.height()
-              ? img.scaledToWidth( maximumWidthHeight, Qt::SmoothTransformation )
-              : img.scaledToHeight( maximumWidthHeight, Qt::SmoothTransformation );
+              ? img.scaledToWidth( maximumSize, Qt::SmoothTransformation )
+              : img.scaledToHeight( maximumSize, Qt::SmoothTransformation );
     }
-    img.save( imagePath, nullptr, compress ? compressionQuality : 90 );
+    img.save( imagePath, nullptr, compress ? std::min( compressionQuality, 100 ) : 90 );
 
     for ( const QString &key : metadata.keys() )
     {

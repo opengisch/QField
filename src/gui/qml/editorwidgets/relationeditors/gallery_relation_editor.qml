@@ -230,11 +230,11 @@ QfRelationEditorBase {
     target: resourceSource
     function onResourceReceived(path) {
       if (path) {
-        if (referencingFeatureListModel.attachmentDocumentViewer === QfEditorWidgetExternalResource.DocumentImage) {
+        if (referencingFeatureListModel.attachmentDocumentViewer === QfEditorWidgetExternalResource.DocumentImage && QfFileUtils.mimeTypeName(imagePrefix + path).startsWith("image/")) {
           let maximumWidthHeight = iface.readProjectNumEntry("qfieldsync", "maximumImageWidthHeight", 0);
           let compressionQuality = iface.readProjectNumEntry("qfieldsync", "imageCompressionQuality", -1);
           if (maximumWidthHeight > 0 || compressionQuality >= 0) {
-            QfFileUtils.restrictImageSize(imagePrefix + path, maximumWidthHeight, compressionQuality);
+            QfFileUtils.applyImageSettings(imagePrefix + path, maximumWidthHeight, compressionQuality);
           }
         }
         showAddFeaturePopup(undefined, path);
@@ -579,7 +579,7 @@ QfRelationEditorBase {
             let maximumWidthHeight = iface.readProjectNumEntry("qfieldsync", "maximumImageWidthHeight", 0);
             let compressionQuality = iface.readProjectNumEntry("qfieldsync", "imageCompressionQuality", -1);
             if (maximumWidthHeight > 0 || compressionQuality >= 0) {
-              QfFileUtils.restrictImageSize(imagePrefix + filepath, maximumWidthHeight, compressionQuality);
+              QfFileUtils.applyImageSettings(imagePrefix + filepath, maximumWidthHeight, compressionQuality);
             }
           }
           showAddFeaturePopup(undefined, filepath);

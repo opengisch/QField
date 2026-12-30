@@ -122,12 +122,12 @@ class QFIELD_CORE_EXPORT QfFileUtils : public QObject
     Q_INVOKABLE static QVariantMap getFileInfo( const QString &filePath, bool fetchContent = false );
 
     /**
-     * Insures that a given image's width and height are restricted to a maximum size.
+     * Applies a maximum size and compression quality to a given image.
      * \param imagePath the image file path
-     * \param maximumWidthHeight the maximum width and height size, use 0 for no restriction
-     * \param compressionQuality the compression quality (0 to 100) applied to JPEG images, use -1 for no compression
+     * \param maximumSize the maximum width and height size, use 0 for no restriction
+     * \param compressionQuality the compression quality (0 to 100), use -1 for no compression
      */
-    Q_INVOKABLE static void restrictImageSize( const QString &imagePath, int maximumWidthHeight, int compressionQuality = -1 );
+    Q_INVOKABLE static void applyImageSettings( const QString &imagePath, int maximumSize, int compressionQuality = -1 );
 
     /**
      * Adds positioning metadata to a given image.
