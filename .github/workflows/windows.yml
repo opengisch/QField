@@ -79,15 +79,6 @@ jobs:
         with:
           cmakeVersion: 3.31.6
 
-      # The arm64 build runs on a GitHub-hosted runner, whose cache is far smaller
-      - name: 📦 Restore vcpkg dependencies
-        if: startsWith(matrix.os, 'blacksmith-')
-        uses: ./.github/actions/vcpkg_installed_cache
-        with:
-          mode: restore
-          path: ${{ env.CMAKE_BUILD_DIR }}/vcpkg_installed
-          key-prefix: vcpkg-installed-${{ runner.os }}-${{ runner.arch }}-${{ matrix.triplet }}
-
       - name: 🌱 Install dependencies and generate project files
         shell: bash
         env:
@@ -127,14 +118,6 @@ jobs:
                 -D CMAKE_WIN32_EXECUTABLE=ON \
                 -D PACKAGE_ZIP=ON \
                 ${EXTRA_CMAKE_ARGS}
-
-      - name: 📦 Save vcpkg dependencies
-        if: startsWith(matrix.os, 'blacksmith-')
-        uses: ./.github/actions/vcpkg_installed_cache
-        with:
-          mode: save
-          path: ${{ env.CMAKE_BUILD_DIR }}/vcpkg_installed
-          key-prefix: vcpkg-installed-${{ runner.os }}-${{ runner.arch }}-${{ matrix.triplet }}
 
       - name: 📑 Upload dep build logs
         uses: actions/upload-artifact@v7
