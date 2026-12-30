@@ -87,6 +87,14 @@ jobs:
         with:
           python-version: '3.12.3'
 
+      - name: 📦 Restore vcpkg dependencies
+        if: ${{ env.SENTRY_AUTH_TOKEN != '' }}
+        uses: ./.github/actions/vcpkg_installed_cache
+        with:
+          mode: restore
+          path: /Users/runner/builddir/vcpkg_installed
+          key-prefix: vcpkg-installed-${{ runner.os }}-${{ runner.arch }}-${{ env.TRIPLET }}
+
       - name: 🌱 Install dependencies and generate project files
         if: ${{ env.SENTRY_AUTH_TOKEN != '' }}
         run: |
@@ -135,6 +143,14 @@ jobs:
                 -D CMAKE_CXX_VISIBILITY_PRESET=hidden \
                 -D WITH_CCACHE=OFF \
                 -D VCPKG_INSTALL_OPTIONS="--x-abi-tools-use-exact-versions"
+
+      - name: 📦 Save vcpkg dependencies
+        if: ${{ env.SENTRY_AUTH_TOKEN != '' }}
+        uses: ./.github/actions/vcpkg_installed_cache
+        with:
+          mode: save
+          path: /Users/runner/builddir/vcpkg_installed
+          key-prefix: vcpkg-installed-${{ runner.os }}-${{ runner.arch }}-${{ env.TRIPLET }}
 
       - name: 🔍 Validate vcpkg dependency deployment targets
         run: |

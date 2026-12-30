@@ -1,0 +1,54 @@
+name: vcpkg installed tree cache
+description: >-
+  Restore the vcpkg_installed tree before the vcpkg install, and save it after
+  the install when its packages changed. vcpkg keeps every package whose ABI
+  is unchanged and only fetches the others from NuGet. Only the default branch
+  saves: every branch can restore its entries, and each entry holds a whole
+  tree, so saving from other branches would multiply the storage.
+inputs:
+  mode:
+    description: restore (before configuring) or save (after configuring)
+    required: true
+  path:
+    description: The vcpkg_installed directory
+    required: true
+  key-prefix:
+    description: Unique per triplet and host
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Restore vcpkg_installed
+      id: restore
+      if: inputs.mode == 'restore'
+      uses: actions/cache/restore@v6.1.0
+      with:
+        path: ${{ inputs.path }}
+        key: ${{ inputs.key-prefix }}
+        restore-keys: ${{ inputs.key-prefix }}-
+
+    - name: Remember restored key
+      if: inputs.mode == 'restore'
+      shell: bash
+      run: echo "VCPKG_INSTALLED_CACHE_RESTORED_KEY=${{ steps.restore.outputs.cache-matched-key }}" >> "$GITHUB_ENV"
+
+    # The key hashes the ABI of every installed package, so it changes exactly
+    # when vcpkg installed, removed or replaced a package.
+    - name: Compute vcpkg_installed key
+      id: key
+      if: inputs.mode == 'save' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+      shell: bash
+      run: |
+        shopt -s nullglob
+        ABI_HASH=$(cat "${{ inputs.path }}/vcpkg/status" "${{ inputs.path }}"/vcpkg/updates/* | tr -d '\r' \
+          | awk 'BEGIN{RS="";FS="\n"} /\nStatus: install ok installed/ {o=""; for(i=1;i<=NF;i++) if($i ~ /^(Package|Feature|Architecture|Abi):/) o=o" "$i; print o}' \
+          | LC_ALL=C sort | git hash-object --stdin)
+        echo "key=${{ inputs.key-prefix }}-${ABI_HASH}" >> "$GITHUB_OUTPUT"
+
+    - name: Save vcpkg_installed
+      if: steps.key.outputs.key && steps.key.outputs.key != env.VCPKG_INSTALLED_CACHE_RESTORED_KEY
+      uses: actions/cache/save@v6.1.0
+      with:
+        path: ${{ inputs.path }}
+        key: ${{ steps.key.outputs.key }}
