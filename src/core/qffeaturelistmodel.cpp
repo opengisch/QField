@@ -250,6 +250,11 @@ int QfFeatureListModel::findKey( const QVariant &key ) const
   return -1;
 }
 
+void QfFeatureListModel::reload()
+{
+  reloadLayer();
+}
+
 QList<int> QfFeatureListModel::findDisplayValueMatches( const QString &filter ) const
 {
   QMap<QString, int> matches;

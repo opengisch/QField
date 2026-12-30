@@ -189,6 +189,11 @@ class QfFeatureCheckListModel : public QSortFilterProxyModel
     */
     Q_INVOKABLE QList<int> findDisplayValueMatches( const QString &filter ) const;
 
+    /**
+     * \copydoc QfFeatureListModel::reload
+     */
+    Q_INVOKABLE void reload();
+
     QgsVectorLayer *currentLayer() const;
     void setCurrentLayer( QgsVectorLayer *currentLayer );
 
