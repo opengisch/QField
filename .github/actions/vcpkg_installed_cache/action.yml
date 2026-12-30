@@ -2,7 +2,9 @@ name: vcpkg installed tree cache
 description: >-
   Restore the vcpkg_installed tree before the vcpkg install, and save it after
   the install when its packages changed. vcpkg keeps every package whose ABI
-  is unchanged and only fetches the others from NuGet.
+  is unchanged and only fetches the others from NuGet. Only the default branch
+  saves: every branch can restore its entries, and each entry holds a whole
+  tree, so saving from other branches would multiply the storage.
 inputs:
   mode:
     description: restore (before configuring) or save (after configuring)
@@ -35,7 +37,7 @@ runs:
     # when vcpkg installed, removed or replaced a package.
     - name: Compute vcpkg_installed key
       id: key
-      if: inputs.mode == 'save'
+      if: inputs.mode == 'save' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
       shell: bash
       run: |
         shopt -s nullglob
@@ -45,7 +47,7 @@ runs:
         echo "key=${{ inputs.key-prefix }}-${ABI_HASH}" >> "$GITHUB_OUTPUT"
 
     - name: Save vcpkg_installed
-      if: inputs.mode == 'save' && steps.key.outputs.key != env.VCPKG_INSTALLED_CACHE_RESTORED_KEY
+      if: steps.key.outputs.key && steps.key.outputs.key != env.VCPKG_INSTALLED_CACHE_RESTORED_KEY
       uses: actions/cache/save@v6.1.0
       with:
         path: ${{ inputs.path }}
