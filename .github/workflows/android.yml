@@ -126,6 +126,13 @@ jobs:
           gradle -p platform/android/sentry-bootstrap \
             --no-daemon extractSentryNdk
 
+      - name: 📦 Restore vcpkg dependencies
+        uses: ./.github/actions/vcpkg_installed_cache
+        with:
+          mode: restore
+          path: ${{ env.CMAKE_BUILD_DIR }}/vcpkg_installed
+          key-prefix: vcpkg-installed-${{ runner.os }}-${{ runner.arch }}-${{ matrix.triplet }}
+
       - name: 🌱 Install dependencies and generate project files
         env:
           WORKSPACE: ${{ github.workspace }}
@@ -162,6 +169,15 @@ jobs:
                 -D QT_ANDROID_SIGN_AAB=${SIGN_BUILD} \
                 -D QT_ANDROID_SIGN_APK=${SIGN_BUILD} \
                 -D VCPKG_INSTALL_OPTIONS="--x-abi-tools-use-exact-versions"
+
+      # Both all_files_access variants of a triplet install the same packages
+      - name: 📦 Save vcpkg dependencies
+        if: matrix.all_files_access == 'OFF'
+        uses: ./.github/actions/vcpkg_installed_cache
+        with:
+          mode: save
+          path: ${{ env.CMAKE_BUILD_DIR }}/vcpkg_installed
+          key-prefix: vcpkg-installed-${{ runner.os }}-${{ runner.arch }}-${{ matrix.triplet }}
 
       - name: 📑 Upload Dep Build Logs
         uses: actions/upload-artifact@v7

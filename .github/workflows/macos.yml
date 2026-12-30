@@ -86,6 +86,13 @@ jobs:
         with:
           python-version: '3.12.3'
 
+      - name: 📦 Restore vcpkg dependencies
+        uses: ./.github/actions/vcpkg_installed_cache
+        with:
+          mode: restore
+          path: ${{ env.CMAKE_BUILD_DIR }}/vcpkg_installed
+          key-prefix: vcpkg-installed-${{ runner.os }}-${{ runner.arch }}-${{ matrix.triplet }}
+
       - name: 🌱 Install dependencies and generate project files
         run: |
           source ./scripts/version_number.sh
@@ -112,6 +119,13 @@ jobs:
                 -D VCPKG_TARGET_TRIPLET=${{ matrix.triplet }} \
                 -D WITH_CCACHE=ON \
                 -D VCPKG_INSTALL_OPTIONS="--x-abi-tools-use-exact-versions"
+
+      - name: 📦 Save vcpkg dependencies
+        uses: ./.github/actions/vcpkg_installed_cache
+        with:
+          mode: save
+          path: ${{ env.CMAKE_BUILD_DIR }}/vcpkg_installed
+          key-prefix: vcpkg-installed-${{ runner.os }}-${{ runner.arch }}-${{ matrix.triplet }}
 
       - name: 🌋 Build
         run: |

@@ -74,6 +74,13 @@ jobs:
           dir: ${{ env.BUILD_ROOT }}
           plugins: qt appimage
 
+      - name: 📦 Restore vcpkg dependencies
+        uses: ./.github/actions/vcpkg_installed_cache
+        with:
+          mode: restore
+          path: build/vcpkg_installed
+          key-prefix: vcpkg-installed-${{ runner.os }}-${{ runner.arch }}-x64-linux
+
       - name: 🌱 Install dependencies and generate project files
         run: |
           source ./scripts/version_number.sh
@@ -99,6 +106,13 @@ jobs:
                 -D SENTRY_ENV="${APP_ENV}" \
                 -D LINUXDEPLOY_EXECUTABLE=${{ env.BUILD_ROOT }}/linuxdeploy-x86_64.AppImage \
                 -D VCPKG_INSTALL_OPTIONS="--x-abi-tools-use-exact-versions"
+
+      - name: 📦 Save vcpkg dependencies
+        uses: ./.github/actions/vcpkg_installed_cache
+        with:
+          mode: save
+          path: build/vcpkg_installed
+          key-prefix: vcpkg-installed-${{ runner.os }}-${{ runner.arch }}-x64-linux
 
       - name: 📑 Upload dep build logs
         uses: actions/upload-artifact@v7
