@@ -75,6 +75,7 @@ QfEditorWidgetBase {
         leftPadding: isEnabled || (!isEditable && isEditing) ? 10 : 0
         width: parent.width - decreaseButton.width - increaseButton.width - parent.spacing * 2
         visible: isEditing
+        enabled: isEditing
 
         font: QfTheme.defaultFont
         color: (!isEditable && isEditing) ? QfTheme.mainTextDisabledColor : QfTheme.mainTextColor
@@ -108,13 +109,11 @@ QfEditorWidgetBase {
           }
         }
 
-        onActiveFocusChanged: {
-          if (!activeFocus) {
+        onEditingFinished: {
+          if (enabled) {
             commitValue();
           }
         }
-
-        onEditingFinished: commitValue()
 
         function commitValue() {
           if (text !== "") {
