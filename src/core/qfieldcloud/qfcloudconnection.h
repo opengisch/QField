@@ -213,9 +213,14 @@ class QfCloudConnection : public QObject
     static QString defaultUrl();
 
     /**
-     * Returns the connections URLs successfully logged in in the past.
+     * Returns the history of URLs successfully logged into.
      */
     QStringList urls() const;
+
+    /**
+     * Clears the history of URLs successfully logged into.
+     */
+    Q_INVOKABLE void clearUrlHistory();
 
     QString provider() const;
     void setProvider( const QString &provider );
