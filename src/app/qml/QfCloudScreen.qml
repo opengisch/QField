@@ -198,11 +198,6 @@ Page {
           }
         }
       }
-
-      Item {
-        Layout.fillHeight: true
-        height: 15
-      }
     }
 
     SwipeView {
