@@ -93,7 +93,12 @@ QfEditorWidgetBase {
       enabled: isEnabled
 
       onItemSelected: function (index, itemModel) {
-        valueChangeRequested(itemModel !== undefined ? itemModel.key : "", false);
+        let key = itemModel !== undefined ? itemModel.key : "";
+        if (listModel.isKeyNullValue(key)) {
+          valueChangeRequested("", true);
+        } else {
+          valueChangeRequested(key, false);
+        }
       }
 
       onItemDeselected: function () {
@@ -283,7 +288,11 @@ QfEditorWidgetBase {
                 return;
               }
               listModel.setFilterFixedString('');
-              valueChangeRequested(key, false);
+              if (listModel.isKeyNullValue(key)) {
+                valueChangeRequested("", true);
+              } else {
+                valueChangeRequested(key, false);
+              }
               searchFeaturePopup.close();
             }
           }
