@@ -161,7 +161,6 @@ Page {
         property bool selectedItemsWebDavConfigured
         property bool selectedItemsUploadableToCloud
         property bool selectedItemsDeletable
-        property bool selectedItemsCompressible
 
         delegate: Rectangle {
           id: rectangle
@@ -413,13 +412,11 @@ Page {
             table.selectedItemsWebDavConfigured = false;
             table.selectedItemsUploadableToCloud = false;
             table.selectedItemsDeletable = false;
-            table.selectedItemsCompressible = false;
             return;
           }
           table.selectedItemsWebDavConfigured = true;
           table.selectedItemsUploadableToCloud = true;
           table.selectedItemsDeletable = true;
-          table.selectedItemsCompressible = true;
           for (let i = 0; i < table.selectedList.length; ++i) {
             const selectedItem = table.model.get(table.selectedList[i]);
             const itemWithinQFieldCloudProjectFolder = cloudProjectsModel.currentProjectId !== "" && selectedItem.path.search(cloudProjectsModel.currentProjectId) !== -1;
@@ -427,7 +424,6 @@ Page {
             table.selectedItemsWebDavConfigured = table.selectedItemsWebDavConfigured && webdavConnectionLoader.item.hasWebdavConfiguration(selectedItem.path);
             table.selectedItemsUploadableToCloud = table.selectedItemsUploadableToCloud && itemWithinQFieldCloudProjectFolder && !QfProjectUtils.isLayerDataset(qgisProject, selectedItem.path);
             table.selectedItemsDeletable = table.selectedItemsDeletable && QfFileUtils.isDeletable(selectedItem.path);
-            table.selectedItemsCompressible = table.selectedItemsCompressible && selectedItem.metaType === QfLocalFilesModel.Dataset;
           }
         }
 
@@ -958,7 +954,7 @@ Page {
       x: parent.width - width - 8
 
       MenuItem {
-        id: toggleFileSelection
+        id: toggleItemSelection
 
         checkable: true
         checked: localFilesModel.inSelectionMode
@@ -968,14 +964,14 @@ Page {
         height: 48
         leftPadding: QfTheme.menuItemCheckLeftPadding
 
-        text: qsTr("Toggle file selection")
+        text: qsTr("Toggle item selection")
         onTriggered: {
           localFilesModel.inSelectionMode = !localFilesModel.inSelectionMode;
         }
       }
 
       MenuItem {
-        id: selectAllFiles
+        id: selectAllItems
 
         enabled: localFilesModel.inSelectionMode
 
@@ -984,7 +980,7 @@ Page {
         height: 48
         leftPadding: QfTheme.menuItemIconlessLeftPadding
 
-        text: qsTr("Select all files")
+        text: qsTr("Select all items")
         onTriggered: {
           table.selectAll();
         }
@@ -1008,7 +1004,7 @@ Page {
         height: enabled ? 48 : 0
         leftPadding: QfTheme.menuItemIconlessLeftPadding
 
-        text: qsTr("Upload file(s) to WebDAV")
+        text: qsTr("Upload item(s) to WebDAV")
         onTriggered: {
           var fileNames = [];
           for (let i = 0; i < table.selectedList.length; ++i) {
@@ -1032,7 +1028,7 @@ Page {
         height: enabled ? 48 : 0
         leftPadding: QfTheme.menuItemIconlessLeftPadding
 
-        text: qsTr("Upload file(s) to QFieldCloud")
+        text: qsTr("Upload item(s) to QFieldCloud")
         onTriggered: {
           var fileNames = [];
           for (let i = 0; i < table.selectedList.length; ++i) {
@@ -1048,7 +1044,7 @@ Page {
       MenuItem {
         id: sendCompressedFilesTo
 
-        enabled: table.selectedItemsCompressible
+        enabled: localFilesModel.selectedCount > 0
         visible: enabled
 
         font: QfTheme.defaultFont
@@ -1056,7 +1052,7 @@ Page {
         height: enabled ? 48 : 0
         leftPadding: QfTheme.menuItemIconlessLeftPadding
 
-        text: qsTr("Send compressed file(s) to...")
+        text: qsTr("Send compressed item(s) to...")
         onTriggered: {
           var fileNames = [];
           for (let i = 0; i < table.selectedList.length; ++i) {
@@ -1080,7 +1076,7 @@ Page {
         height: enabled ? 48 : 0
         leftPadding: QfTheme.menuItemIconlessLeftPadding
 
-        text: qsTr("Delete file(s)")
+        text: qsTr("Delete item(s)")
         onTriggered: {
           var fileNames = [];
           for (let i = 0; i < table.selectedList.length; ++i) {
@@ -1128,14 +1124,14 @@ Page {
   QfDialog {
     id: confirmRemoveDialog
     parent: mainWindow.contentItem
-    title: qsTr("Remove File(s)")
+    title: qsTr("Remove item(s)")
 
     property list<string> itemsToRemove: []
 
     Label {
       width: parent.width
       wrapMode: Text.WordWrap
-      text: qsTr("Are you sure you want to remove %n files?", "", confirmRemoveDialog.itemsToRemove.length)
+      text: qsTr("Are you sure you want to remove %n item(s)?", "", confirmRemoveDialog.itemsToRemove.length)
     }
 
     onAccepted: {
@@ -1149,9 +1145,9 @@ Page {
         }
       }
       if (allSucceeded) {
-        displayToast(qsTr("%n file(s) deleted successfully", "", confirmRemoveDialog.itemsToRemove.length));
+        displayToast(qsTr("%n item(s) deleted successfully", "", confirmRemoveDialog.itemsToRemove.length));
       } else {
-        displayToast(qsTr("Failed to delete %n file(s)", "", failedCount));
+        displayToast(qsTr("Failed to delete %n item(s)", "", failedCount));
       }
       table.model.resetToPath(table.model.currentPath);
       localFilesModel.clearSelection();
