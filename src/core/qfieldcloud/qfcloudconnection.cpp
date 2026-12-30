@@ -215,6 +215,12 @@ QStringList QfCloudConnection::urls() const
   return savedUrls;
 }
 
+void QfCloudConnection::clearUrlHistory()
+{
+  QSettings().setValue( QStringLiteral( "/QFieldCloud/urls" ), QStringList() );
+  emit urlsChanged();
+}
+
 QString QfCloudConnection::avatarUrl() const
 {
   return mAvatarUrl;

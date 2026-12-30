@@ -112,10 +112,10 @@ Item {
         width: serverUrlField.width
 
         MenuItem {
-          text: userFriendlyUrl(cloudConnection.defaultUrl)
           height: 48
           leftPadding: QfTheme.menuItemLeftPadding
           font: QfTheme.defaultFont
+          text: userFriendlyUrl(cloudConnection.defaultUrl)
 
           onClicked: {
             if (currentServerUrl() !== cloudConnection.defaultUrl) {
@@ -128,20 +128,17 @@ Item {
           }
         }
 
-        MenuSeparator {
-          visible: serverMenuHistory.count > 0
-          height: serverMenuHistory.count === 0 ? 0 : undefined
-        }
+        MenuSeparator {}
 
         Repeater {
           id: serverMenuHistory
           model: cloudConnection.urls.filter(item => item !== cloudConnection.defaultUrl)
 
           MenuItem {
-            text: userFriendlyUrl(modelData)
             height: 48
             leftPadding: QfTheme.menuItemLeftPadding
             font: QfTheme.defaultFont
+            text: userFriendlyUrl(modelData)
 
             onClicked: {
               if (currentServerUrl() !== modelData) {
@@ -152,6 +149,23 @@ Item {
                 usernameField.forceActiveFocus();
               }
             }
+          }
+        }
+
+        MenuSeparator {
+          visible: serverMenuHistory.count > 0
+          height: serverMenuHistory.count === 0 ? 0 : undefined
+        }
+
+        MenuItem {
+          enabled: serverMenuHistory.count > 0
+          height: 48
+          leftPadding: QfTheme.menuItemLeftPadding
+          font: QfTheme.defaultFont
+          text: qsTr("Clear history")
+
+          onClicked: {
+            cloudConnection.clearUrlHistory();
           }
         }
       }
