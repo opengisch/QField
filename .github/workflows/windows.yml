@@ -85,7 +85,11 @@ jobs:
           key: ccache-${{ matrix.triplet }}-qt6
           max-size: 500M
 
+      # Only the GitHub-hosted arm64 runner caches vcpkg_installed: its cache
+      # lives in GitHub's quota, and its NuGet restore is ~10 minutes. The x64
+      # Blacksmith runner restores in ~2 minutes and its cache is near the limit.
       - name: 📦 Restore vcpkg dependencies
+        if: matrix.platform_arch == 'arm64'
         uses: ./.github/actions/vcpkg_installed_cache
         with:
           mode: restore
@@ -136,6 +140,7 @@ jobs:
                 ${EXTRA_CMAKE_ARGS}
 
       - name: 📦 Save vcpkg dependencies
+        if: matrix.platform_arch == 'arm64'
         uses: ./.github/actions/vcpkg_installed_cache
         with:
           mode: save
