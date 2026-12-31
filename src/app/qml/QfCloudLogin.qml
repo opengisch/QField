@@ -21,11 +21,6 @@ Item {
 
   width: parent.width
 
-  FontMetrics {
-    id: fontMetrics
-    font: QfTheme.defaultFont
-  }
-
   ColumnLayout {
     id: connectionSettings
     anchors.horizontalCenter: parent.horizontalCenter

@@ -165,19 +165,17 @@ Page {
       }
     }
 
-    ColumnLayout {
+    Item {
       id: connectionSettings
       Layout.fillWidth: true
       Layout.fillHeight: true
       Layout.margins: 0
       Layout.topMargin: connectionInformation.visible ? 10 : connectionInformation.childrenRect.height
-      spacing: 2
       visible: !connectionInformation.visible
 
       ScrollView {
         id: loginScrollView
-        Layout.fillWidth: true
-        Layout.fillHeight: true
+        anchors.fill: parent
         ScrollBar.horizontal.policy: ScrollBar.AlwaysOff
         ScrollBar.vertical: QfScrollBar {}
         contentWidth: qfieldCloudLogin.width
