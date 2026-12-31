@@ -884,7 +884,7 @@ Popup {
           Item {
             id: connectionSettings
             Layout.fillWidth: true
-            Layout.fillHeight: true
+            Layout.preferredHeight: swipeView.height - (connectionInformation.visible ? 10 : connectionInformation.childrenRect.height)
             Layout.margins: 0
             Layout.topMargin: connectionInformation.visible ? 10 : connectionInformation.childrenRect.height
             visible: (cloudProjectsModel.currentProjectId || popup.pendingAction != "") && cloudConnection.status !== QfCloudConnection.LoggedIn
@@ -902,7 +902,7 @@ Popup {
                 id: qfieldCloudLogin
                 isVisible: connectionSettings.visible
                 width: connectionSettings.width
-                availableHeight: connectionSettings.height
+                availableHeight: loginScrollView.availableHeight
                 cloudServiceStatus: popup.cloudServiceStatus
 
                 onIsRegistrationVisibleChanged: {
@@ -916,11 +916,6 @@ Popup {
                   }
                 }
               }
-            }
-
-            Item {
-              Layout.fillHeight: true
-              height: 15
             }
           }
         }
