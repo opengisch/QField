@@ -524,9 +524,29 @@ bool QfGeometryUtils::geometryWithin( const QgsGeometry &geometry, const QgsGeom
   return geometry.within( referenceGeometry );
 }
 
+bool QfGeometryUtils::geometryContains( const QgsGeometry &geometry, const QgsGeometry &referenceGeometry )
+{
+  return geometry.contains( referenceGeometry );
+}
+
 bool QfGeometryUtils::geometryOverlaps( const QgsGeometry &geometry, const QgsGeometry &referenceGeometry )
 {
   return geometry.overlaps( referenceGeometry );
+}
+
+bool QfGeometryUtils::geometryIntersects( const QgsGeometry &geometry, const QgsGeometry &referenceGeometry )
+{
+  return geometry.intersects( referenceGeometry );
+}
+
+bool QfGeometryUtils::geometryTouches( const QgsGeometry &geometry, const QgsGeometry &referenceGeometry )
+{
+  return geometry.touches( referenceGeometry );
+}
+
+bool QfGeometryUtils::geometryCrosses( const QgsGeometry &geometry, const QgsGeometry &referenceGeometry )
+{
+  return geometry.crosses( referenceGeometry );
 }
 
 bool QfGeometryUtils::geometryIsTopologicallyEqual( const QgsGeometry &geometry, const QgsGeometry &referenceGeometry )

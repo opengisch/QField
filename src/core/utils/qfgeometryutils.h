@@ -127,8 +127,20 @@ class QFIELD_CORE_EXPORT QfGeometryUtils : public QObject
     //! Returns TRUE if a geometry is within a reference geometry.
     static Q_INVOKABLE bool geometryWithin( const QgsGeometry &geometry, const QgsGeometry &referenceGeometry );
 
+    //! Returns TRUE if a geometry contains a reference geometry.
+    static Q_INVOKABLE bool geometryContains( const QgsGeometry &geometry, const QgsGeometry &referenceGeometry );
+
     //! Returns TRUE if a geometry overlaps a reference geometry.
     static Q_INVOKABLE bool geometryOverlaps( const QgsGeometry &geometry, const QgsGeometry &referenceGeometry );
+
+    //! Returns TRUE if a geometry intersects a reference geometry.
+    static Q_INVOKABLE bool geometryIntersects( const QgsGeometry &geometry, const QgsGeometry &referenceGeometry );
+
+    //! Returns TRUE if a geometry touches a reference geometry.
+    static Q_INVOKABLE bool geometryTouches( const QgsGeometry &geometry, const QgsGeometry &referenceGeometry );
+
+    //! Returns TRUE if a geometry crosses a reference geometry.
+    static Q_INVOKABLE bool geometryCrosses( const QgsGeometry &geometry, const QgsGeometry &referenceGeometry );
 
     //! Retruns TRUE if a geometry is topolgically equal to a referenced geometry.
     static Q_INVOKABLE bool geometryIsTopologicallyEqual( const QgsGeometry &geometry, const QgsGeometry &referenceGeometry );
