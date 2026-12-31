@@ -288,6 +288,37 @@ jobs:
         uses: github/codeql-action/analyze@v4.39.3
         with:
           category: "/language:c-cpp"
+          output: codeql-sarif
+
+      - name: Prepare DevGuard SARIF upload
+        if: github.event_name != 'pull_request'
+        run: |
+          cat > devguard-sarif-upload.sh <<'EOF'
+          set -eu
+          test -n "$DEVGUARD_TOKEN"
+          for f in /github/workspace/codeql-sarif/*.sarif; do
+            devguard-scanner sarif "$f" \
+              --scannerID="codeql-$(basename "$f" .sarif)" \
+              --assetName="@opencode/projects/geoinformationssystem-gis/assets/qfield" \
+              --token="$DEVGUARD_TOKEN" \
+              --defaultRef="$DEFAULT_REF" \
+              --ref="$COMMIT_REF" \
+              --isTag="$IS_TAG" \
+              --apiUrl=https://api.devguard.opencode.de \
+              --webUI=https://devguard.opencode.de
+          done
+          EOF
+
+      - name: Upload CodeQL results to DevGuard
+        if: github.event_name != 'pull_request'
+        uses: docker://ghcr.io/l3montree-dev/devguard/scanner:v1.20.0
+        env:
+          DEVGUARD_TOKEN: ${{ secrets.DEVGUARD_TOKEN }}
+          DEFAULT_REF: ${{ github.event.repository.default_branch }}
+          COMMIT_REF: ${{ github.ref_name }}
+          IS_TAG: ${{ github.ref_type == 'tag' }}
+        with:
+          args: sh /github/workspace/devguard-sarif-upload.sh
 
       - name: Schedule download comment
         uses: ./.github/actions/post_sticky_comment
