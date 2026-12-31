@@ -22,9 +22,13 @@
 #include "qfplatformutilities.h"
 #include "qgismobileapp.h"
 
+#include <QQuickItem>
+#include <QQuickWindow>
 #include <qgis.h>
 #include <qgsapplication.h>
 #include <qgsproject.h>
+#include <qpa/qwindowsysteminterface.h>
+#include <qpa/qwindowsysteminterface_p.h>
 
 #define REGISTER_SINGLETON( uri, _class, name ) qmlRegisterSingletonType<_class>( uri, 1, 0, name, []( QQmlEngine *engine, QJSEngine *scriptEngine ) -> QObject * { Q_UNUSED(engine); Q_UNUSED(scriptEngine); return new _class(); } )
 
@@ -97,6 +101,32 @@ class NmeaServer : public QObject
     int mPort;
 };
 
+class StylusSimulator : public QObject
+{
+    Q_OBJECT
+
+  public:
+    explicit StylusSimulator( QObject *parent )
+      : QObject( parent )
+    {
+      QWindowSystemInterfacePrivate::TabletEvent::setPlatformSynthesizesMouse( false );
+    }
+
+    Q_INVOKABLE void tap( QQuickItem *item )
+    {
+      const QPointF position = item->mapToScene( item->boundingRect().center() );
+      sendEvent( item->window(), position, Qt::LeftButton );
+      sendEvent( item->window(), position, Qt::NoButton );
+    }
+
+  private:
+    void sendEvent( QWindow *window, const QPointF &position, Qt::MouseButtons buttons )
+    {
+      const qreal pressure = buttons ? 0.5 : 0.0;
+      QWindowSystemInterface::handleTabletEvent( window, position, window->mapToGlobal( position ), static_cast<int>( QInputDevice::DeviceType::Stylus ), static_cast<int>( QPointingDevice::PointerType::Pen ), buttons, pressure, 0, 0, 0, 0, 0, 1 );
+      QWindowSystemInterface::flushWindowSystemEvents();
+    }
+};
 
 class Setup : public QObject
 {
@@ -174,6 +204,7 @@ class Setup : public QObject
 
       engine->rootContext()->setContextProperty( QStringLiteral( "qgisProject" ), QgsProject::instance() );
       engine->rootContext()->setContextProperty( QStringLiteral( "dataDir" ), mDataDir );
+      engine->rootContext()->setContextProperty( QStringLiteral( "stylus" ), new StylusSimulator( engine ) );
 
       // QFieldCloud credentials
       engine->rootContext()->setContextProperty( QStringLiteral( "qfcUrl" ), QString::fromUtf8( qgetenv( "QFIELDCLOUD_URL" ) ) );
