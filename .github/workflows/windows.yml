@@ -85,6 +85,13 @@ jobs:
           key: ccache-${{ matrix.triplet }}-qt6
           max-size: 500M
 
+      - name: 📦 Restore vcpkg dependencies
+        uses: ./.github/actions/vcpkg_installed_cache
+        with:
+          mode: restore
+          path: ${{ env.CMAKE_BUILD_DIR }}/vcpkg_installed
+          key-prefix: vcpkg-installed-${{ runner.os }}-${{ runner.arch }}-${{ matrix.triplet }}
+
       - name: 🌱 Install dependencies and generate project files
         shell: bash
         env:
@@ -106,7 +113,7 @@ jobs:
                 -D VCPKG_TARGET_TRIPLET="${{ matrix.triplet }}" \
                 -D VCPKG_HOST_TRIPLET="${{ matrix.triplet }}" \
                 -D WITH_VCPKG=ON \
-                -D WITH_SPIX=ON \
+                -D WITH_SPIX=${{ matrix.platform_arch == 'x64' && 'ON' || 'OFF' }} \
                 -D WITH_UNITTESTS=OFF \
                 -D WITH_NFC=OFF \
                 -D APP_VERSION="${APP_VERSION}" \
@@ -124,7 +131,16 @@ jobs:
                 -D CMAKE_WIN32_EXECUTABLE=ON \
                 -D PACKAGE_ZIP=ON \
                 -D WITH_CCACHE=ON \
+                -D CMAKE_JOB_POOLS="link=1" \
+                -D CMAKE_JOB_POOL_LINK=link \
                 ${EXTRA_CMAKE_ARGS}
+
+      - name: 📦 Save vcpkg dependencies
+        uses: ./.github/actions/vcpkg_installed_cache
+        with:
+          mode: save
+          path: ${{ env.CMAKE_BUILD_DIR }}/vcpkg_installed
+          key-prefix: vcpkg-installed-${{ runner.os }}-${{ runner.arch }}-${{ matrix.triplet }}
 
       - name: 📑 Upload dep build logs
         uses: actions/upload-artifact@v7
