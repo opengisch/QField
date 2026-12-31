@@ -516,8 +516,8 @@ Item {
     }
   }
 
-  onVisibleChanged: {
-    if (visible) {
+  onIsVisibleChanged: {
+    if (isVisible) {
       if (serverUrlField.text !== cloudConnection.url) {
         serverUrlField.text = cloudConnection.url;
       }
