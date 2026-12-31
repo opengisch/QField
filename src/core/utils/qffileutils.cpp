@@ -28,6 +28,7 @@
 #include <QFileInfo>
 #include <QImage>
 #include <QImageReader>
+#include <QImageWriter>
 #include <QMimeDatabase>
 #include <QPainter>
 #include <QPainterPath>
@@ -348,21 +349,32 @@ QString QfFileUtils::fileEtag( const QString &fileName, int partSize )
   return QString();
 }
 
-void QfFileUtils::restrictImageSize( const QString &imagePath, int maximumWidthHeight )
+void QfFileUtils::applyImageSettings( const QString &imagePath, int maximumSize, int compressionQuality )
 {
   if ( !QFileInfo::exists( imagePath ) )
   {
     return;
   }
 
+  // Saving an image into a format without write support (e.g. svg, gif) empties the file
+  if ( !QImageWriter::supportedImageFormats().contains( QFileInfo( imagePath ).suffix().toLower().toLatin1() ) )
+  {
+    return;
+  }
+
   QVariantMap metadata = QgsExifTools::readTags( imagePath );
   QImage img( imagePath );
-  if ( !img.isNull() && ( img.width() > maximumWidthHeight || img.height() > maximumWidthHeight ) )
+  const bool resize = maximumSize > 0 && ( img.width() > maximumSize || img.height() > maximumSize );
+  const bool compress = compressionQuality >= 0;
+  if ( !img.isNull() && ( resize || compress ) )
   {
-    QImage scaledImage = img.width() > img.height()
-                           ? img.scaledToWidth( maximumWidthHeight, Qt::SmoothTransformation )
-                           : img.scaledToHeight( maximumWidthHeight, Qt::SmoothTransformation );
-    scaledImage.save( imagePath, nullptr, 90 );
+    if ( resize )
+    {
+      img = img.width() > img.height()
+              ? img.scaledToWidth( maximumSize, Qt::SmoothTransformation )
+              : img.scaledToHeight( maximumSize, Qt::SmoothTransformation );
+    }
+    img.save( imagePath, nullptr, compress ? std::min( compressionQuality, 100 ) : 90 );
 
     for ( const QString &key : metadata.keys() )
     {

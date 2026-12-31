@@ -20,6 +20,7 @@
 
 #include <QDir>
 #include <QFileInfo>
+#include <QImage>
 #include <QTemporaryFile>
 #include <qgsproject.h>
 
@@ -153,6 +154,57 @@ TEST_CASE( "FileUtils" )
     REQUIRE( !restrictedInfo["error"].toString().isEmpty() );
 
     QgsProject::instance()->clear();
+  }
+
+
+  SECTION( "ApplyImageSettings" )
+  {
+    QTemporaryDir tempDir;
+    REQUIRE( tempDir.isValid() );
+
+    const QString source = QStringLiteral( TEST_DATA_DIR "/reserve.jpg" );
+    const QSize sourceSize = QImage( source ).size();
+    const qint64 fileSize = QFileInfo( source ).size();
+    const int halfWidthHeight = std::max( sourceSize.width(), sourceSize.height() ) / 2;
+
+    const QString jpgPath = tempDir.filePath( QStringLiteral( "photo.jpg" ) );
+    REQUIRE( QFile::copy( source, jpgPath ) );
+
+    QfFileUtils::applyImageSettings( jpgPath, 0, -1 );
+    REQUIRE( QfFileUtils::fileChecksum( jpgPath, QCryptographicHash::Md5 ) == QfFileUtils::fileChecksum( source, QCryptographicHash::Md5 ) );
+
+    QfFileUtils::applyImageSettings( jpgPath, 0, 30 );
+    REQUIRE( QImage( jpgPath ).size() == sourceSize );
+    REQUIRE( QFileInfo( jpgPath ).size() < fileSize );
+
+    const QString resizedPath = tempDir.filePath( QStringLiteral( "resized.jpg" ) );
+    REQUIRE( QFile::copy( source, resizedPath ) );
+    QfFileUtils::applyImageSettings( resizedPath, halfWidthHeight );
+    QSize resizedSize = QImage( resizedPath ).size();
+    REQUIRE( std::max( resizedSize.width(), resizedSize.height() ) == halfWidthHeight );
+
+    const QString resizedCompressedPath = tempDir.filePath( QStringLiteral( "resized_compressed.jpg" ) );
+    REQUIRE( QFile::copy( source, resizedCompressedPath ) );
+    QfFileUtils::applyImageSettings( resizedCompressedPath, halfWidthHeight, 30 );
+    REQUIRE( QImage( resizedCompressedPath ).size() == resizedSize );
+    REQUIRE( QFileInfo( resizedCompressedPath ).size() < QFileInfo( resizedPath ).size() );
+
+    const QString webpPath = tempDir.filePath( QStringLiteral( "photo.webp" ) );
+    REQUIRE( QImage( source ).save( webpPath, nullptr, 90 ) );
+    const qint64 webpFileSize = QFileInfo( webpPath ).size();
+    QfFileUtils::applyImageSettings( webpPath, 0, 30 );
+    REQUIRE( QImage( webpPath ).size() == sourceSize );
+    REQUIRE( QFileInfo( webpPath ).size() < webpFileSize );
+
+    const QString svgPath = tempDir.filePath( QStringLiteral( "drawing.svg" ) );
+    const QByteArray svgContent = QByteArrayLiteral( "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"64\" height=\"64\"><rect width=\"64\" height=\"64\"/></svg>" );
+    QFile svgFile( svgPath );
+    REQUIRE( svgFile.open( QIODevice::WriteOnly ) );
+    svgFile.write( svgContent );
+    svgFile.close();
+    QfFileUtils::applyImageSettings( svgPath, 32, 30 );
+    REQUIRE( svgFile.open( QIODevice::ReadOnly ) );
+    REQUIRE( svgFile.readAll() == svgContent );
   }
 
 
