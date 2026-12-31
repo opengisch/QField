@@ -107,6 +107,7 @@ Page {
         Layout.margins: 10
         Layout.preferredWidth: 48
         Layout.preferredHeight: 48
+        visible: !connectionSettings.visible
         radius: width / 2
         color: QfTheme.controlBackgroundAlternateColor
 
@@ -164,19 +165,17 @@ Page {
       }
     }
 
-    ColumnLayout {
+    Item {
       id: connectionSettings
       Layout.fillWidth: true
       Layout.fillHeight: true
       Layout.margins: 0
       Layout.topMargin: connectionInformation.visible ? 10 : connectionInformation.childrenRect.height
-      spacing: 2
       visible: !connectionInformation.visible
 
       ScrollView {
         id: loginScrollView
-        Layout.fillWidth: true
-        Layout.fillHeight: true
+        anchors.fill: parent
         ScrollBar.horizontal.policy: ScrollBar.AlwaysOff
         ScrollBar.vertical: QfScrollBar {}
         contentWidth: qfieldCloudLogin.width
@@ -196,11 +195,6 @@ Page {
             }
           }
         }
-      }
-
-      Item {
-        Layout.fillHeight: true
-        height: 15
       }
     }
 
