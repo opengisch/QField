@@ -134,7 +134,7 @@ jobs:
                 -D SENTRY_ENV="${APP_ENV}" \
                 -D CMAKE_WIN32_EXECUTABLE=ON \
                 -D PACKAGE_ZIP=ON \
-                -D WITH_CCACHE=ON \
+                -D WITH_CCACHE=${{ matrix.platform_arch == 'arm64' && 'ON' || 'OFF' }} \
                 -D CMAKE_JOB_POOLS="link=1" \
                 -D CMAKE_JOB_POOL_LINK=link \
                 ${EXTRA_CMAKE_ARGS}
