@@ -311,7 +311,7 @@ jobs:
 
   devguard:
     needs: build
-    if: ${{ !cancelled() }}
+    if: ${{ !cancelled() && github.event_name != 'pull_request' }}
     strategy:
       fail-fast: false
       matrix:
