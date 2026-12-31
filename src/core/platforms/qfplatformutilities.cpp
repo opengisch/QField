@@ -425,13 +425,21 @@ void QfPlatformUtilities::sendCompressedFilesTo( const QStringList &paths ) cons
   for ( const QString &path : paths )
   {
     QFileInfo fi( path );
-    if ( fi.isFile() && fi.exists() )
+    if ( fi.isDir() )
+    {
+      QDirIterator it( path, QDir::Files, QDirIterator::Subdirectories );
+      while ( it.hasNext() )
+      {
+        files << it.next();
+      }
+    }
+    else if ( fi.isFile() )
     {
       files << path;
     }
   }
 
-  if ( files.isEmpty() || !QfFileUtils::zip( tempZipPath, files, QString(), false ) )
+  if ( files.isEmpty() || !QfFileUtils::zip( tempZipPath, files, QFileInfo( paths.first() ).absolutePath(), false ) )
   {
     return;
   }

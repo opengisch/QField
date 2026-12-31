@@ -185,7 +185,7 @@ class QFIELD_CORE_EXPORT QfPlatformUtilities : public QObject
     //! When \a fileName is set, it is used as the resulting archive name (without extension); otherwise the folder name is used.
     Q_INVOKABLE virtual void sendCompressedFolderTo( const QString &path, const QString &fileName = QString() ) const;
 
-    //! Compresses a list of file \a paths and sends it via the platform native API
+    //! Compresses a list of file and folder \a paths located in the same directory and sends it via the platform native API
     Q_INVOKABLE virtual void sendCompressedFilesTo( const QStringList &paths ) const;
 
     //! Removes a given dataset \a path

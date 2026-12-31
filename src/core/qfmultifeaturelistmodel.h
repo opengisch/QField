@@ -96,6 +96,12 @@ class QfMultiFeatureListModel : public QSortFilterProxyModel
     Q_INVOKABLE void clear( const bool keepSelected = false );
 
     /**
+     * Selects all features of the layer within which one or more features are currently selected.
+     * If no feature is selected, the layer of the first feature in the model is used.
+     */
+    Q_INVOKABLE void selectAll();
+
+    /**
      * Empties the list of selected features.
      */
     Q_INVOKABLE void clearSelection();

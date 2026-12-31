@@ -44,6 +44,9 @@ class QfMultiFeatureListModelBase : public QAbstractItemModel
     //! \copydoc QfMultiFeatureListModel::clear
     void clear( const bool keepSelected = false );
 
+    //! \copydoc QfMultiFeatureListModel::selectAll
+    void selectAll();
+
     //! \copydoc QfMultiFeatureListModel::clearSelection
     void clearSelection();
 

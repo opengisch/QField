@@ -35,7 +35,7 @@ class QfLocalFilesModel : public QAbstractListModel
     Q_PROPERTY( QString currentPath READ currentPath WRITE setCurrentPath NOTIFY currentPathChanged )
     Q_PROPERTY( int currentDepth READ currentDepth NOTIFY currentPathChanged )
     Q_PROPERTY( bool isDeletedAllowedInCurrentPath READ isDeletedAllowedInCurrentPath NOTIFY currentPathChanged )
-    Q_PROPERTY( bool inSelectionMode READ inSelectionMode NOTIFY inSelectionModeChanged )
+    Q_PROPERTY( bool inSelectionMode READ inSelectionMode WRITE setInSelectionMode NOTIFY inSelectionModeChanged )
     Q_PROPERTY( int selectedCount READ selectedCount NOTIFY selectionDetailsChanged )
     Q_PROPERTY( qint64 selectedSize READ selectedSize NOTIFY selectionDetailsChanged )
     Q_PROPERTY( QfCloudConnection *cloudConnection READ cloudConnection WRITE setCloudConnection NOTIFY cloudConnectionChanged )
@@ -139,7 +139,10 @@ class QfLocalFilesModel : public QAbstractListModel
     Q_INVOKABLE void moveUp();
 
     //! Returns whether list is in multi-selection mode or not
-    bool inSelectionMode();
+    bool inSelectionMode() const { return mInSelectionMode; }
+
+    //! Sets whether the list is in multi-selection mode, leaving the mode clears the selection
+    void setInSelectionMode( bool inSelectionMode );
 
     //! Returns the number of checked items
     int selectedCount() const;
@@ -150,7 +153,10 @@ class QfLocalFilesModel : public QAbstractListModel
     //! Set checked state of an item in list
     Q_INVOKABLE void setChecked( const int &mIdx, const bool &checked );
 
-    //! Set checked state of all items to false
+    //! Set checked state of all items to true
+    Q_INVOKABLE void selectAll();
+
+    //! Set checked state of all items to false and leave multi-selection mode
     Q_INVOKABLE void clearSelection();
 
     //! Returns the cloud connection used to fetch the cloud status of files within cloud projects
@@ -186,6 +192,7 @@ class QfLocalFilesModel : public QAbstractListModel
 
     QStringList mHistory;
     QList<QfLocalFileItem> mItems;
+    bool mInSelectionMode = false;
 
     QStringList mFavorites;
 

@@ -216,6 +216,42 @@ TEST_CASE( "MultiFeatureListModel selection" )
     REQUIRE( model.rowCount() == 3 );
   }
 
+  SECTION( "Select all is limited to the selected layer" )
+  {
+    const int roadRow = rowForDisplayValue( model, QStringLiteral( "Road B" ) );
+    REQUIRE( roadRow >= 0 );
+
+    model.toggleSelectedItem( roadRow );
+    REQUIRE( model.selectedCount() == 1 );
+
+    model.selectAll();
+    REQUIRE( model.selectedCount() == 2 );
+    REQUIRE( model.selectedLayer() == roadsLayer.get() );
+    REQUIRE( displayValues( model ) == QStringList( { QStringLiteral( "Road A" ), QStringLiteral( "Road B" ) } ) );
+
+    const QList<QgsFeature> selected = model.selectedFeatures();
+    REQUIRE( selected.size() == 2 );
+    REQUIRE( selected.at( 0 ).attribute( QStringLiteral( "name" ) ).toString() == QStringLiteral( "Road B" ) );
+    REQUIRE( selected.at( 1 ).attribute( QStringLiteral( "name" ) ).toString() == QStringLiteral( "Road A" ) );
+
+    model.selectAll();
+    REQUIRE( model.selectedCount() == 2 );
+  }
+
+  SECTION( "Select all without a selection uses the layer of the first row" )
+  {
+    QgsVectorLayer *firstLayer = model.data( model.index( 0, 0 ), QfMultiFeatureListModel::LayerRole ).value<QgsVectorLayer *>();
+
+    model.selectAll();
+    REQUIRE( model.selectedLayer() == firstLayer );
+    REQUIRE( model.selectedCount() == firstLayer->featureCount() );
+    REQUIRE( model.rowCount() == firstLayer->featureCount() );
+
+    model.clearSelection();
+    REQUIRE( model.selectedCount() == 0 );
+    REQUIRE( model.rowCount() == 3 );
+  }
+
   SECTION( "Clear selection restores the full view" )
   {
     model.toggleSelectedItem( buildingRow );
