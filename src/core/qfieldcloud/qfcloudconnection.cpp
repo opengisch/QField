@@ -215,6 +215,12 @@ QStringList QfCloudConnection::urls() const
   return savedUrls;
 }
 
+void QfCloudConnection::clearUrlHistory()
+{
+  QSettings().setValue( QStringLiteral( "/QFieldCloud/urls" ), QStringList() );
+  emit urlsChanged();
+}
+
 QString QfCloudConnection::avatarUrl() const
 {
   return mAvatarUrl;
@@ -703,7 +709,12 @@ void QfCloudConnection::login( const QString &password )
   }
   else
   {
-    if ( mToken.isEmpty() && password.isEmpty() )
+    if ( mToken.isEmpty() && mUsername.isEmpty() )
+    {
+      emit loginFailed( tr( "Username missing" ) );
+      return;
+    }
+    else if ( mToken.isEmpty() && password.isEmpty() )
     {
       emit loginFailed( tr( "Password missing" ) );
       return;

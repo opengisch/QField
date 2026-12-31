@@ -104,6 +104,7 @@ Popup {
         id: cloudAvatarRect
         Layout.alignment: Qt.AlignHCenter | Qt.AlignVCenter
         Layout.margins: 10
+        visible: !connectionSettings.visible
         width: 48
         height: 48
         radius: width / 2
@@ -880,20 +881,17 @@ Popup {
             }
           }
 
-          ColumnLayout {
+          Item {
             id: connectionSettings
             Layout.fillWidth: true
             Layout.fillHeight: true
-            spacing: 2
-
+            Layout.margins: 0
+            Layout.topMargin: connectionInformation.visible ? 10 : connectionInformation.childrenRect.height
             visible: (cloudProjectsModel.currentProjectId || popup.pendingAction != "") && cloudConnection.status !== QfCloudConnection.LoggedIn
 
             ScrollView {
               id: loginScrollView
-              Layout.fillWidth: true
-              Layout.fillHeight: true
-              Layout.margins: 0
-              height: parent.height
+              anchors.fill: parent
               ScrollBar.horizontal.policy: ScrollBar.AlwaysOff
               ScrollBar.vertical: QfScrollBar {}
               contentWidth: qfieldCloudLogin.width
@@ -903,8 +901,8 @@ Popup {
               QfCloudLogin {
                 id: qfieldCloudLogin
                 isVisible: connectionSettings.visible
-                width: parent.parent.width
-                availableHeight: loginScrollView.availableHeight
+                width: connectionSettings.width
+                availableHeight: connectionSettings.height
                 cloudServiceStatus: popup.cloudServiceStatus
 
                 onIsRegistrationVisibleChanged: {

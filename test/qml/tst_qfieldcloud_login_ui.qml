@@ -46,8 +46,6 @@ TestCase {
   }
 
   property var loginFeedbackLabel: findChild(qfieldCloudLogin, "loginFeedbackLabel")
-  property var serverUrlLabel: findChild(qfieldCloudLogin, "serverUrlLabel")
-  property var serverUrlComboBox: findChild(qfieldCloudLogin, "serverUrlComboBox")
   property var usernameField: findChild(qfieldCloudLogin, "usernameField")
   property var passwordField: findChild(qfieldCloudLogin, "passwordField")
   property var showPasswordButton: findChild(passwordField, "showPasswordButton")
@@ -98,7 +96,6 @@ TestCase {
 
     // Reset component state
     qfieldCloudLogin.hasCredentialsAuthentication = true;
-    qfieldCloudLogin.isServerUrlEditingActive = false;
 
     loginFailedSpy.clear();
     availableProvidersChangedSpy.clear();
@@ -169,19 +166,6 @@ TestCase {
     wait(2000);
     tryCompare(cloudConnection, "status", QfCloudConnection.LoggedIn, 15000);
     compare(loginFeedbackLabel.visible, false);
-  }
-
-  /**
-   * Tests server URL field visibility based on isServerUrlEditingActive.
-   *
-   * Scenario: Server URL field appears when editing is activated
-   */
-  function test_04_serverUrlVisibilityOnEditingToggle() {
-    compare(qfieldCloudLogin.isServerUrlEditingActive, false);
-    qfieldCloudLogin.isServerUrlEditingActive = true;
-    verify(serverUrlComboBox.visible);
-    verify(serverUrlLabel.visible);
-    qfieldCloudLogin.isServerUrlEditingActive = false;
   }
 
   /**
