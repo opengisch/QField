@@ -79,6 +79,12 @@ jobs:
         with:
           cmakeVersion: 3.31.6
 
+      - name: 🍮 ccache
+        uses: hendrikmuhs/ccache-action@v1.2.28
+        with:
+          key: ccache-${{ matrix.triplet }}-qt6
+          max-size: 500M
+
       - name: 🌱 Install dependencies and generate project files
         shell: bash
         env:
@@ -117,6 +123,7 @@ jobs:
                 -D SENTRY_ENV="${APP_ENV}" \
                 -D CMAKE_WIN32_EXECUTABLE=ON \
                 -D PACKAGE_ZIP=ON \
+                -D WITH_CCACHE=ON \
                 ${EXTRA_CMAKE_ARGS}
 
       - name: 📑 Upload dep build logs
