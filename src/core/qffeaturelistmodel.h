@@ -169,6 +169,12 @@ class QfFeatureListModel : public QAbstractItemModel
     Q_INVOKABLE QList<int> findDisplayValueMatches( const QString &filter ) const;
 
     /**
+     * Reloads the values from the layer, for example when the form showing them is opened again and
+     * the filter expression reads data from other layers that may have changed since.
+     */
+    Q_INVOKABLE void reload();
+
+    /**
      * Orders all the values alphabethically by their displayString.
      */
     bool orderByValue() const;

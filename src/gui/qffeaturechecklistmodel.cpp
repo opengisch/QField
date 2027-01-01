@@ -396,6 +396,11 @@ int QfFeatureCheckListModel::findKey( const QVariant &key ) const
   return mapFromSource( mSourceModel->index( sourceRow, 0, QModelIndex() ) ).row();
 }
 
+void QfFeatureCheckListModel::reload()
+{
+  mSourceModel->reload();
+}
+
 QList<int> QfFeatureCheckListModel::findDisplayValueMatches( const QString &filter ) const
 {
   const QList<int> sourceRows = mSourceModel->findDisplayValueMatches( filter );

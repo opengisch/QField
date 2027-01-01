@@ -24,6 +24,7 @@
 #include <QEventLoop>
 #include <qgsfeature.h>
 #include <qgsgeometry.h>
+#include <qgsproject.h>
 #include <qgsvectorlayer.h>
 
 #include <memory>
@@ -371,4 +372,87 @@ TEST_CASE( "FeatureListModel unique values" )
   REQUIRE( featureListModel.dataFromRowIndex( 1, QfFeatureListModel::DisplayStringRole ).toString() == QStringLiteral( "oak" ) );
   REQUIRE( featureListModel.dataFromRowIndex( 2, QfFeatureListModel::DisplayStringRole ).toString() == QStringLiteral( "pine" ) );
   REQUIRE( featureListModel.findKey( QStringLiteral( "oak" ) ) == 1 );
+}
+
+TEST_CASE( "FeatureListModel reload picks up changes in layers read by the filter expression" )
+{
+  if ( !QCoreApplication::instance() )
+  {
+    static int applicationArgumentCount = 1;
+    static char applicationArgumentZero[] = "qfield-tests";
+    static char *applicationArgumentValues[] = { applicationArgumentZero, nullptr };
+    static QCoreApplication coreApplication( applicationArgumentCount, applicationArgumentValues );
+    Q_UNUSED( coreApplication );
+  }
+
+  static const int maximumWaitTimeMilliseconds = 5000;
+
+  QgsVectorLayer *listLayer = new QgsVectorLayer( "None?field=key:integer&field=name:string", "list", "memory" );
+  QgsVectorLayer *parentLayer = new QgsVectorLayer( "None?field=uuid:string&field=allowed:integer", "parent", "memory" );
+  REQUIRE( listLayer->isValid() );
+  REQUIRE( parentLayer->isValid() );
+
+  QgsFeature red( listLayer->fields() );
+  red.setAttribute( "key", 1 );
+  red.setAttribute( "name", "red" );
+  QgsFeature green( listLayer->fields() );
+  green.setAttribute( "key", 2 );
+  green.setAttribute( "name", "green" );
+  listLayer->startEditing();
+  listLayer->addFeature( red );
+  listLayer->addFeature( green );
+  listLayer->commitChanges();
+
+  QgsFeature parent( parentLayer->fields() );
+  parent.setAttribute( "uuid", "b1" );
+  parent.setAttribute( "allowed", 1 );
+  parentLayer->startEditing();
+  parentLayer->addFeature( parent );
+  parentLayer->commitChanges();
+
+  QgsProject::instance()->addMapLayers( { listLayer, parentLayer } );
+
+  std::unique_ptr<QgsVectorLayer> childLayer( new QgsVectorLayer( "None?field=parent_uuid:string", "child", "memory" ) );
+  QgsFeature child( childLayer->fields() );
+  child.setAttribute( "parent_uuid", "b1" );
+
+  QfFeatureListModel featureListModel;
+  featureListModel.setKeyField( QStringLiteral( "key" ) );
+  featureListModel.setDisplayValueField( QStringLiteral( "name" ) );
+  featureListModel.setFilterExpression( QStringLiteral( "\"key\" = attribute(get_feature('parent', 'uuid', current_value('parent_uuid')), 'allowed')" ) );
+  featureListModel.setCurrentFormFeature( child );
+  featureListModel.setCurrentLayer( listLayer );
+
+  {
+    QElapsedTimer waitForPopulationTimer;
+    waitForPopulationTimer.start();
+    while ( featureListModel.findKey( QVariant( 1 ) ) == -1 && waitForPopulationTimer.elapsed() < maximumWaitTimeMilliseconds )
+    {
+      QCoreApplication::processEvents( QEventLoop::AllEvents, 50 );
+    }
+    REQUIRE( featureListModel.rowCount() == 1 );
+    REQUIRE( featureListModel.findKey( QVariant( 1 ) ) == 0 );
+  }
+
+  QgsFeature savedParent;
+  REQUIRE( parentLayer->getFeatures().nextFeature( savedParent ) );
+  parentLayer->startEditing();
+  REQUIRE( parentLayer->changeAttributeValue( savedParent.id(), parentLayer->fields().indexOf( "allowed" ), 2 ) );
+  REQUIRE( parentLayer->commitChanges() );
+
+  featureListModel.reload();
+
+  {
+    QElapsedTimer waitForReloadTimer;
+    waitForReloadTimer.start();
+    while ( featureListModel.findKey( QVariant( 2 ) ) == -1 && waitForReloadTimer.elapsed() < maximumWaitTimeMilliseconds )
+    {
+      QCoreApplication::processEvents( QEventLoop::AllEvents, 50 );
+    }
+    REQUIRE( featureListModel.rowCount() == 1 );
+    REQUIRE( featureListModel.findKey( QVariant( 2 ) ) == 0 );
+    REQUIRE( featureListModel.findKey( QVariant( 1 ) ) == -1 );
+  }
+
+  QgsProject::instance()->removeMapLayers( QStringList() << listLayer->id() << parentLayer->id() );
 }

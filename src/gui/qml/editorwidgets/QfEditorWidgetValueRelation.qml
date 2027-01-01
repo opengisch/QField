@@ -57,6 +57,13 @@ QfEditorWidgetBase {
     }
   }
 
+  // The filter expression can read other layers (e.g. through get_feature()), reload when the form is shown again
+  onVisibleChanged: {
+    if (visible && listModel.filterExpression !== "") {
+      listModel.reload();
+    }
+  }
+
   QfLayerResolver {
     id: layerResolver
 
