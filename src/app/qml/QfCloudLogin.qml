@@ -67,6 +67,7 @@ Item {
 
       QfTextField {
         id: serverUrlField
+        objectName: "serverUrlField"
         Layout.fillWidth: true
         visible: cloudConnection.status !== QfCloudConnection.LoggedIn && isServerUrlVisible
         enabled: cloudConnection.status === QfCloudConnection.Disconnected

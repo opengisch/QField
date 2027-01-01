@@ -147,11 +147,11 @@ TestCase {
     const f = fixture();
     const username = findChild(f.login, "usernameField");
     const password = findChild(f.login, "passwordField");
-    const server = findChild(f.login, "serverUrlComboBox");
+    const server = findChild(f.login, "serverUrlField");
 
     compare(username.Autofill.role, Autofill.Username);
     compare(password.Autofill.role, Autofill.Password);
-    server.contentItem.text = "https://example.test";
+    server.text = "https://example.test";
     compare(username.Autofill.role, Autofill.None);
     compare(password.Autofill.role, Autofill.None);
     compare(f.service.cancellations, 1);
