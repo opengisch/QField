@@ -1,5 +1,5 @@
 diff --git a/src/autofillbackend_ios.mm b/src/autofillbackend_ios.mm
-index 06f8f3c..ebc041c 100644
+index 06f8f3c..984e3b7 100644
 --- a/src/autofillbackend_ios.mm
 +++ b/src/autofillbackend_ios.mm
 @@ -1,10 +1,10 @@
@@ -17,53 +17,10 @@ index 06f8f3c..ebc041c 100644
  #import <UIKit/UIKit.h>
  #import <objc/runtime.h>
  
-@@ -12,20 +12,17 @@
- #include "autofillbackend.h"
- 
- #include <QGuiApplication>
-+#include <QMetaEnum>
- 
- namespace {
- 
--id textContentTypeForFocus(id, SEL)
-+UITextContentType contentTypeForFocus(QObject *focus, AutofillAttached **attached)
- {
--    QObject *focus = QGuiApplication::focusObject();
--    if (!focus) {
--        return nil;
--    }
--    auto *attached = qobject_cast<AutofillAttached *>(qmlAttachedPropertiesObject<Autofill>(focus, false));
--    if (!attached) {
-+    *attached = focus ? qobject_cast<AutofillAttached *>(qmlAttachedPropertiesObject<Autofill>(focus, false)) : nullptr;
-+    if (!*attached) {
-         return nil;
-     }
--    switch (attached->role()) {
-+    switch ((*attached)->role()) {
-     case Autofill::Username: return UITextContentTypeUsername;
-     case Autofill::Password: return UITextContentTypePassword;
-     case Autofill::NewPassword: return UITextContentTypeNewPassword;
-@@ -36,6 +33,44 @@ id textContentTypeForFocus(id, SEL)
+@@ -36,6 +36,21 @@ id textContentTypeForFocus(id, SEL)
      return nil;
  }
  
-+void logFocus(const char *event, QObject *focus, AutofillAttached *attached, UITextContentType contentType)
-+{
-+    const char *role = attached ? QMetaEnum::fromType<Autofill::Role>().valueToKey(attached->role()) : nullptr;
-+    qInfo("QtQuickAutofill iOS: %s focusClass=%s role=%s contentType=%s", event,
-+          focus ? focus->metaObject()->className() : "(none)", role ? role : "(none)",
-+          contentType ? [contentType UTF8String] : "(nil)");
-+}
-+
-+id textContentTypeForFocus(id, SEL)
-+{
-+    QObject *focus = QGuiApplication::focusObject();
-+    AutofillAttached *attached = nullptr;
-+    UITextContentType contentType = contentTypeForFocus(focus, &attached);
-+    logFocus("UIKit textContentType query", focus, attached, contentType);
-+    return contentType;
-+}
-+
 +BOOL isSecureTextEntryForFocus(id, SEL)
 +{
 +    QObject *focus = QGuiApplication::focusObject();
@@ -75,20 +32,14 @@ index 06f8f3c..ebc041c 100644
 +    if (!attached) {
 +        return NO;
 +    }
-+    const bool secure =
-+        attached->role() == Autofill::Password || attached->role() == Autofill::NewPassword;
-+    qInfo("QtQuickAutofill iOS: UIKit isSecureTextEntry query focusClass=%s role=%s secure=%s",
-+          focus->metaObject()->className(),
-+          attached->role() == Autofill::Password ? "Password" :
-+          attached->role() == Autofill::NewPassword ? "NewPassword" : "(other)",
-+          secure ? "YES" : "NO");
-+    return secure ? YES : NO;
++    return attached->role() == Autofill::Password || attached->role() == Autofill::NewPassword
++        ? YES : NO;
 +}
 +
  class IosAutofillBackend : public AutofillBackend
  {
  public:
-@@ -51,6 +86,17 @@ public:
+@@ -51,6 +66,11 @@ public:
          if (!class_addMethod(cls, selector, imp, "@@:")) {
              method_setImplementation(class_getInstanceMethod(cls, selector), imp);
          }
@@ -97,12 +48,6 @@ index 06f8f3c..ebc041c 100644
 +        if (!class_addMethod(cls, secureSelector, secureImp, "B@:")) {
 +            method_setImplementation(class_getInstanceMethod(cls, secureSelector), secureImp);
 +        }
-+        QObject::connect(qGuiApp, &QGuiApplication::focusObjectChanged, qGuiApp, [](QObject *focus) {
-+            AutofillAttached *attached = nullptr;
-+            UITextContentType contentType = contentTypeForFocus(focus, &attached);
-+            logFocus("focus changed (computed)", focus, attached, contentType);
-+        });
-+        qInfo("QtQuickAutofill iOS: textContentType hook installed");
          m_available = true;
      }
  

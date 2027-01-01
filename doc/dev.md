@@ -62,17 +62,19 @@ revision and patches as QField's vcpkg port. This requires
 CMake 3.21 or newer and the same Qt 6 installation as QField.
 
 ```sh
+QFIELD_PREFIX="${QFIELD_PREFIX:-$HOME/.local/qfield-deps}"
+QFIELD_SOURCE="${QFIELD_SOURCE:-$PWD/QField}"
 git clone https://github.com/DeiVadder/QtQuickAutofill.git
 git -C QtQuickAutofill checkout --detach 03e27a0e9936bfa1b16220e9bc4370247a8977b1
-git -C QtQuickAutofill apply "$PWD/QField/vcpkg/ports/qtquickautofill/install.patch"
-git -C QtQuickAutofill apply "$PWD/QField/vcpkg/ports/qtquickautofill/ios-diagnostics.patch"
+git -C QtQuickAutofill apply "$QFIELD_SOURCE/vcpkg/ports/qtquickautofill/install.patch"
+git -C QtQuickAutofill apply "$QFIELD_SOURCE/vcpkg/ports/qtquickautofill/ios-securetextentry-fix.patch"
 cmake -S QtQuickAutofill -B build-qtquickautofill \
-  -DCMAKE_INSTALL_PREFIX="$PREFIX" -DCMAKE_INSTALL_LIBDIR=lib \
+  -DCMAKE_INSTALL_PREFIX="$QFIELD_PREFIX" -DCMAKE_INSTALL_LIBDIR=lib \
   -DQTQUICKAUTOFILL_BUILD_EXAMPLE=OFF -DQTQUICKAUTOFILL_BUILD_TESTS=OFF
 cmake --build build-qtquickautofill
 cmake --install build-qtquickautofill
-install -m 644 QField/vcpkg/ports/qtquickautofill/QtQuickAutofillConfig.cmake \
-  "$PREFIX/lib/cmake/QtQuickAutofill/QtQuickAutofillConfig.cmake"
+install -m 644 "$QFIELD_SOURCE/vcpkg/ports/qtquickautofill/QtQuickAutofillConfig.cmake" \
+  "$QFIELD_PREFIX/lib/cmake/QtQuickAutofill/QtQuickAutofillConfig.cmake"
 ```
 
 Alternatively, skip the QtQuickAutofill installation and configure QField
@@ -80,16 +82,12 @@ with `-DWITH_QTQUICKAUTOFILL=OFF`. Login remains available without platform
 password autofill.
 
 On iOS, the patched QtQuickAutofill forces password fields to report
-`secureTextEntry` and logs focus changes and UIKit
-`textContentType` queries with the prefix `QtQuickAutofill iOS:`. Capture
-these messages from the device console while testing each login field. They
-include the focused object's class, role, and content type, not field values.
-The focus-change content type is computed; only the UIKit query message
-indicates that UIKit requested it.
+`secureTextEntry` even when Qt 6.11 does not add `ImhHiddenText` to the
+password field's effective input-method hints.
 
 ### Configure
 ```sh
-cmake -S QField -B build -DCMAKE_PREFIX_PATH="$HOME/.local/qfield-deps"
+cmake -S "$QFIELD_SOURCE" -B build -DCMAKE_PREFIX_PATH="$QFIELD_PREFIX"
 ```
 
 Use your chosen prefix instead if you installed the dependencies elsewhere.
