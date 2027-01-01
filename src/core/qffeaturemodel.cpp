@@ -1215,6 +1215,8 @@ bool QfFeatureModel::create( bool flushBuffer )
   }
   else
   {
+    updateDefaultValues();
+
     const bool wasEditing = isEditing();
 
     if ( !wasEditing && !startEditing() )

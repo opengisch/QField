@@ -21,6 +21,7 @@
 #include "qfgnsspositioninformation.h"
 
 #include <QAbstractItemModelTester>
+#include <QThread>
 #include <qgsvectorlayer.h>
 
 /*TEST_CASE( "FeatureModel GNSS position default value" )
@@ -90,4 +91,25 @@ TEST_CASE( "FeatureModel default value field compatibility" )
   REQUIRE( feature.attribute( 2 ).userType() == layer->fields().at( 2 ).type() );
   REQUIRE( feature.attribute( 2 ).toDouble() == 123123.0 );
   layer->commitChanges();
+}
+
+TEST_CASE( "FeatureModel up-to-date default value on create()" )
+{
+  std::unique_ptr<QgsVectorLayer> layer = std::make_unique<QgsVectorLayer>( QStringLiteral( "Point?crs=EPSG:4326&field=nbdouble:double(12,6)" ), QStringLiteral( "vl" ), QStringLiteral( "memory" ) );
+  layer->setDefaultValueDefinition( 0, QgsDefaultValue( QStringLiteral( "epoch(now())" ), true ) );
+  std::unique_ptr<QfFeatureModel> featureModel = std::make_unique<QfFeatureModel>();
+
+  featureModel->setCurrentLayer( layer.get() );
+  featureModel->resetFeature();
+  featureModel->resetAttributes();
+  QgsFeature feature = featureModel->feature();
+  const double attributeValue = feature.attribute( 0 ).toDouble();
+  REQUIRE( attributeValue > 0 );
+
+  QThread::msleep( 1000 );
+
+  featureModel->create();
+  feature = featureModel->feature();
+  const double createdAttributeValue = feature.attribute( 0 ).toDouble();
+  REQUIRE( createdAttributeValue > attributeValue );
 }
