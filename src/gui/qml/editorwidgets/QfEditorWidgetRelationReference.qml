@@ -104,7 +104,7 @@ QfEditorWidgetBase {
       onClicked: {
         if (relationReference.currentKeyValue !== undefined && relationReference.currentKeyValue !== '') {
           relationReference.ensureEmbeddedFormLoaded();
-          relationReference.embeddedFeatureForm.state = isEnabled ? 'Edit' : 'ReadOnly';
+          relationReference.embeddedFeatureForm.state = isEnabled && !QfLayerUtils.isAttributeEditingLocked(listModel.currentLayer, listModel.getFeatureFromKeyValue(relationReference.currentKeyValue)) ? 'Edit' : 'ReadOnly';
           relationReference.embeddedFeatureForm.currentLayer = listModel.currentLayer;
           relationReference.embeddedFeatureForm.feature = listModel.getFeatureFromKeyValue(relationReference.currentKeyValue);
           relationReference.embeddedFeatureForm.open();

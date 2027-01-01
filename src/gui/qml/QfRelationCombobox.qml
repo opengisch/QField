@@ -615,10 +615,21 @@ Item {
       iconSource: QfTheme.getThemeVectorIcon("ic_add_white_24dp")
       iconColor: QfTheme.mainTextColor
 
-      visible: enabled && allowAddFeature && (layerResolver !== undefined || (relation !== undefined && relation.isValid))
+      visible: {
+        if (!enabled || !relationCombobox.allowAddFeature) {
+          return false;
+        }
+        if (relationCombobox.layerResolver !== undefined) {
+          return !relationCombobox.layerResolver.currentLayer.readOnly && relationCombobox.layerResolver.supportsEditing && !QfLayerUtils.isFeatureAdditionLocked(relationCombobox.layerResolver.currentLayer);
+        } else if (relationCombobox.relation !== undefined && relationCombobox.relation.referencedLayer !== undefined) {
+          return !relationCombobox.relation.referencedLayer.readOnly && relationCombobox.relation.referencedLayer.supportsEditing && !QfLayerUtils.isFeatureAdditionLocked(relationCombobox.relation.referencedLayer);
+        }
+
+        return false;
+      }
 
       onClicked: {
-        if (relationCombobox.relation !== undefined && relationCombobox.relation.referencedLayer.geometryType() !== Qgis.GeometryType.Null) {
+        if (relationCombobox.relation !== undefined && relationCombobox.relation.referencedLayer !== undefined && relationCombobox.relation.referencedLayer.geometryType() !== Qgis.GeometryType.Null) {
           requestGeometry(relationCombobox, relationCombobox.relation.referencedLayer);
           return;
         } else if (relationCombobox.layerResolver !== undefined && relationCombobox.layerResolver.currentLayer.geometryType() !== Qgis.GeometryType.Null) {
