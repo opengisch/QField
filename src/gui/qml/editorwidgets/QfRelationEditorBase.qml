@@ -9,6 +9,10 @@ QfEditorWidgetBase {
 
   property var relationEditorModel: undefined
 
+  property bool isChildAdditionAllowed: isActionEnabled('AddChildFeature') && relationEditorModel.relation.referencingLayer && relationEditorModel.relation.referencingLayer.supportsEditing && !relationEditorModel.relation.referencingLayer.readOnly && !QfLayerUtils.isFeatureAdditionLocked(relationEditorModel.relation.referencingLayer)
+  property bool isChildEditingAllowed: relationEditorModel.relation.referencingLayer && relationEditorModel.relation.referencingLayer.supportsEditing
+  property bool isChildDeletionAllowed: isActionEnabled('DeleteChildFeature') && relationEditorModel.relation.referencingLayer && relationEditorModel.relation.referencingLayer.supportsEditing
+
   property alias listView: listView
   property alias footer: footer
   property alias headerEntry: headerEntry
@@ -94,7 +98,7 @@ QfEditorWidgetBase {
           width: parent.height
           height: parent.height
           enabled: isEnabled
-          visible: enabled && isActionEnabled('AddChildFeature')
+          visible: enabled && isChildAdditionAllowed
 
           round: false
           iconSource: QfTheme.getThemeVectorIcon('ic_add_white_24dp')
@@ -329,7 +333,7 @@ QfEditorWidgetBase {
     MenuItem {
       id: deleteChildFeature
       enabled: true
-      visible: isActionEnabled('DeleteChildFeature')
+      visible: isChildDeletionAllowed && childMenu.entryReferencingFeature !== undefined && !QfLayerUtils.isFeatureDeletionLocked(relationEditorModel.relation.referencingLayer, childMenu.entryReferencingFeature)
 
       font: QfTheme.defaultFont
       width: parent.width
@@ -452,8 +456,8 @@ QfEditorWidgetBase {
 
   function showViewFeaturePopup(feature) {
     ensureEmbeddedFormLoaded();
-    embeddedPopup.state = isEnabled ? 'Edit' : 'ReadOnly';
     embeddedPopup.currentLayer = nmRelationId ? relationEditorModel.nmRelation.referencedLayer : relationEditorModel.relation.referencingLayer;
+    embeddedPopup.state = isEnabled && isChildEditingAllowed && !QfLayerUtils.isAttributeEditingLocked(embeddedPopup.currentLayer, feature) ? 'Edit' : 'ReadOnly';
     embeddedPopup.linkedParentFeature = relationEditorModel.feature;
     embeddedPopup.linkedRelation = relationEditorModel.relation;
     embeddedPopup.linkedRelationOrderingField = relationEditorModel.orderingField !== undefined ? relationEditorModel.orderingField : "";

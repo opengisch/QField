@@ -343,7 +343,7 @@ QfRelationEditorBase {
       height: QfTheme.toolButtonSize
       enabled: isEnabled
       // Files can't be captured, which is the only way the gallery adds attachments
-      visible: isEnabled && isActionEnabled('AddChildFeature') && attachmentCaptureType !== 'file'
+      visible: isEnabled && isChildAdditionAllowed && attachmentCaptureType !== 'file'
 
       round: false
       iconSource: {

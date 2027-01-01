@@ -136,7 +136,22 @@ class QfLayerUtils : public QObject
     /**
      * Returns TRUE if the \a layer permission state prevents feature addition.
      */
-    static Q_INVOKABLE bool isFeatureAdditionLocked( QgsMapLayer *layer );
+    static Q_INVOKABLE bool isFeatureAdditionLocked( QgsMapLayer *layer, const QgsFeature &feature = QgsFeature() );
+
+    /**
+     * Returns TRUE if the \a layer permission state prevents feature deletion.
+     */
+    static Q_INVOKABLE bool isFeatureDeletionLocked( QgsMapLayer *layer, const QgsFeature &feature = QgsFeature() );
+
+    /**
+     * Returns TRUE if the \a layer permission state prevents feature attribute editing.
+     */
+    static Q_INVOKABLE bool isAttributeEditingLocked( QgsMapLayer *layer, const QgsFeature &feature = QgsFeature() );
+
+    /**
+     * Returns TRUE if the \a layer permission state prevents feature attribute editing.
+     */
+    static Q_INVOKABLE bool isGeometryEditingLocked( QgsMapLayer *layer, const QgsFeature &feature = QgsFeature() );
 
     /**
      * Selects features in a layer

@@ -339,7 +339,7 @@ bool QfLayerUtils::isAtlasCoverageLayer( QgsVectorLayer *layer )
   return false;
 }
 
-bool QfLayerUtils::isFeatureAdditionLocked( QgsMapLayer *layer )
+bool QfLayerUtils::isFeatureAdditionLocked( QgsMapLayer *layer, const QgsFeature &feature )
 {
   if ( !layer )
   {
@@ -351,7 +351,99 @@ bool QfLayerUtils::isFeatureAdditionLocked( QgsMapLayer *layer )
     return layer->customProperty( QStringLiteral( "QFieldSync/is_geometry_locked" ), false ).toBool();
   }
 
+  if ( feature.isValid() && layer->customProperty( QStringLiteral( "QFieldSync/is_feature_addition_locked_expression_active" ), false ).toBool() )
+  {
+    QgsVectorLayer *vlayer = dynamic_cast<QgsVectorLayer *>( layer );
+    QString lockedExpression = layer->customProperty( QStringLiteral( "QFieldSync/is_feature_addition_locked_expression" ), QString() ).toString().trimmed();
+    if ( vlayer && !lockedExpression.isEmpty() )
+    {
+      QgsExpressionContext expressionContext = vlayer->createExpressionContext();
+      QgsExpression expression( lockedExpression );
+      expression.prepare( &expressionContext );
+      return expression.evaluate( &expressionContext ).toBool();
+    }
+  }
+
   return layer->customProperty( QStringLiteral( "QFieldSync/is_feature_addition_locked" ), false ).toBool();
+}
+
+bool QfLayerUtils::isFeatureDeletionLocked( QgsMapLayer *layer, const QgsFeature &feature )
+{
+  if ( !layer )
+  {
+    return false;
+  }
+
+  if ( layer->customPropertyKeys().contains( QStringLiteral( "QFieldSync/is_geometry_locked" ) ) )
+  {
+    return layer->customProperty( QStringLiteral( "QFieldSync/is_geometry_locked" ), false ).toBool();
+  }
+
+  if ( feature.isValid() && layer->customProperty( QStringLiteral( "QFieldSync/is_feature_deletion_locked_expression_active" ), false ).toBool() )
+  {
+    QgsVectorLayer *vlayer = dynamic_cast<QgsVectorLayer *>( layer );
+    QString lockedExpression = layer->customProperty( QStringLiteral( "QFieldSync/is_feature_deletion_locked_expression" ), QString() ).toString().trimmed();
+    if ( vlayer && !lockedExpression.isEmpty() )
+    {
+      QgsExpressionContext expressionContext = vlayer->createExpressionContext();
+      QgsExpression expression( lockedExpression );
+      expression.prepare( &expressionContext );
+      return expression.evaluate( &expressionContext ).toBool();
+    }
+  }
+
+  return layer->customProperty( QStringLiteral( "QFieldSync/is_feature_deletion_locked" ), false ).toBool();
+}
+
+bool QfLayerUtils::isAttributeEditingLocked( QgsMapLayer *layer, const QgsFeature &feature )
+{
+  if ( !layer )
+  {
+    return false;
+  }
+
+  if ( feature.isValid() && layer->customProperty( QStringLiteral( "QFieldSync/is_attribute_editing_locked_expression_active" ), false ).toBool() )
+  {
+    QgsVectorLayer *vlayer = dynamic_cast<QgsVectorLayer *>( layer );
+    QString lockedExpression = layer->customProperty( QStringLiteral( "QFieldSync/is_attribute_editing_locked_expression" ), QString() ).toString().trimmed();
+    if ( vlayer && !lockedExpression.isEmpty() )
+    {
+      QgsExpressionContext expressionContext = vlayer->createExpressionContext();
+      QgsExpression expression( lockedExpression );
+      expression.prepare( &expressionContext );
+      return expression.evaluate( &expressionContext ).toBool();
+    }
+  }
+
+  return layer->customProperty( QStringLiteral( "QFieldSync/is_attribute_editing_locked" ), false ).toBool();
+}
+
+bool QfLayerUtils::isGeometryEditingLocked( QgsMapLayer *layer, const QgsFeature &feature )
+{
+  if ( !layer )
+  {
+    return false;
+  }
+
+  if ( layer->customPropertyKeys().contains( QStringLiteral( "QFieldSync/is_geometry_locked" ) ) )
+  {
+    return layer->customProperty( QStringLiteral( "QFieldSync/is_geometry_locked" ), false ).toBool();
+  }
+
+  if ( feature.isValid() && layer->customProperty( QStringLiteral( "QFieldSync/is_geometry_editing_locked_expression_active" ), false ).toBool() )
+  {
+    QgsVectorLayer *vlayer = dynamic_cast<QgsVectorLayer *>( layer );
+    QString lockedExpression = layer->customProperty( QStringLiteral( "QFieldSync/geometry_editing_locked_expression" ), QString() ).toString().trimmed();
+    if ( vlayer && !lockedExpression.isEmpty() )
+    {
+      QgsExpressionContext expressionContext = vlayer->createExpressionContext();
+      QgsExpression expression( lockedExpression );
+      expression.prepare( &expressionContext );
+      return expression.evaluate( &expressionContext ).toBool();
+    }
+  }
+
+  return layer->customProperty( QStringLiteral( "QFieldSync/is_geometry_editing_locked" ), false ).toBool();
 }
 
 void QfLayerUtils::selectFeaturesInLayer( QgsVectorLayer *layer, const QList<int> &fids, Qgis::SelectBehavior behavior )
