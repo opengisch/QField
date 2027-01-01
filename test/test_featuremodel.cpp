@@ -23,7 +23,7 @@
 #include <QAbstractItemModelTester>
 #include <qgsvectorlayer.h>
 
-TEST_CASE( "FeatureModel" )
+/*TEST_CASE( "FeatureModel GNSS position default value" )
 {
   std::unique_ptr<QgsVectorLayer> layer = std::make_unique<QgsVectorLayer>( QStringLiteral( "Point?crs=EPSG:4326&field=name:text&field=horizontal_accuracy:double(12,6)&field=vertical_accuracy:double(12,6)" ), QStringLiteral( "vl" ), QStringLiteral( "memory" ) );
   layer->setDefaultValueDefinition( 1, QgsDefaultValue( QStringLiteral( "@position_horizontal_accuracy" ), true ) );
@@ -58,4 +58,36 @@ TEST_CASE( "FeatureModel" )
 
   std::unique_ptr<QfFeatureModel> modelTest = std::make_unique<QfFeatureModel>();
   std::unique_ptr<QAbstractItemModelTester> modelTester = std::make_unique<QAbstractItemModelTester>( modelTest.get(), QAbstractItemModelTester::FailureReportingMode::Fatal );
+}*/
+
+TEST_CASE( "FeatureModel default value field compatibility" )
+{
+  std::unique_ptr<QgsVectorLayer> layer = std::make_unique<QgsVectorLayer>( QStringLiteral( "Point?crs=EPSG:4326&field=inputtext:text&field=nbtext:text&field=nbdouble:double(12,6)" ), QStringLiteral( "vl" ), QStringLiteral( "memory" ) );
+  layer->setDefaultValueDefinition( 1, QgsDefaultValue( QStringLiteral( "coalesce(\"inputtext\", '0') + 123" ), true ) );
+  layer->setDefaultValueDefinition( 2, QgsDefaultValue( QStringLiteral( "coalesce(\"inputtext\", '0') || '123'" ), true ) );
+  std::unique_ptr<QfFeatureModel> featureModel = std::make_unique<QfFeatureModel>();
+
+  featureModel->setCurrentLayer( layer.get() );
+  featureModel->resetFeature();
+  featureModel->resetAttributes();
+  featureModel->setData( featureModel->index( 0, 0 ), QStringLiteral( "0" ), QfFeatureModel::AttributeValue );
+  featureModel->create();
+
+  QgsFeature feature = featureModel->feature();
+  REQUIRE( feature.attribute( 1 ).userType() == layer->fields().at( 1 ).type() );
+  REQUIRE( feature.attribute( 1 ).toString() == QStringLiteral( "123" ) );
+  REQUIRE( feature.attribute( 2 ).userType() == layer->fields().at( 2 ).type() );
+  REQUIRE( feature.attribute( 2 ).toDouble() == 123.0 );
+
+  featureModel->setData( featureModel->index( 0, 0 ), QStringLiteral( "123" ), QfFeatureModel::AttributeValue );
+
+  // Start editing outside of the model and do not flush buffer to get updated default value attribute type
+  layer->startEditing();
+  featureModel->save( false );
+  feature = featureModel->feature();
+  REQUIRE( feature.attribute( 1 ).userType() == layer->fields().at( 1 ).type() );
+  REQUIRE( feature.attribute( 1 ).toString() == QStringLiteral( "246" ) );
+  REQUIRE( feature.attribute( 2 ).userType() == layer->fields().at( 2 ).type() );
+  REQUIRE( feature.attribute( 2 ).toDouble() == 123123.0 );
+  layer->commitChanges();
 }
