@@ -111,9 +111,12 @@ class QfBluetoothDeviceModel : public QAbstractListModel
     void setScanningStatus( const QfBluetoothDeviceModel::ScanningStatus scanningStatus );
     void setLastError( const QString &lastError );
     void deviceDiscovered( const QBluetoothDeviceInfo &info );
+    void deviceDiscoveryAgentFinished();
+    void deviceDiscoveryAgentCanceled();
 
   private:
     void initiateDiscoveryAgent();
+    void updateDiscoveredDevices();
 
     bool mBluetoothPermissionChecked = false;
     bool mLocationPermissionChecked = false;

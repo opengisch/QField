@@ -48,23 +48,8 @@ void QfBluetoothDeviceModel::initiateDiscoveryAgent()
       setScanningStatus( Failed );
     }
   } );
-  connect( mDeviceDiscoveryAgent.get(), &QBluetoothDeviceDiscoveryAgent::finished, this, [this]() {
-    if ( mDeviceDiscoveryAgent->error() == QBluetoothDeviceDiscoveryAgent::NoError )
-    {
-      emit lastDiscoveredCountChanged();
-      setScanningStatus( Succeeded );
-    }
-    else
-    {
-      setLastError( mDeviceDiscoveryAgent->errorString() );
-      emit lastDiscoveredCountChanged();
-      setScanningStatus( Failed );
-    }
-  } );
-  connect( mDeviceDiscoveryAgent.get(), &QBluetoothDeviceDiscoveryAgent::canceled, this, [this]() {
-    emit lastDiscoveredCountChanged();
-    setScanningStatus( Canceled );
-  } );
+  connect( mDeviceDiscoveryAgent.get(), &QBluetoothDeviceDiscoveryAgent::finished, this, &QfBluetoothDeviceModel::deviceDiscoveryAgentFinished );
+  connect( mDeviceDiscoveryAgent.get(), &QBluetoothDeviceDiscoveryAgent::canceled, this, &QfBluetoothDeviceModel::deviceDiscoveryAgentCanceled );
 }
 
 void QfBluetoothDeviceModel::startDeviceDiscovery()
@@ -177,7 +162,7 @@ void QfBluetoothDeviceModel::deviceDiscovered( const QBluetoothDeviceInfo &info 
     if ( deviceAddress( mDiscoveredDevices[i] ) == deviceAddress( info ) )
     {
       qInfo() << QStringLiteral( "Bluetooth device information updated: name %1, address %2, pairing status %3" )
-                   .arg( info.name(), info.address().toString(), deviceAddress( info ) )
+                   .arg( info.name(), deviceAddress( info ) )
                    .arg( mLocalDevice->pairingStatus( info.address() ) );
 
       mDiscoveredDevices.replace( i, info );
@@ -189,7 +174,7 @@ void QfBluetoothDeviceModel::deviceDiscovered( const QBluetoothDeviceInfo &info 
   }
 
   qInfo() << QStringLiteral( "Bluetooth device information discovered: name %1, address %2, pairing status %3" )
-               .arg( info.name(), info.address().toString(), deviceAddress( info ) )
+               .arg( info.name(), deviceAddress( info ) )
                .arg( mLocalDevice->pairingStatus( info.address() ) );
 
   const int index = static_cast<int>( mDiscoveredDevices.size() );
@@ -198,6 +183,40 @@ void QfBluetoothDeviceModel::deviceDiscovered( const QBluetoothDeviceInfo &info 
   endInsertRows();
 
   mLastDiscoveredCount++;
+}
+
+void QfBluetoothDeviceModel::deviceDiscoveryAgentFinished()
+{
+  updateDiscoveredDevices();
+
+  if ( mDeviceDiscoveryAgent->error() == QBluetoothDeviceDiscoveryAgent::NoError )
+  {
+    emit lastDiscoveredCountChanged();
+    setScanningStatus( Succeeded );
+  }
+  else
+  {
+    setLastError( mDeviceDiscoveryAgent->errorString() );
+    emit lastDiscoveredCountChanged();
+    setScanningStatus( Failed );
+  }
+}
+
+void QfBluetoothDeviceModel::deviceDiscoveryAgentCanceled()
+{
+  updateDiscoveredDevices();
+
+  emit lastDiscoveredCountChanged();
+  setScanningStatus( Canceled );
+}
+
+void QfBluetoothDeviceModel::updateDiscoveredDevices()
+{
+  const QList<QBluetoothDeviceInfo> discoveredDevices = mDeviceDiscoveryAgent->discoveredDevices();
+  for ( const QBluetoothDeviceInfo &discoveredDevice : discoveredDevices )
+  {
+    deviceDiscovered( discoveredDevice );
+  }
 }
 
 int QfBluetoothDeviceModel::findIndexFromAddress( const QString &address ) const
