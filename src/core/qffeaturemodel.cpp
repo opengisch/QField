@@ -586,11 +586,23 @@ void QfFeatureModel::updateDefaultValues()
       QgsExpression exp( fields.at( i ).defaultValueDefinition().expression() );
       exp.prepare( &expressionContext );
       if ( exp.hasParserError() )
+      {
         QgsMessageLog::logMessage( tr( "Default value expression for %1:%2 has parser error: %3" ).arg( mLayer->name(), fields.at( i ).name(), exp.parserErrorString() ), QStringLiteral( "QField" ) );
+        continue;
+      }
 
       QVariant value = exp.evaluate( &expressionContext );
       if ( exp.hasEvalError() )
+      {
         QgsMessageLog::logMessage( tr( "Default value expression for %1:%2 has evaluation error: %3" ).arg( mLayer->name(), fields.at( i ).name(), exp.evalErrorString() ), QStringLiteral( "QField" ) );
+        continue;
+      }
+
+      if ( !fields.at( i ).convertCompatible( value ) )
+      {
+        QgsMessageLog::logMessage( tr( "Default value expression \"%1\" could not be converted to a compatible value for field %2(%3)." ).arg( value.toString(), fields.at( i ).name(), fields.at( i ).typeName() ) );
+        continue;
+      }
 
       mFeature.setAttribute( i, value );
     }
@@ -1203,6 +1215,8 @@ bool QfFeatureModel::create( bool flushBuffer )
   }
   else
   {
+    updateDefaultValues();
+
     const bool wasEditing = isEditing();
 
     if ( !wasEditing && !startEditing() )
