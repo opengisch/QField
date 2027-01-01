@@ -1,0 +1,402 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="classQfProjectSortFilterListModel" kind="class" language="C++" prot="public">
+    <compoundname>QfProjectSortFilterListModel</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">QSortFilterProxyModel</basecompoundref>
+    <sectiondef kind="property">
+      <memberdef kind="property" id="classQfProjectSortFilterListModel_1ac8d03239e0100a0424fb95230a0d259d" prot="public" static="no" readable="yes" writable="yes" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type><ref refid="classQfProjectListModel" kindref="compound">QfProjectListModel</ref> *</type>
+        <definition>QfProjectListModel * QfProjectSortFilterListModel::projectListModel</definition>
+        <argsstring></argsstring>
+        <name>projectListModel</name>
+        <qualifiedname>QfProjectSortFilterListModel::projectListModel</qualifiedname>
+        <read>projectListModel</read>
+        <write>setProjectListModel</write>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/gui/qfprojectlistmodel.h" line="146" column="5" bodyfile="src/gui/qfprojectlistmodel.h" bodystart="146" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="classQfProjectSortFilterListModel_1a3a4d48a8b2e20d5b0b26b71e37a34af3" prot="public" static="no" readable="yes" writable="yes" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>int</type>
+        <definition>int QfProjectSortFilterListModel::limit</definition>
+        <argsstring></argsstring>
+        <name>limit</name>
+        <qualifiedname>QfProjectSortFilterListModel::limit</qualifiedname>
+        <read>limit</read>
+        <write>setLimit</write>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/gui/qfprojectlistmodel.h" line="147" column="5" bodyfile="src/gui/qfprojectlistmodel.h" bodystart="147" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="classQfProjectSortFilterListModel_1a4724b3339abbf78efe0fe57f270da952" prot="public" static="no" readable="yes" writable="yes" gettable="no" privategettable="no" protectedgettable="no" settable="no" privatesettable="no" protectedsettable="no">
+        <type>bool</type>
+        <definition>bool QfProjectSortFilterListModel::showOpenedOnly</definition>
+        <argsstring></argsstring>
+        <name>showOpenedOnly</name>
+        <qualifiedname>QfProjectSortFilterListModel::showOpenedOnly</qualifiedname>
+        <read>showOpenedOnly</read>
+        <write>setShowOpenedOnly</write>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/gui/qfprojectlistmodel.h" line="148" column="5" bodyfile="src/gui/qfprojectlistmodel.h" bodystart="148" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classQfProjectSortFilterListModel_1ac6e1f5599355d0322bc5ee7fb634e7cb" prot="private" static="no" mutable="no">
+        <type><ref refid="classQfProjectListModel" kindref="compound">QfProjectListModel</ref> *</type>
+        <definition>QfProjectListModel* QfProjectSortFilterListModel::mProjectListModel</definition>
+        <argsstring></argsstring>
+        <name>mProjectListModel</name>
+        <qualifiedname>QfProjectSortFilterListModel::mProjectListModel</qualifiedname>
+        <initializer>= nullptr</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/gui/qfprojectlistmodel.h" line="213" column="24" bodyfile="src/gui/qfprojectlistmodel.h" bodystart="213" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQfProjectSortFilterListModel_1ae5d97a83010a2967c4487eefb14fdab4" prot="private" static="no" mutable="no">
+        <type>int</type>
+        <definition>int QfProjectSortFilterListModel::mLimit</definition>
+        <argsstring></argsstring>
+        <name>mLimit</name>
+        <qualifiedname>QfProjectSortFilterListModel::mLimit</qualifiedname>
+        <initializer>= 0</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/gui/qfprojectlistmodel.h" line="214" column="9" bodyfile="src/gui/qfprojectlistmodel.h" bodystart="214" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classQfProjectSortFilterListModel_1a2eabd57de6c12d9be6f5a64d4e08b425" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool QfProjectSortFilterListModel::mShowOpenedOnly</definition>
+        <argsstring></argsstring>
+        <name>mShowOpenedOnly</name>
+        <qualifiedname>QfProjectSortFilterListModel::mShowOpenedOnly</qualifiedname>
+        <initializer>= false</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/gui/qfprojectlistmodel.h" line="215" column="10" bodyfile="src/gui/qfprojectlistmodel.h" bodystart="215" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="classQfProjectSortFilterListModel_1a299f070d6e0f149fe7a8e20b1078256b" prot="public" static="no" const="no" explicit="yes" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>QfProjectSortFilterListModel::QfProjectSortFilterListModel</definition>
+        <argsstring>(QObject *parent=nullptr)</argsstring>
+        <name>QfProjectSortFilterListModel</name>
+        <qualifiedname>QfProjectSortFilterListModel::QfProjectSortFilterListModel</qualifiedname>
+        <param>
+          <type>QObject *</type>
+          <declname>parent</declname>
+          <defval>nullptr</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/gui/qfprojectlistmodel.h" line="151" column="14" bodyfile="src/gui/qfprojectlistmodel.cpp" bodystart="730" bodyend="736"/>
+      </memberdef>
+      <memberdef kind="function" id="classQfProjectSortFilterListModel_1a5488d23ac39213410319eb80d48cceb4" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int QfProjectSortFilterListModel::rowCount</definition>
+        <argsstring>(const QModelIndex &amp;parent) const override</argsstring>
+        <name>rowCount</name>
+        <qualifiedname>QfProjectSortFilterListModel::rowCount</qualifiedname>
+        <param>
+          <type>const QModelIndex &amp;</type>
+          <declname>parent</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/gui/qfprojectlistmodel.h" line="153" column="9" bodyfile="src/gui/qfprojectlistmodel.cpp" bodystart="794" bodyend="803"/>
+      </memberdef>
+      <memberdef kind="function" id="classQfProjectSortFilterListModel_1a09ec4e5b7e300cb40c11f1b307dc84bb" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>Q_INVOKABLE void</type>
+        <definition>void QfProjectSortFilterListModel::reloadModel</definition>
+        <argsstring>()</argsstring>
+        <name>reloadModel</name>
+        <qualifiedname>QfProjectSortFilterListModel::reloadModel</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Reloads the model. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/gui/qfprojectlistmodel.h" line="158" column="22" bodyfile="src/gui/qfprojectlistmodel.cpp" bodystart="805" bodyend="815"/>
+      </memberdef>
+      <memberdef kind="function" id="classQfProjectSortFilterListModel_1aa5a75c45b3354abb3647de5e0e957a5c" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classQfProjectListModel" kindref="compound">QfProjectListModel</ref> *</type>
+        <definition>QfProjectListModel * QfProjectSortFilterListModel::projectListModel</definition>
+        <argsstring>() const</argsstring>
+        <name>projectListModel</name>
+        <qualifiedname>QfProjectSortFilterListModel::projectListModel</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Returns the project list model used to filter and sort from. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/gui/qfprojectlistmodel.h" line="163" column="24" bodyfile="src/gui/qfprojectlistmodel.cpp" bodystart="738" bodyend="741"/>
+      </memberdef>
+      <memberdef kind="function" id="classQfProjectSortFilterListModel_1ab0a1dbfafd65bac820f2ba2e76db0d9f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QfProjectSortFilterListModel::setProjectListModel</definition>
+        <argsstring>(QfProjectListModel *projectListModel)</argsstring>
+        <name>setProjectListModel</name>
+        <qualifiedname>QfProjectSortFilterListModel::setProjectListModel</qualifiedname>
+        <param>
+          <type><ref refid="classQfProjectListModel" kindref="compound">QfProjectListModel</ref> *</type>
+          <declname>projectListModel</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Sets the project list model used to filter and sort from. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/gui/qfprojectlistmodel.h" line="168" column="10" bodyfile="src/gui/qfprojectlistmodel.cpp" bodystart="743" bodyend="754"/>
+      </memberdef>
+      <memberdef kind="function" id="classQfProjectSortFilterListModel_1a21e02f657f695da8a32865a9be82878f" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>int</type>
+        <definition>int QfProjectSortFilterListModel::limit</definition>
+        <argsstring>() const</argsstring>
+        <name>limit</name>
+        <qualifiedname>QfProjectSortFilterListModel::limit</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Returns the limit of rows returned by the model. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/gui/qfprojectlistmodel.h" line="173" column="9" bodyfile="src/gui/qfprojectlistmodel.cpp" bodystart="756" bodyend="759"/>
+      </memberdef>
+      <memberdef kind="function" id="classQfProjectSortFilterListModel_1aaf49c93767ac9e8b0b10d88397956de5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QfProjectSortFilterListModel::setLimit</definition>
+        <argsstring>(int limit)</argsstring>
+        <name>setLimit</name>
+        <qualifiedname>QfProjectSortFilterListModel::setLimit</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>limit</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Sets the limit of rows returned by the model. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/gui/qfprojectlistmodel.h" line="178" column="10" bodyfile="src/gui/qfprojectlistmodel.cpp" bodystart="761" bodyend="773"/>
+      </memberdef>
+      <memberdef kind="function" id="classQfProjectSortFilterListModel_1aeb497a21533664f07d4f02c63ecf2c13" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool QfProjectSortFilterListModel::showOpenedOnly</definition>
+        <argsstring>() const</argsstring>
+        <name>showOpenedOnly</name>
+        <qualifiedname>QfProjectSortFilterListModel::showOpenedOnly</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Returns whether projects that have not been opened yet will be filtered out of the list. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/gui/qfprojectlistmodel.h" line="184" column="10" bodyfile="src/gui/qfprojectlistmodel.cpp" bodystart="775" bodyend="778"/>
+      </memberdef>
+      <memberdef kind="function" id="classQfProjectSortFilterListModel_1ab90de1fa332e6efc4ee3708e96c453f8" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QfProjectSortFilterListModel::setShowOpenedOnly</definition>
+        <argsstring>(bool showOpenedOnly)</argsstring>
+        <name>setShowOpenedOnly</name>
+        <qualifiedname>QfProjectSortFilterListModel::setShowOpenedOnly</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>showOpenedOnly</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Sets whether projects that have not been opened yet will be filtered out of the list. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/gui/qfprojectlistmodel.h" line="190" column="10" bodyfile="src/gui/qfprojectlistmodel.cpp" bodystart="780" bodyend="792"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="protected-func">
+      <memberdef kind="function" id="classQfProjectSortFilterListModel_1a6a398ccdbc8497849c9a9bfb383cb8e2" prot="protected" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool QfProjectSortFilterListModel::lessThan</definition>
+        <argsstring>(const QModelIndex &amp;sourceLeft, const QModelIndex &amp;sourceRight) const override</argsstring>
+        <name>lessThan</name>
+        <qualifiedname>QfProjectSortFilterListModel::lessThan</qualifiedname>
+        <param>
+          <type>const QModelIndex &amp;</type>
+          <declname>sourceLeft</declname>
+        </param>
+        <param>
+          <type>const QModelIndex &amp;</type>
+          <declname>sourceRight</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/gui/qfprojectlistmodel.h" line="193" column="10" bodyfile="src/gui/qfprojectlistmodel.cpp" bodystart="817" bodyend="838"/>
+      </memberdef>
+      <memberdef kind="function" id="classQfProjectSortFilterListModel_1a217bb0f78814cce34ffa40420a34267e" prot="protected" static="no" const="yes" explicit="no" inline="no" virt="virtual">
+        <type>bool</type>
+        <definition>bool QfProjectSortFilterListModel::filterAcceptsRow</definition>
+        <argsstring>(int source_row, const QModelIndex &amp;source_parent) const override</argsstring>
+        <name>filterAcceptsRow</name>
+        <qualifiedname>QfProjectSortFilterListModel::filterAcceptsRow</qualifiedname>
+        <param>
+          <type>int</type>
+          <declname>source_row</declname>
+        </param>
+        <param>
+          <type>const QModelIndex &amp;</type>
+          <declname>source_parent</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/gui/qfprojectlistmodel.h" line="194" column="18" bodyfile="src/gui/qfprojectlistmodel.cpp" bodystart="840" bodyend="854"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="signal">
+      <memberdef kind="signal" id="classQfProjectSortFilterListModel_1a0913425ad7d7388be8f8642485203863" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QfProjectSortFilterListModel::projectListModelChanged</definition>
+        <argsstring>()</argsstring>
+        <name>projectListModelChanged</name>
+        <qualifiedname>QfProjectSortFilterListModel::projectListModelChanged</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Emitted when the project list model has changed. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/gui/qfprojectlistmodel.h" line="200" column="10"/>
+      </memberdef>
+      <memberdef kind="signal" id="classQfProjectSortFilterListModel_1ac2a4612d1ed9a4e70b8b4c1d5c4abf4c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QfProjectSortFilterListModel::limitChanged</definition>
+        <argsstring>()</argsstring>
+        <name>limitChanged</name>
+        <qualifiedname>QfProjectSortFilterListModel::limitChanged</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Emitted when the limit property has changed. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/gui/qfprojectlistmodel.h" line="205" column="10"/>
+      </memberdef>
+      <memberdef kind="signal" id="classQfProjectSortFilterListModel_1ad289f62668845db3eb17bc7d87835d49" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void QfProjectSortFilterListModel::showOpenedOnlyChanged</definition>
+        <argsstring>()</argsstring>
+        <name>showOpenedOnlyChanged</name>
+        <qualifiedname>QfProjectSortFilterListModel::showOpenedOnlyChanged</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Emitted when show opened only property has changed. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/gui/qfprojectlistmodel.h" line="210" column="10"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>QSortFilterProxyModel</label>
+      </node>
+      <node id="1">
+        <label>QfProjectSortFilterListModel</label>
+        <link refid="classQfProjectSortFilterListModel"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="2">
+        <label>QSortFilterProxyModel</label>
+      </node>
+      <node id="1">
+        <label>QfProjectSortFilterListModel</label>
+        <link refid="classQfProjectSortFilterListModel"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="src/gui/qfprojectlistmodel.h" line="142" column="1" bodyfile="src/gui/qfprojectlistmodel.h" bodystart="143" bodyend="216"/>
+    <listofallmembers>
+      <member refid="classQfProjectSortFilterListModel_1a217bb0f78814cce34ffa40420a34267e" prot="protected" virt="virtual"><scope>QfProjectSortFilterListModel</scope><name>filterAcceptsRow</name></member>
+      <member refid="classQfProjectSortFilterListModel_1a6a398ccdbc8497849c9a9bfb383cb8e2" prot="protected" virt="non-virtual"><scope>QfProjectSortFilterListModel</scope><name>lessThan</name></member>
+      <member refid="classQfProjectSortFilterListModel_1a3a4d48a8b2e20d5b0b26b71e37a34af3" prot="public" virt="non-virtual"><scope>QfProjectSortFilterListModel</scope><name>limit</name></member>
+      <member refid="classQfProjectSortFilterListModel_1a21e02f657f695da8a32865a9be82878f" prot="public" virt="non-virtual"><scope>QfProjectSortFilterListModel</scope><name>limit</name></member>
+      <member refid="classQfProjectSortFilterListModel_1ac2a4612d1ed9a4e70b8b4c1d5c4abf4c" prot="public" virt="non-virtual"><scope>QfProjectSortFilterListModel</scope><name>limitChanged</name></member>
+      <member refid="classQfProjectSortFilterListModel_1ae5d97a83010a2967c4487eefb14fdab4" prot="private" virt="non-virtual"><scope>QfProjectSortFilterListModel</scope><name>mLimit</name></member>
+      <member refid="classQfProjectSortFilterListModel_1ac6e1f5599355d0322bc5ee7fb634e7cb" prot="private" virt="non-virtual"><scope>QfProjectSortFilterListModel</scope><name>mProjectListModel</name></member>
+      <member refid="classQfProjectSortFilterListModel_1a2eabd57de6c12d9be6f5a64d4e08b425" prot="private" virt="non-virtual"><scope>QfProjectSortFilterListModel</scope><name>mShowOpenedOnly</name></member>
+      <member refid="classQfProjectSortFilterListModel_1ac8d03239e0100a0424fb95230a0d259d" prot="public" virt="non-virtual"><scope>QfProjectSortFilterListModel</scope><name>projectListModel</name></member>
+      <member refid="classQfProjectSortFilterListModel_1aa5a75c45b3354abb3647de5e0e957a5c" prot="public" virt="non-virtual"><scope>QfProjectSortFilterListModel</scope><name>projectListModel</name></member>
+      <member refid="classQfProjectSortFilterListModel_1a0913425ad7d7388be8f8642485203863" prot="public" virt="non-virtual"><scope>QfProjectSortFilterListModel</scope><name>projectListModelChanged</name></member>
+      <member refid="classQfProjectSortFilterListModel_1a299f070d6e0f149fe7a8e20b1078256b" prot="public" virt="non-virtual"><scope>QfProjectSortFilterListModel</scope><name>QfProjectSortFilterListModel</name></member>
+      <member refid="classQfProjectSortFilterListModel_1a09ec4e5b7e300cb40c11f1b307dc84bb" prot="public" virt="non-virtual"><scope>QfProjectSortFilterListModel</scope><name>reloadModel</name></member>
+      <member refid="classQfProjectSortFilterListModel_1a5488d23ac39213410319eb80d48cceb4" prot="public" virt="non-virtual"><scope>QfProjectSortFilterListModel</scope><name>rowCount</name></member>
+      <member refid="classQfProjectSortFilterListModel_1aaf49c93767ac9e8b0b10d88397956de5" prot="public" virt="non-virtual"><scope>QfProjectSortFilterListModel</scope><name>setLimit</name></member>
+      <member refid="classQfProjectSortFilterListModel_1ab0a1dbfafd65bac820f2ba2e76db0d9f" prot="public" virt="non-virtual"><scope>QfProjectSortFilterListModel</scope><name>setProjectListModel</name></member>
+      <member refid="classQfProjectSortFilterListModel_1ab90de1fa332e6efc4ee3708e96c453f8" prot="public" virt="non-virtual"><scope>QfProjectSortFilterListModel</scope><name>setShowOpenedOnly</name></member>
+      <member refid="classQfProjectSortFilterListModel_1a4724b3339abbf78efe0fe57f270da952" prot="public" virt="non-virtual"><scope>QfProjectSortFilterListModel</scope><name>showOpenedOnly</name></member>
+      <member refid="classQfProjectSortFilterListModel_1aeb497a21533664f07d4f02c63ecf2c13" prot="public" virt="non-virtual"><scope>QfProjectSortFilterListModel</scope><name>showOpenedOnly</name></member>
+      <member refid="classQfProjectSortFilterListModel_1ad289f62668845db3eb17bc7d87835d49" prot="public" virt="non-virtual"><scope>QfProjectSortFilterListModel</scope><name>showOpenedOnlyChanged</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

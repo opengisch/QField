@@ -1,0 +1,148 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+  <compounddef id="structQfProjectListModel_1_1Project" kind="struct" language="C++" prot="private">
+    <compoundname>QfProjectListModel::Project</compoundname>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="structQfProjectListModel_1_1Project_1a2caf2bac9ed560edb1a16db070f18a17" prot="public" static="no" mutable="no">
+        <type>ProjectType</type>
+        <definition>ProjectType QfProjectListModel::Project::type</definition>
+        <argsstring></argsstring>
+        <name>type</name>
+        <qualifiedname>QfProjectListModel::Project::type</qualifiedname>
+        <initializer>= ProjectType::LocalProject</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/gui/qfprojectlistmodel.h" line="118" column="21" bodyfile="src/gui/qfprojectlistmodel.h" bodystart="118" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structQfProjectListModel_1_1Project_1aa5b4787ae935dcc7456eac2eb0cce64a" prot="public" static="no" mutable="no">
+        <type>QString</type>
+        <definition>QString QfProjectListModel::Project::title</definition>
+        <argsstring></argsstring>
+        <name>title</name>
+        <qualifiedname>QfProjectListModel::Project::title</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/gui/qfprojectlistmodel.h" line="119" column="17" bodyfile="src/gui/qfprojectlistmodel.h" bodystart="119" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structQfProjectListModel_1_1Project_1ad637f2f3d1eb98a22217ac75944f38a6" prot="public" static="no" mutable="no">
+        <type>QString</type>
+        <definition>QString QfProjectListModel::Project::uniqueTitle</definition>
+        <argsstring></argsstring>
+        <name>uniqueTitle</name>
+        <qualifiedname>QfProjectListModel::Project::uniqueTitle</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/gui/qfprojectlistmodel.h" line="120" column="17" bodyfile="src/gui/qfprojectlistmodel.h" bodystart="120" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structQfProjectListModel_1_1Project_1a5c948cf753148be379666a8e2b21c4ea" prot="public" static="no" mutable="no">
+        <type>QString</type>
+        <definition>QString QfProjectListModel::Project::path</definition>
+        <argsstring></argsstring>
+        <name>path</name>
+        <qualifiedname>QfProjectListModel::Project::path</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/gui/qfprojectlistmodel.h" line="121" column="17" bodyfile="src/gui/qfprojectlistmodel.h" bodystart="121" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structQfProjectListModel_1_1Project_1a34b1c75df2e4363dbc67cf56c75648c5" prot="public" static="no" mutable="no">
+        <type>QString</type>
+        <definition>QString QfProjectListModel::Project::thumbnail</definition>
+        <argsstring></argsstring>
+        <name>thumbnail</name>
+        <qualifiedname>QfProjectListModel::Project::thumbnail</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/gui/qfprojectlistmodel.h" line="122" column="17" bodyfile="src/gui/qfprojectlistmodel.h" bodystart="122" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="structQfProjectListModel_1_1Project_1a874a9d474adc60a50e30156cfa001ee9" prot="public" static="no" mutable="no">
+        <type>QDateTime</type>
+        <definition>QDateTime QfProjectListModel::Project::lastOpened</definition>
+        <argsstring></argsstring>
+        <name>lastOpened</name>
+        <qualifiedname>QfProjectListModel::Project::lastOpened</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/gui/qfprojectlistmodel.h" line="123" column="19" bodyfile="src/gui/qfprojectlistmodel.h" bodystart="123" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structQfProjectListModel_1_1Project_1a704108a2238e0721225f172c7e8a8b7c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>QfProjectListModel::Project::Project</definition>
+        <argsstring>(ProjectType type=ProjectType::LocalProject, const QString &amp;title=QString(), const QString &amp;path=QString(), const QString &amp;thumbnail=QString(), const QDateTime &amp;lastOpened=QDateTime())</argsstring>
+        <name>Project</name>
+        <qualifiedname>QfProjectListModel::Project::Project</qualifiedname>
+        <param>
+          <type>ProjectType</type>
+          <declname>type</declname>
+          <defval>ProjectType::LocalProject</defval>
+        </param>
+        <param>
+          <type>const QString &amp;</type>
+          <declname>title</declname>
+          <defval>QString()</defval>
+        </param>
+        <param>
+          <type>const QString &amp;</type>
+          <declname>path</declname>
+          <defval>QString()</defval>
+        </param>
+        <param>
+          <type>const QString &amp;</type>
+          <declname>thumbnail</declname>
+          <defval>QString()</defval>
+        </param>
+        <param>
+          <type>const QDateTime &amp;</type>
+          <declname>lastOpened</declname>
+          <defval>QDateTime()</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="src/gui/qfprojectlistmodel.h" line="110" column="9" bodyfile="src/gui/qfprojectlistmodel.h" bodystart="110" bodyend="116"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="src/gui/qfprojectlistmodel.h" line="108" column="5" bodyfile="src/gui/qfprojectlistmodel.h" bodystart="109" bodyend="124"/>
+    <listofallmembers>
+      <member refid="structQfProjectListModel_1_1Project_1a874a9d474adc60a50e30156cfa001ee9" prot="public" virt="non-virtual"><scope>QfProjectListModel::Project</scope><name>lastOpened</name></member>
+      <member refid="structQfProjectListModel_1_1Project_1a5c948cf753148be379666a8e2b21c4ea" prot="public" virt="non-virtual"><scope>QfProjectListModel::Project</scope><name>path</name></member>
+      <member refid="structQfProjectListModel_1_1Project_1a704108a2238e0721225f172c7e8a8b7c" prot="public" virt="non-virtual"><scope>QfProjectListModel::Project</scope><name>Project</name></member>
+      <member refid="structQfProjectListModel_1_1Project_1a34b1c75df2e4363dbc67cf56c75648c5" prot="public" virt="non-virtual"><scope>QfProjectListModel::Project</scope><name>thumbnail</name></member>
+      <member refid="structQfProjectListModel_1_1Project_1aa5b4787ae935dcc7456eac2eb0cce64a" prot="public" virt="non-virtual"><scope>QfProjectListModel::Project</scope><name>title</name></member>
+      <member refid="structQfProjectListModel_1_1Project_1a2caf2bac9ed560edb1a16db070f18a17" prot="public" virt="non-virtual"><scope>QfProjectListModel::Project</scope><name>type</name></member>
+      <member refid="structQfProjectListModel_1_1Project_1ad637f2f3d1eb98a22217ac75944f38a6" prot="public" virt="non-virtual"><scope>QfProjectListModel::Project</scope><name>uniqueTitle</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>
