@@ -25,7 +25,6 @@ vcpkg_cmake_install()
 vcpkg_cmake_config_fixup(CONFIG_PATH lib/cmake/QtQuickAutofill)
 
 file(REMOVE_RECURSE "${CURRENT_PACKAGES_DIR}/debug/include"
-                    "${CURRENT_PACKAGES_DIR}/debug/Qt6/qml")
-file(INSTALL "${SOURCE_PATH}/src/android/"
-     DESTINATION "${CURRENT_PACKAGES_DIR}/share/${PORT}/android")
+                    "${CURRENT_PACKAGES_DIR}/debug/Qt6/qml"
+                    "${CURRENT_PACKAGES_DIR}/debug/share/${PORT}")
 vcpkg_install_copyright(FILE_LIST "${SOURCE_PATH}/LICENSE")
