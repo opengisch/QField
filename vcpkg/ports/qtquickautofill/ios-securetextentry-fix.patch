@@ -1,0 +1,53 @@
+diff --git a/src/autofillbackend_ios.mm b/src/autofillbackend_ios.mm
+index 06f8f3c..984e3b7 100644
+--- a/src/autofillbackend_ios.mm
++++ b/src/autofillbackend_ios.mm
+@@ -1,10 +1,10 @@
+ // SPDX-License-Identifier: MIT
+ //
+ // Qt's iOS input object QIOSTextInputResponder (qtbase/src/plugins/platforms/ios/qiostextresponder.mm) implements
+-// UITextInputTraits but never sets textContentType, so iOS Password AutoFill cannot classify Qt Quick fields.
+-// This backend adds a textContentType getter to that class at runtime. It reads Autofill.role of the item that has
+-// focus. QIOSTextInputResponder is a private Qt class: if a Qt version renames it, the hook logs a warning and does
+-// nothing.
++// UITextInputTraits but never sets textContentType or reliable secureTextEntry, so iOS Password AutoFill cannot
++// classify Qt Quick fields. This backend adds textContentType and isSecureTextEntry getters to that class at runtime.
++// They read Autofill.role of the item that has focus. QIOSTextInputResponder is a private Qt class: if a Qt version
++// renames it, the hook logs a warning and does nothing.
+ #import <UIKit/UIKit.h>
+ #import <objc/runtime.h>
+ 
+@@ -36,6 +36,21 @@ id textContentTypeForFocus(id, SEL)
+     return nil;
+ }
+ 
++BOOL isSecureTextEntryForFocus(id, SEL)
++{
++    QObject *focus = QGuiApplication::focusObject();
++    if (!focus) {
++        return NO;
++    }
++    AutofillAttached *attached =
++        qobject_cast<AutofillAttached *>(qmlAttachedPropertiesObject<Autofill>(focus, false));
++    if (!attached) {
++        return NO;
++    }
++    return attached->role() == Autofill::Password || attached->role() == Autofill::NewPassword
++        ? YES : NO;
++}
++
+ class IosAutofillBackend : public AutofillBackend
+ {
+ public:
+@@ -51,6 +66,11 @@ public:
+         if (!class_addMethod(cls, selector, imp, "@@:")) {
+             method_setImplementation(class_getInstanceMethod(cls, selector), imp);
+         }
++        const SEL secureSelector = @selector(isSecureTextEntry);
++        const IMP secureImp = reinterpret_cast<IMP>(isSecureTextEntryForFocus);
++        if (!class_addMethod(cls, secureSelector, secureImp, "B@:")) {
++            method_setImplementation(class_getInstanceMethod(cls, secureSelector), secureImp);
++        }
+         m_available = true;
+     }
+ 
