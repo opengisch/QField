@@ -44,8 +44,8 @@ sudo apt install build-essential cmake qt6-sensors-dev qt6-declarative-dev qt6-p
 
 #### Dependencies installed to a local prefix
 
-QtWebDAV is required and may not be available from your distribution. From
-the `dev` directory, build the version used by QField against the same Qt 6
+QtWebDAV is required and may not be available from your distribution.
+Build the version used by QField against the same Qt 6
 installation as QField:
 
 ```sh
@@ -57,9 +57,12 @@ cmake --build build-qtwebdav
 cmake --install build-qtwebdav
 ```
 
-QtQuickAutofill is enabled by default. To build it locally, use the same
-revision and patches as QField's vcpkg port. This requires
-CMake 3.21 or newer and the same Qt 6 installation as QField.
+QtQuickAutofill is enabled by default. It can be disabled by
+configuring QField with `-DWITH_QTQUICKAUTOFILL=OFF`.
+QtQuickAutofill only has an effect on Android and iOS.
+To build it locally, use the same revision and patches
+as QField's vcpkg port. This requires the same Qt 6 installation
+as QField.
 
 ```sh
 QFIELD_PREFIX="${QFIELD_PREFIX:-$HOME/.local/qfield-deps}"
@@ -76,14 +79,6 @@ cmake --install build-qtquickautofill
 install -m 644 "$QFIELD_SOURCE/vcpkg/ports/qtquickautofill/QtQuickAutofillConfig.cmake" \
   "$QFIELD_PREFIX/lib/cmake/QtQuickAutofill/QtQuickAutofillConfig.cmake"
 ```
-
-Alternatively, skip the QtQuickAutofill installation and configure QField
-with `-DWITH_QTQUICKAUTOFILL=OFF`. Login remains available without platform
-password autofill.
-
-On iOS, the patched QtQuickAutofill forces password fields to report
-`secureTextEntry` even when Qt 6.11 does not add `ImhHiddenText` to the
-password field's effective input-method hints.
 
 ### Configure
 ```sh
