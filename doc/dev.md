@@ -76,8 +76,6 @@ cmake -S QtQuickAutofill -B build-qtquickautofill \
   -DQTQUICKAUTOFILL_BUILD_EXAMPLE=OFF -DQTQUICKAUTOFILL_BUILD_TESTS=OFF
 cmake --build build-qtquickautofill
 cmake --install build-qtquickautofill
-install -m 644 "$QFIELD_SOURCE/vcpkg/ports/qtquickautofill/QtQuickAutofillConfig.cmake" \
-  "$QFIELD_PREFIX/lib/cmake/QtQuickAutofill/QtQuickAutofillConfig.cmake"
 ```
 
 ### Configure
